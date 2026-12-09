@@ -159,7 +159,7 @@ hr {
 .site-header__inner {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 0.9rem 1.25rem;
+  padding: 0.2rem 1.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -169,6 +169,7 @@ hr {
 .brand {
   font-weight: 700;
   font-size: 1.0625rem;
+  line-height: 1.2;
   letter-spacing: -0.01em;
   display: inline-flex;
   align-items: center;
@@ -190,11 +191,12 @@ hr {
   gap: 1.1rem;
   margin-left: auto;
   font-size: 0.925rem;
+  line-height: 1.2;
 }
 
 .site-nav a {
   color: var(--fg-soft);
-  padding: 0.35rem 0;
+  padding: 0.2rem 0;
   border-bottom: 1px solid transparent;
   transition:
     color 0.15s ease,
@@ -213,13 +215,13 @@ hr {
   border: 1px solid var(--line);
   background: var(--bg-soft);
   color: var(--fg-soft);
-  width: 2rem;
-  height: 2rem;
+  width: 1.6rem;
+  height: 1.6rem;
   border-radius: 50%;
   display: inline-grid;
   place-items: center;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: 0.72rem;
   line-height: 1;
   transition:
     border-color 0.15s ease,
@@ -587,7 +589,7 @@ a.tag:hover {
 .site-footer__inner {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 2rem 1.25rem 2.5rem;
+  padding: 0.65rem 1.25rem 0.85rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -615,13 +617,13 @@ a.tag:hover {
 /* ---------- responsive ---------- */
 @media (max-width: 560px) {
   html {
-    scroll-padding-top: 8rem;
+    scroll-padding-top: 6rem;
   }
 
   .site-header__inner {
     flex-wrap: wrap;
-    gap: 0.55rem 1rem;
-    padding: 0.75rem 1rem 0.6rem;
+    gap: 0.2rem 1rem;
+    padding: 0.2rem 1rem 0.15rem;
   }
 
   .site-nav {
