@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { sortPosts } from '../../lib/posts';
+
+const posts = sortPosts(await getCollection('blog', ({ data }) => !data.draft));
+---
+
+<BaseLayout title="文章" description="全部文章列表">
+  <h1 class="page-title">文章</h1>
+  <p class="page-lede">共 {posts.length} 篇，按发布时间倒序。</p>
+  <PostList posts={posts} />
+</BaseLayout>

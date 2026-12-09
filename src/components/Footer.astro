@@ -1,0 +1,34 @@
+---
+import { site } from '../site.config';
+
+const year = new Date().getFullYear();
+const copyright = (site.copyright || '© {year} {author}.')
+  .replace('{year}', String(year))
+  .replace('{author}', site.author);
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p style="margin:0">{copyright}</p>
+    <div class="site-footer__links">
+      {
+        site.social.map((link) => (
+          <a
+            href={link.href}
+            rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            target={link.href.startsWith('http') ? '_blank' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      {
+        site.email && (
+          <a href={`mailto:${site.email}`} rel="noopener noreferrer">
+            邮件
+          </a>
+        )
+      }
+    </div>
+  </div>
+</footer>

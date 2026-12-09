@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { site } from '../site.config';
+import { sortPosts } from '../lib/posts';
+
+const posts = sortPosts(await getCollection('blog', ({ data }) => !data.draft));
+const latest = posts.slice(0, site.homePostCount);
+const total = posts.length;
+---
+
+<BaseLayout>
+  <section class="hero">
+    <h1>{site.tagline}</h1>
+    <p>{site.description}</p>
+    <div class="hero__meta">
+      <span>{site.author}</span>
+      <span>已发布 {total} 篇文章</span>
+      <a href="/rss.xml">RSS 订阅</a>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2>最新文章</h2>
+    <a href="/blog">查看全部 →</a>
+  </div>
+  <PostList posts={latest} />
+</BaseLayout>
