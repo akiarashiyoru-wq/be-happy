@@ -5,23 +5,23 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   posts: CollectionEntry<'blog'>[];
+  /** 传 null 则列表为空时不渲染任何提示 */
+  emptyMessage?: string | null;
 }
 
-const { posts } = Astro.props;
+const { posts, emptyMessage = '还没有文章。在 src/content/blog/ 里新建一个 .md 文件即可开始。' } = Astro.props;
 ---
 
-{posts.length === 0 ? (
-  <p class="empty">还没有文章。在 src/content/blog/ 里新建一个 .md 文件即可开始。</p>
-) : (
+{(posts.length > 0) ? (
   <ol class="post-list">
     {posts.map((post) => (
       <li class="post-item">
         <time class="post-item__date" datetime={post.data.pubDate.toISOString()}>
           {formatDate(post.data.pubDate, site.lang)}
         </time>
-        <h3>
+        <h2>
           <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-        </h3>
+        </h2>
         {post.data.description && <p>{post.data.description}</p>}
         <div class="post-item__foot">
           <span>{readingTime(post.body)} 分钟阅读</span>
@@ -34,4 +34,6 @@ const { posts } = Astro.props;
       </li>
     ))}
   </ol>
-)}
+) : emptyMessage !== null ? (
+  <p class="empty">{emptyMessage}</p>
+) : null}
