@@ -14,10 +14,10 @@ tags: ['写作', 'Markdown']
 title: '文章标题'
 description: '一句话摘要，会显示在列表和 RSS 里'
 pubDate: 2026-12-08
-updatedDate: 2026-12-09   # 可选
+updatedDate: 2026-12-09 # 可选
 tags: ['标签一', '标签二']
-draft: false              # true 时不会出现在任何页面
-pinned: false             # true 时置顶到列表最前
+draft: false # true 时不会出现在任何页面
+pinned: false # true 时置顶到列表最前
 ---
 ```
 
@@ -29,7 +29,7 @@ pinned: false             # true 时置顶到列表最前
 
 ### 强调与链接
 
-*斜体*、**粗体**、`行内代码`，以及 [链接](https://astro.build)。
+_斜体_、**粗体**、`行内代码`，以及 [链接](https://astro.build)。
 
 ### 代码块
 
@@ -57,10 +57,10 @@ export function greet(name: string): string {
 
 ### 表格
 
-| 语法 | 作用 |
-| --- | --- |
-| `**文字**` | 加粗 |
-| `[文字](url)` | 链接 |
+| 语法                     | 作用 |
+| ------------------------ | ---- |
+| `**文字**`               | 加粗 |
+| `[文字](url)`            | 链接 |
 | `![说明](/images/a.png)` | 图片 |
 
 ### 图片

@@ -12,13 +12,11 @@ const isActive = (href: string) => href !== '/' && path.startsWith(href);
       {site.title}
     </a>
     <nav class="site-nav" aria-label="主导航">
-      {
-        site.nav.map((item) => (
-          <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
-            {item.label}
-          </a>
-        ))
-      }
+      {site.nav.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
       <button
         class="theme-toggle"
         id="theme-toggle"
@@ -26,7 +24,9 @@ const isActive = (href: string) => href !== '/' && path.startsWith(href);
         aria-label="切换深浅色主题"
         title="切换深浅色主题"
       >
-        <span id="theme-toggle-icon" aria-hidden="true">◐</span>
+        <span id="theme-toggle-icon" aria-hidden="true">
+          ◐
+        </span>
       </button>
     </nav>
   </div>

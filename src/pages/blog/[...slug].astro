@@ -36,17 +36,15 @@ const { title, description, pubDate, updatedDate, tags } = post.data;
         <time datetime={pubDate.toISOString()}>{formatDate(pubDate, site.lang)}</time>
         <span>{readingTime(post.body)} 分钟阅读</span>
         {updatedDate && <span>更新于 {formatDate(updatedDate, site.lang)}</span>}
-        {
-          tags.length > 0 && (
-            <span class="tags">
-              {tags.map((tag) => (
-                <a class="tag" href={`/tags/${encodeURIComponent(tag)}/`}>
-                  #{tag}
-                </a>
-              ))}
-            </span>
-          )
-        }
+        {tags.length > 0 && (
+          <span class="tags">
+            {tags.map((tag) => (
+              <a class="tag" href={`/tags/${encodeURIComponent(tag)}/`}>
+                #{tag}
+              </a>
+            ))}
+          </span>
+        )}
       </div>
     </header>
 

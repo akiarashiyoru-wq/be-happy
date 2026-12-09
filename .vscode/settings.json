@@ -1,0 +1,45 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "prettier.requireConfig": true,
+  "prettier.documentSelectors": ["**/*.astro"],
+
+  "editor.detectIndentation": false,
+  "editor.tabSize": 2,
+  "editor.rulers": [100],
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": true,
+
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+
+  "emmet.includeLanguages": {
+    "astro": "html"
+  },
+
+  "search.exclude": {
+    "**/dist": true,
+    "**/.astro": true,
+    "**/.wrangler": true,
+    "**/package-lock.json": true
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/.astro/**": true,
+    "**/.wrangler/**": true
+  },
+
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json,.nvmrc,.editorconfig,.prettierrc.mjs,.prettierignore"
+  },
+
+  "npm.packageManager": "npm",
+
+  "[markdown]": {
+    "editor.wordWrap": "on"
+  }
+}

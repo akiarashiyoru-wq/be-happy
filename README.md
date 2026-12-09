@@ -80,10 +80,9 @@ title: '文章标题'
 description: '一句话摘要'
 pubDate: 2026-12-09
 tags: ['标签']
-draft: false   # true 不出现在站点里
-pinned: false  # true 置顶
+draft: false # true 不出现在站点里
+pinned: false # true 置顶
 ---
-
 正文……
 ```
 

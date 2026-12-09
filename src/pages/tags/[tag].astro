@@ -21,6 +21,8 @@ const posts = sortPosts(
 
 <BaseLayout title={`#${tag}`} description={`标签 #${tag} 下的全部文章`}>
   <h1 class="page-title">#{tag}</h1>
-  <p class="page-lede">共 {posts.length} 篇文章。<a href="/tags">← 全部标签</a></p>
+  <p class="page-lede">
+    共 {posts.length} 篇文章。<a href="/tags">← 全部标签</a>
+  </p>
   <PostList posts={posts} />
 </BaseLayout>

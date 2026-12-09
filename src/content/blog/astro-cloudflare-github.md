@@ -41,12 +41,12 @@ git push -u origin main
 2. 授权 GitHub，选中刚推送的仓库。
 3. 构建设置：
 
-   | 项目 | 值 |
-   | --- | --- |
-   | Framework preset | Astro |
-   | Build command | `npm run build` |
-   | Build output directory | `dist` |
-   | Node version | `22`（环境变量 `NODE_VERSION=22`） |
+   | 项目                   | 值                                 |
+   | ---------------------- | ---------------------------------- |
+   | Framework preset       | Astro                              |
+   | Build command          | `npm run build`                    |
+   | Build output directory | `dist`                             |
+   | Node version           | `22`（环境变量 `NODE_VERSION=22`） |
 
 4. 点 **Save and Deploy**，几十秒后就能拿到 `https://<项目名>.pages.dev`。
 
