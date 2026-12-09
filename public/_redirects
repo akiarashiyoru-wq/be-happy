@@ -1,0 +1,7 @@
+# deleted sample posts -> post list
+/blog/hello-world               /blog/  301
+/blog/hello-world/              /blog/  301
+/blog/hello-world/index.html    /blog/  301
+/blog/astro-cloudflare-github   /blog/  301
+/blog/astro-cloudflare-github/  /blog/  301
+/blog/astro-cloudflare-github/index.html  /blog/  301
