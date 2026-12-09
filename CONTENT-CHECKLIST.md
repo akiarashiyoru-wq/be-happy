@@ -35,14 +35,12 @@
 
 ## B. 占位内容
 
-| #   | 位置                                          | 要改什么                                                 |
-| --- | --------------------------------------------- | -------------------------------------------------------- |
-| 12  | `src/pages/about.astro`                       | 关于页正文，把 `YOUR NAME`、`you@example.com` 换成自己的 |
-| 13  | `public/favicon.svg`                          | 想换图标就替换这个文件，保持文件名不变                   |
-| 14  | `src/content/blog/hello-world.md`             | 示例文章，可改可删                                       |
-| 15  | `src/content/blog/astro-cloudflare-github.md` | 部署说明文章，可保留                                     |
-| 16  | `src/content/blog/write-with-markdown.md`     | 写作速查，可保留                                         |
-
+| #   | 位置                            | 要改什么                                                                                                            |
+| --- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| 12  | `src/pages/about.astro`         | 关于页正文，把 `YOUR NAME`、`you@example.com` 换成自己的                                                            |
+| 13  | `public/favicon.svg`            | 想换图标就替换这个文件，保持文件名不变                                                                              |
+| 14  | 示例文章（已删除）              | 2026-12-09 删掉了 `hello-world` / `astro-cloudflare-github` / `write-with-markdown`，需要时从 commit `01d53e4` 取回 |
+| 15  | `src/content/blog/_template.md` | 新文章模板，自带 `draft: true`（不会出现在站点上）；复制改名后把 `draft` 改成 `false`                                |
 ## C. 部署信息（已定，供核对）
 
 | #   | 项目                    | 值 / 说明                                                               |
@@ -84,6 +82,8 @@ git push
 | DNS 记录 | 根域与 `www` 均为 CNAME → `be-happy-6ne.pages.dev`（已代理） |
 | Pages 自定义域 | `soofun.icu`、`www.soofun.icu`，状态均 active |
 | SSL | Cloudflare Universal SSL 自动签发，无需手动续期 |
+
+统一跳转：未加。根域与 `www` 各自出站，不做 301（2026-12-09 决定）。
 
 已验证项：
 
