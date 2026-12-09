@@ -10,17 +10,20 @@ export interface SocialLink {
 
 export const site = {
   /** [必填] 浏览器标签页和页头显示的站点名 */
-  title: 'Be Happy',
+  title: '老登开心点',
 
   /** [必填] 首页大标题下的一句话，10~30 字 */
-  tagline: '记录代码、生活，和一点不务正业的快乐。',
+  tagline: '老登的奇妙冒险，向一事无成的三十岁致以崇高的敬意。',
 
   /** [必填] 站点描述，用于 SEO / RSS / 分享卡片，50~160 字 */
   description:
-    'Be Happy 是一个用 Astro 构建、部署在 Cloudflare Pages 上的个人博客，记录技术笔记与日常。',
+    '老登开心点，老登的个人博客：记录技术笔记、读书与生活，向一事无成的三十岁致以崇高的敬意。用 Astro 构建，托管在 Cloudflare Pages。',
+
+  /** [选填] 分享卡片图（Open Graph），放在 public/ 下，建议 1200×630 PNG */
+  ogImage: '/og.png',
 
   /** [必填] 作者署名，出现在文章页、页脚和 RSS */
-  author: 'YOUR NAME',
+  author: '老登',
 
   /** [选填] 公开邮箱，留空则不显示在页脚 */
   email: 'you@example.com',

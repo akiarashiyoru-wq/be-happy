@@ -3,7 +3,8 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../site.config';
 import { sortPosts } from '../../lib/posts';
-import { formatDate, readingTime } from '../../lib/format';
+import { formatDate, readingTime, wordCount } from '../../lib/format';
+import { blogPostingLd } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const posts = sortPosts(await getCollection('blog', ({ data }) => !data.draft));
@@ -26,15 +27,42 @@ interface Props {
 const { post, prev, next } = Astro.props;
 const { Content } = await render(post);
 const { title, description, pubDate, updatedDate, tags } = post.data;
+const minutes = readingTime(post.body);
+const postUrl = new URL(`/blog/${post.id}/`, site.url).toString();
+const articleLd = blogPostingLd({
+  url: postUrl,
+  title,
+  description: description || site.description,
+  published: pubDate,
+  modified: updatedDate,
+  tags,
+  image: site.ogImage,
+  words: wordCount(post.body),
+  minutes,
+});
 ---
 
-<BaseLayout title={title} description={description || site.description} type="article">
+<BaseLayout
+  title={title}
+  description={description || site.description}
+  type="article"
+  publishedTime={pubDate}
+  modifiedTime={updatedDate}
+  tags={tags}
+  imageAlt={title}
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '文章', path: '/blog/' },
+    { name: title, path: `/blog/${post.id}/` },
+  ]}
+  jsonLd={articleLd}
+>
   <article>
     <header class="article-header">
       <h1>{title}</h1>
       <div class="meta">
         <time datetime={pubDate.toISOString()}>{formatDate(pubDate, site.lang)}</time>
-        <span>{readingTime(post.body)} 分钟阅读</span>
+        <span>{minutes} 分钟阅读</span>
         {updatedDate && <span>更新于 {formatDate(updatedDate, site.lang)}</span>}
         {tags.length > 0 && (
           <span class="tags">
@@ -77,3 +105,5 @@ const { title, description, pubDate, updatedDate, tags } = post.data;
     </footer>
   </article>
 </BaseLayout>
+
+

@@ -13,7 +13,7 @@
 | 构建配置              | 预设 Astro / `npm run build` / 输出 `dist`                 |
 | 线上地址（自定义域名） | https://soofun.icu ／ https://www.soofun.icu（2026-12-09 实测 200） |
 | 自定义域名            | soofun.icu + www，已绑定 Pages 项目并验证通过（见 F 节） |
-| 仍未替换的占位        | 作者 `YOUR NAME`、邮箱 `you@example.com`、关于页、社交链接 |
+| 仍为占位的            | 公开邮箱、社交链接、关于页正文 |
 
 下面「状态」列里，`已填` 是当前值，可以直接用也可以改；`待填` 需要你替换。
 
@@ -21,10 +21,10 @@
 
 | #   | 字段                       | 状态                                  | 说明                                                                        |
 | --- | -------------------------- | ------------------------------------- | --------------------------------------------------------------------------- |
-| 1   | `title` **[必填]**         | 已填 `Be Happy`                       | 站点名，显示在页头、浏览器标签                                              |
+| 1   | `title` **[必填]**         | 已填 `老登开心点`                     | 站点名，显示在页头、浏览器标签                                              |
 | 2   | `tagline` **[必填]**       | 已填                                  | 首页大标题，一句话，10~30 字                                                |
-| 3   | `description` **[必填]**   | 已填                                  | 站点描述，用于 SEO / RSS，50~160 字                                         |
-| 4   | `author` **[必填]**        | 待填 `YOUR NAME`                      | 作者署名                                                                    |
+| 3   | `description` **[必填]**   | 已填（约 80 字）                      | 站点描述，用于 SEO / RSS，50~160 字                                         |
+| 4   | `author` **[必填]**        | 已填 `老登`                           | 作者署名                                                                    |
 | 5   | `email` **[选填]**         | 待填 `you@example.com`                | 公开邮箱，留空则页脚不显示                                                  |
 | 6   | `url` **[必填]**           | 已填 `https://soofun.icu`             | 已切到自定义域名，末尾不带 `/`                                              |
 | 7   | `lang` **[必填]**          | 已填 `zh-CN`                          | 站点语言，影响日期格式                                                      |
@@ -37,7 +37,7 @@
 
 | #   | 位置                            | 要改什么                                                                                                            |
 | --- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| 12  | `src/pages/about.astro`         | 关于页正文，把 `YOUR NAME`、`you@example.com` 换成自己的                                                            |
+| 12  | `src/pages/about.astro`         | 署名/邮箱已改为读取 `site.config`；正文仍是占位，改成自己的介绍                                                      |
 | 13  | `public/favicon.svg`            | 想换图标就替换这个文件，保持文件名不变                                                                              |
 | 14  | 示例文章（已删除）              | 2026-12-09 删掉了 `hello-world` / `astro-cloudflare-github` / `write-with-markdown`，需要时从 commit `01d53e4` 取回 |
 | 15  | `src/content/blog/_template.md` | 新文章模板，自带 `draft: true`（不会出现在站点上）；复制改名后把 `draft` 改成 `false`                                |
@@ -87,8 +87,21 @@ git push
 
 已验证项：
 
-- 首页 200，标题 `Be Happy · 记录代码、生活，和一点不务正业的快乐。`
+- 首页 200，标题 `老登开心点 · 老登的奇妙冒险，向一事无成的三十岁致以崇高的敬意。`
 - `/robots.txt` 与 `/sitemap-0.xml` 中所有地址均为 `https://soofun.icu/...`
 - `src/site.config.ts` 的 `url` 已是 `https://soofun.icu`
 
 以后如果换域名，只需：在 Cloudflare 新增 zone 并把 Registrar 的 NS 指过去 → zone 激活后到 Pages 项目的「自定义域」加新域名 → 改 `src/site.config.ts` 的 `url` 和 `public/robots.txt` 的 Sitemap 行 → push。
+## G. SEO（已完成）
+
+| 项 | 状态 |
+| --- | --- |
+| canonical / OG / Twitter Card | 每页自动生成，路径统一带尾斜杠 |
+| 结构化数据 | WebSite、Person、BlogPosting、CollectionPage、BreadcrumbList（`src/lib/seo.ts`） |
+| 分享卡片 | `public/og.png`，1200×630，换图保持文件名 |
+| sitemap | 构建时生成 `/sitemap-index.xml`，已排除 404 |
+| robots.txt | `Allow: /`，指向 sitemap 绝对地址 |
+| 缓存与安全头 | `public/_headers`：`/_astro/*` 一年 immutable，nosniff、Referrer-Policy 等 |
+| 待办（需要账号） | 到 Google Search Console / Bing Webmaster Tools 添加 `soofun.icu` 并提交 `https://soofun.icu/sitemap-index.xml` |
+
+SEO 不需要额外填表；以后每篇文章把 frontmatter 的 `description` 写清楚即可。

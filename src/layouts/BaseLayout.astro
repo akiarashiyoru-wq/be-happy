@@ -3,17 +3,54 @@ import '../styles/global.css';
 import { site } from '../site.config';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import {
+  absoluteUrl,
+  breadcrumbLd,
+  normalizePath,
+  personLd,
+  serializeLd,
+  websiteLd,
+  type JsonLdNode,
+} from '../lib/seo';
 
 interface Props {
   title?: string;
   description?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
+  image?: string;
+  imageAlt?: string;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  tags?: string[];
+  breadcrumbs?: { name: string; path: string }[];
+  jsonLd?: JsonLdNode | JsonLdNode[];
 }
 
-const { title, description = site.description, type = 'website', noindex = false } = Astro.props;
+const {
+  title,
+  description = site.description,
+  type = 'website',
+  noindex = false,
+  image = site.ogImage,
+  imageAlt = `${site.title}：${site.tagline}`,
+  publishedTime,
+  modifiedTime,
+  tags = [],
+  breadcrumbs = [],
+  jsonLd = [],
+} = Astro.props;
+
 const pageTitle = title ? `${title} · ${site.title}` : `${site.title} · ${site.tagline}`;
-const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
+const canonical = absoluteUrl(normalizePath(Astro.url.pathname));
+const imageUrl = absoluteUrl(image);
+const robots = noindex
+  ? 'noindex, follow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+const nodes: JsonLdNode[] = [websiteLd(), personLd(), ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd])];
+if (breadcrumbs.length > 0) nodes.push(breadcrumbLd(breadcrumbs));
+const ldJson = serializeLd(nodes);
 ---
 
 <!doctype html>
@@ -24,22 +61,42 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.author} />
+    <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />
     <meta name="theme-color" content="#fdfcf9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)" />
+
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.title} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={site.lang.replace('-', '_')} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+
+    {type === 'article' && publishedTime && (
+      <meta property="article:published_time" content={publishedTime.toISOString()} />
+    )}
+    {type === 'article' && modifiedTime && (
+      <meta property="article:modified_time" content={modifiedTime.toISOString()} />
+    )}
+    {type === 'article' && <meta property="article:author" content={`${site.url}/about/`} />}
+    {type === 'article' && tags.map((tag) => <meta property="article:tag" content={tag} />)}
+
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    <script type="application/ld+json" is:inline set:html={ldJson} />
     <script is:inline>
       (function () {
         try {

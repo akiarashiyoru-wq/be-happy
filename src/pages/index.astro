@@ -4,12 +4,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
 import { site } from '../site.config';
 import { sortPosts } from '../lib/posts';
+import { absoluteUrl, collectionPageLd } from '../lib/seo';
 
 const posts = sortPosts(await getCollection('blog', ({ data }) => !data.draft));
 const latest = posts.slice(0, site.homePostCount);
+const homeLd = collectionPageLd({
+  url: absoluteUrl('/'),
+  name: site.title,
+  description: site.description,
+  items: latest.map((post) => ({ name: post.data.title, path: `/blog/${post.id}/` })),
+});
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={homeLd}>
   <h1 class="sr-only">{site.title}</h1>
   <PostList posts={latest} emptyMessage={null} />
 </BaseLayout>

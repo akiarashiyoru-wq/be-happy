@@ -86,7 +86,21 @@ pinned: false # true 置顶
 正文……
 ```
 
-完整语法见站内文章《写作速查：Markdown 与 frontmatter》。
+字段说明见 `src/content/blog/_template.md`，复制改名后把 `draft` 改成 `false` 即可发布。
+
+
+## SEO
+
+站点的 SEO 元数据全部在构建时生成，不需要额外配置：
+
+- `src/layouts/BaseLayout.astro`：`<title>`、description、canonical、robots、Open Graph、Twitter Card、JSON-LD
+- `src/lib/seo.ts`：WebSite / Person / BlogPosting / CollectionPage / BreadcrumbList 结构化数据，以及路径归一化
+- `public/og.png`：1200×630 分享卡片，换图时保持同名同尺寸即可
+- `public/robots.txt`：指向 `sitemap-index.xml`
+- `@astrojs/sitemap`：每次构建自动生成 `sitemap-index.xml`，已排除 404
+- `public/_headers`：静态资源长缓存与基础安全头
+
+上线后建议去 [Google Search Console](https://search.google.com/search-console) 和 [Bing Webmaster Tools](https://www.bing.com/webmasters) 添加 `soofun.icu`，提交 `https://soofun.icu/sitemap-index.xml`。新文章要写 `description`，它会成为搜索结果摘要和分享描述。
 
 ## 目录
 

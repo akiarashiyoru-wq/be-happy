@@ -1,12 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../site.config';
+import { profilePageLd, publicEmail } from '../lib/seo';
+
+const email = publicEmail();
+const description = `关于 ${site.author}：${site.tagline}`;
 ---
 
-<BaseLayout title="关于" description="关于本站和作者">
+<BaseLayout
+  title="关于"
+  description={description}
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '关于', path: '/about/' },
+  ]}
+  jsonLd={profilePageLd()}
+>
   <h1 class="page-title">关于</h1>
   <div class="prose">
     <p>
-      你好，我是 <strong>YOUR NAME</strong>
+      你好，我是 <strong>{site.author}</strong>
       。这里是我的个人博客，用来记录技术笔记、读书和生活中值得留下的东西。
     </p>
     <p>
@@ -23,9 +36,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         订阅：<a href="/rss.xml">RSS</a>
       </li>
     </ul>
-    <h2>联系我</h2>
-    <p>
-      邮箱：<a href="mailto:you@example.com">you@example.com</a>
-    </p>
+    {email && (
+      <>
+        <h2>联系我</h2>
+        <p>
+          邮箱：<a href={`mailto:${email}`}>{email}</a>
+        </p>
+      </>
+    )}
   </div>
 </BaseLayout>

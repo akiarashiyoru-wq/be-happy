@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../site.config';
+import { absoluteUrl, collectionPageLd } from '../../lib/seo';
 
 const posts = await getCollection('blog', ({ data }) => !data.draft);
 const counts = new Map<string, number>();
@@ -10,9 +12,27 @@ for (const post of posts) {
   }
 }
 const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const description =
+  tags.length > 0
+    ? `${site.title}的全部标签，共 ${tags.length} 个，按文章数量排序。`
+    : `${site.title}的全部标签。`;
+const tagsLd = collectionPageLd({
+  url: absoluteUrl('/tags/'),
+  name: `标签 · ${site.title}`,
+  description,
+  items: tags.map(([tag]) => ({ name: `#${tag}`, path: `/tags/${encodeURIComponent(tag)}/` })),
+});
 ---
 
-<BaseLayout title="标签" description="按标签浏览文章">
+<BaseLayout
+  title="标签"
+  description={description}
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '标签', path: '/tags/' },
+  ]}
+  jsonLd={tagsLd}
+>
   <h1 class="page-title">标签</h1>
   <p class="page-lede">共 {tags.length} 个标签。</p>
   {tags.length === 0 ? (
