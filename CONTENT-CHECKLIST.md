@@ -11,7 +11,8 @@
 | Cloudflare Pages 项目 | `be-happy`                                                 |
 | 部署方式              | Pages Git 集成：push 到 `main` 自动构建                    |
 | 构建配置              | 预设 Astro / `npm run build` / 输出 `dist`                 |
-| 自定义域名            | `soofun.icu`（Cloudflare 已添加，等待 DNSPod 改 NS 生效，见 F 节） |
+| 线上地址（自定义域名） | https://soofun.icu ／ https://www.soofun.icu（2026-12-09 实测 200） |
+| 自定义域名            | soofun.icu + www，已绑定 Pages 项目并验证通过（见 F 节） |
 | 仍未替换的占位        | 作者 `YOUR NAME`、邮箱 `you@example.com`、关于页、社交链接 |
 
 下面「状态」列里，`已填` 是当前值，可以直接用也可以改；`待填` 需要你替换。
@@ -49,7 +50,7 @@
 | 17  | GitHub 用户名 + 仓库名  | 已建：`akiarashiyoru-wq/be-happy`，Public                               |
 | 18  | Cloudflare 账号         | 已在 `akiarashiyoru@gmail.com` 下完成部署                               |
 | 19  | Cloudflare Pages 项目名 | `be-happy`，默认域名 `https://be-happy-6ne.pages.dev`                   |
-| 20  | 自定义域名 **[选填]**   | 已用 `soofun.icu`：Cloudflare zone 已加、DNS 记录已配，**只差 DNSPod 改 NS**，步骤见 F 节 |
+| 20  | 自定义域名 **[选填]**   | 已用 `soofun.icu`：zone 已激活、已绑定 Pages、实测 200，见 F 节 |
 | 21  | `CLOUDFLARE_API_TOKEN`  | 仅 GitHub Actions 方式需要；当前用 Git 集成，不用填                     |
 | 22  | `CLOUDFLARE_ACCOUNT_ID` | 同上，不用填                                                            |
 
@@ -72,23 +73,22 @@ git push
 
 约 1 分钟后自动上线。改了 `src/site.config.ts`、`about.astro`、favicon 都要走这一步，否则线上不变。
 
-## F. 自定义域名 soofun.icu
+## F. 自定义域名 soofun.icu（已完成）
+
+2026-12-09 已完成全流程，`https://soofun.icu` 与 `https://www.soofun.icu` 均实测 200，证书由 Cloudflare 自动签发，`www` 与根域都挂在同一个 Pages 项目上。下面的信息留档，以后换域名或迁移时对照。
 
 | 项 | 值 |
 | --- | --- |
-| Cloudflare zone | `soofun.icu`（Free，当前状态：挂起，等待 NS 生效） |
-| Cloudflare 分配的 NS | `viddy.ns.cloudflare.com` / `virginia.ns.cloudflare.com` |
-| 当前 NS（DNSPod） | `clara.dnspod.net` / `jared.dnspod.net` |
-| DNS 记录（已在 Cloudflare 加好） | 根域 `soofun.icu` CNAME → `be-happy-6ne.pages.dev`（已代理）；`www` CNAME → `be-happy-6ne.pages.dev`（已代理） |
+| Cloudflare zone | `soofun.icu`（Free，状态：活动 / Active） |
+| Cloudflare NS | `viddy.ns.cloudflare.com` / `virginia.ns.cloudflare.com` |
+| DNS 记录 | 根域与 `www` 均为 CNAME → `be-happy-6ne.pages.dev`（已代理） |
+| Pages 自定义域 | `soofun.icu`、`www.soofun.icu`，状态均 active |
+| SSL | Cloudflare Universal SSL 自动签发，无需手动续期 |
 
-还差最后一步，需要你在域名服务商（DNSPod）改 NS：
+已验证项：
 
-1. 登录 https://www.dnspod.cn/ → 我的域名 → `soofun.icu` → 域名设置里的「DNS 解析 / 修改 DNS 服务器」。
-2. 删掉现有的 `clara.dnspod.net`、`jared.dnspod.net`，填入 Cloudflare 给的两条：
-   - `viddy.ns.cloudflare.com`
-   - `virginia.ns.cloudflare.com`
-3. 保存。Cloudflare 会自动轮询，通常几分钟到 24 小时内 zone 从「挂起」变「活动」。
-4. 如果 DNSPod 那边开着 DNSSEC，先关掉再改 NS，否则会解析失败。
-5. zone 激活后，打开 Pages 项目 `be-happy` → 自定义域 → 添加 `soofun.icu`（这次不会再被拦），再用 `https://soofun.icu` 验证 200。
+- 首页 200，标题 `Be Happy · 记录代码、生活，和一点不务正业的快乐。`
+- `/robots.txt` 与 `/sitemap-0.xml` 中所有地址均为 `https://soofun.icu/...`
+- `src/site.config.ts` 的 `url` 已是 `https://soofun.icu`
 
-> 说明：第 6 项 `url` 和 `public/robots.txt` 已经改成 `https://soofun.icu`。NS 生效前通过 `be-happy-6ne.pages.dev` 访问时，页面里的 canonical / RSS / sitemap 地址会指向 `soofun.icu`，这是预期行为。
+以后如果换域名，只需：在 Cloudflare 新增 zone 并把 Registrar 的 NS 指过去 → zone 激活后到 Pages 项目的「自定义域」加新域名 → 改 `src/site.config.ts` 的 `url` 和 `public/robots.txt` 的 Sitemap 行 → push。
