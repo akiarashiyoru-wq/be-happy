@@ -5,7 +5,7 @@
 - 框架：Astro 5（纯静态输出）
 - 样式：原生 CSS，支持深浅色主题、响应式
 - 内容：Markdown + Content Collections（frontmatter 校验、标签、RSS、sitemap）
-- 部署：Cloudflare Pages（Git 集成或 GitHub Actions）
+- 部署：Cloudflare Pages Git 集成，推送 `main` 自动构建
 
 ## 本地运行
 
@@ -26,47 +26,49 @@ npm run check      # 类型 / 语法检查
 另外记得：
 
 1. 改 `src/pages/about.astro` 的关于页正文；
-2. 绑定自定义域名后，把 `public/robots.txt` 里的 Sitemap 地址同步改成正式域名；
-3. 站点地址（`site.config.ts` 的 `url`）必须与实际域名一致，否则 sitemap、canonical、RSS 都是错的。
+2. 绑定自定义域名后，把 `public/robots.txt` 里的 Sitemap 地址和 `src/site.config.ts` 的 `url` 同步改成正式域名；
+3. 站点地址必须与实际域名一致，否则 sitemap、canonical、RSS 都是错的。
 
-## 部署
+## 发布
 
-### 方式一：Cloudflare Pages Git 集成（推荐）
+改完内容保存后，在仓库目录执行：
 
-1. 在 GitHub 建仓库并推送本仓库（见下方）。
-2. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**，选中仓库。
-3. 构建配置：Framework preset `Astro`，Build command `npm run build`，Output directory `dist`，环境变量 `NODE_VERSION=22`。
-4. **Save and Deploy**。
-5. 如果仓库里有 `.github/workflows/deploy.yml`，删掉它，避免重复构建；仓库里同时留着也不会影响页面，只是同一次 push 会构建两遍。
-
-### 方式二：GitHub Actions
-
-1. 在 Cloudflare 创建 API Token（模板 `Edit Cloudflare Workers`，权限含 Pages），并在仓库 Settings → Secrets and variables → Actions 添加：
-   - `CLOUDFLARE_API_TOKEN`
-   - `CLOUDFLARE_ACCOUNT_ID`
-2. 首次需要先在 Cloudflare 建一个同名 Pages 项目：`be-happy`（或改 workflow 和 `wrangler.jsonc` 里的 `project-name`）。
-3. push 到 `main` 即自动构建部署。
-
-### 推送仓库
-
-```bash
-git init
-git add .
-git commit -m "init: astro blog"
-git branch -M main
-git remote add origin https://github.com/<用户名>/<仓库名>.git
-git push -u origin main
+```powershell
+git add -A
+git commit -m "填写站点信息"
+git push
 ```
+
+Cloudflare 会在 1 分钟左右自动构建并上线。构建日志在 Pages 项目的「部署」页。
+
+只写文章也一样：放进 `src/content/blog/`，push 即可。
+
+## 部署配置（已就绪）
+
+- Cloudflare Pages 项目：`be-happy`
+- 默认域名：https://be-happy-6ne.pages.dev
+- 生产分支：`main`，自动部署已启用
+- 框架预设：Astro，构建命令 `npm run build`，输出目录 `dist`
+
+如果之后要换构建命令或 Node 版本，在 Pages 项目 → 设置 → 构建 / 变量和密钥里改；`.nvmrc` 已固定 Node 22。
+
+### 备选：GitHub Actions
+
+仓库当前没有 workflow 文件，走 Dashboard 的 Git 集成即可。若想改成 Actions 部署：
+
+1. 在 Cloudflare 创建 API Token（模板 `Edit Cloudflare Workers`，权限含 Pages），在仓库 Settings → Secrets and variables → Actions 添加 `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`；
+2. 新建 `.github/workflows/deploy.yml`，用 `cloudflare/wrangler-action@v3` 执行 `pages deploy dist --project-name=be-happy`；
+3. 在 Pages 项目 → 设置 → 构建里断开 Git 连接，避免一次 push 构建两遍。
 
 ### 自定义域名
 
-Pages 项目 → **Custom domains** → **Set up a custom domain**，按提示添加 CNAME：
+Pages 项目 → **自定义域名** → **设置自定义域名**，按提示添加 CNAME：
 
 ```text
-blog.example.com  CNAME  <项目名>.pages.dev
+blog.example.com  CNAME  be-happy-6ne.pages.dev
 ```
 
-域名托管在 Cloudflare 时会自动建记录、自动签发证书。
+域名托管在 Cloudflare 时会自动建记录、自动签发证书。绑好后记得改 `src/site.config.ts` 的 `url` 和 `public/robots.txt`。
 
 ## 写作
 
@@ -100,11 +102,9 @@ src/
   lib/                   日期 / 阅读时长 / 排序工具
   styles/global.css     全站样式
 public/                 favicon、robots.txt、图片
-.github/workflows/      Actions 部署（可选）
 wrangler.jsonc          Pages 项目配置
 ```
 
 ## 许可
 
 文章内容归作者所有；代码部分可自由取用。
-
