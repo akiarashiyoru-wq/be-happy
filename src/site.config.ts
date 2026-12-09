@@ -26,7 +26,7 @@ export const site = {
   author: '老登',
 
   /** [选填] 公开邮箱，留空则不显示在页脚 */
-  email: 'you@example.com',
+  email: '',
 
   /** [必填] 线上地址，末尾不要斜杠。绑定自定义域名后改成自己的域名 */
   url: 'https://soofun.icu',
@@ -43,9 +43,9 @@ export const site = {
   /** [必填] 顶部导航，按顺序显示 */
   nav: [
     { label: '首页', href: '/' },
-    { label: '文章', href: '/blog' },
-    { label: '标签', href: '/tags' },
-    { label: '关于', href: '/about' },
+    { label: '文章', href: '/blog/' },
+    { label: '标签', href: '/tags/' },
+    { label: '关于', href: '/about/' },
   ] as { label: string; href: string }[],
 
   /** [选填] 社交链接，显示在页脚；不需要的整行删掉即可 */

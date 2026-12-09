@@ -9,10 +9,11 @@ interface Props {
   emptyMessage?: string | null;
 }
 
-const { posts, emptyMessage = '还没有文章。在 src/content/blog/ 里新建一个 .md 文件即可开始。' } = Astro.props;
+const { posts, emptyMessage = '还没有文章。在 src/content/blog/ 里新建一个 .md 文件即可开始。' } =
+  Astro.props;
 ---
 
-{(posts.length > 0) ? (
+{posts.length > 0 ? (
   <ol class="post-list">
     {posts.map((post) => (
       <li class="post-item">

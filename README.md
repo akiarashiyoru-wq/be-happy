@@ -25,7 +25,7 @@ npm run check      # 类型 / 语法检查
 
 另外记得：
 
-1. 改 `src/pages/about.astro` 的关于页正文；
+1. 关于页正文已成稿，想换措辞直接编辑 `src/pages/about.astro`；
 2. 绑定自定义域名后，把 `public/robots.txt` 里的 Sitemap 地址和 `src/site.config.ts` 的 `url` 同步改成正式域名；
 3. 站点地址必须与实际域名一致，否则 sitemap、canonical、RSS 都是错的。
 
@@ -54,7 +54,7 @@ Cloudflare 会在 1 分钟左右自动构建并上线。构建日志在 Pages �
 
 ### 备选：GitHub Actions
 
-仓库当前没有 workflow 文件，走 Dashboard 的 Git 集成即可。若想改成 Actions 部署：
+仓库里有 `.github/workflows/ci.yml`：push / PR 到 `main` 会跑 `npm run check` + `npm run build`，只做质量检查，不负责部署（部署仍走 Dashboard 的 Git 集成）。若想改成 Actions 部署：
 
 1. 在 Cloudflare 创建 API Token（模板 `Edit Cloudflare Workers`，权限含 Pages），在仓库 Settings → Secrets and variables → Actions 添加 `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`；
 2. 新建 `.github/workflows/deploy.yml`，用 `cloudflare/wrangler-action@v3` 执行 `pages deploy dist --project-name=be-happy`；
@@ -65,10 +65,10 @@ Cloudflare 会在 1 分钟左右自动构建并上线。构建日志在 Pages �
 Pages 项目 → **自定义域名** → **设置自定义域名**，按提示添加 CNAME：
 
 ```text
-blog.example.com  CNAME  be-happy-6ne.pages.dev
+soofun.icu  CNAME  be-happy-6ne.pages.dev
 ```
 
-域名托管在 Cloudflare 时会自动建记录、自动签发证书。绑好后记得改 `src/site.config.ts` 的 `url` 和 `public/robots.txt`。
+域名托管在 Cloudflare 时会自动建记录、自动签发证书。绑好后记得改 `src/site.config.ts` 的 `url` 和 `public/robots.txt`。当前 `soofun.icu` 与 `www.soofun.icu` 均已绑定，不做 www 跳转。
 
 ## 写作
 
@@ -88,7 +88,6 @@ pinned: false # true 置顶
 
 字段说明见 `src/content/blog/_template.md`，复制改名后把 `draft` 改成 `false` 即可发布。
 
-
 ## SEO
 
 站点的 SEO 元数据全部在构建时生成，不需要额外配置：
@@ -97,10 +96,10 @@ pinned: false # true 置顶
 - `src/lib/seo.ts`：WebSite / Person / BlogPosting / CollectionPage / BreadcrumbList 结构化数据，以及路径归一化
 - `public/og.png`：1200×630 分享卡片，换图时保持同名同尺寸即可
 - `public/robots.txt`：指向 `sitemap-index.xml`
-- `@astrojs/sitemap`：每次构建自动生成 `sitemap-index.xml`，已排除 404
+- `@astrojs/sitemap`：每次构建自动生成 `sitemap-index.xml`，已排除 404\n- `astro.config.ts`：`trailingSlash: 'always'`，页面统一带尾斜杠，`/about` 由 Cloudflare 308 到 `/about/`，canonical 不会出现两个版本
 - `public/_headers`：静态资源长缓存与基础安全头
 
-上线后建议去 [Google Search Console](https://search.google.com/search-console) 和 [Bing Webmaster Tools](https://www.bing.com/webmasters) 添加 `soofun.icu`，提交 `https://soofun.icu/sitemap-index.xml`。新文章要写 `description`，它会成为搜索结果摘要和分享描述。
+Google Search Console 与 Bing Webmaster Tools 均已验证 `soofun.icu` 并提交 `https://soofun.icu/sitemap-index.xml`。新文章要写 `description`，它会成为搜索结果摘要和分享描述。
 
 ## 目录
 

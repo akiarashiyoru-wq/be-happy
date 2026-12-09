@@ -8,15 +8,18 @@ import { absoluteUrl, collectionPageLd } from '../lib/seo';
 
 const posts = sortPosts(await getCollection('blog', ({ data }) => !data.draft));
 const latest = posts.slice(0, site.homePostCount);
-const homeLd = collectionPageLd({
-  url: absoluteUrl('/'),
-  name: site.title,
-  description: site.description,
-  items: latest.map((post) => ({ name: post.data.title, path: `/blog/${post.id}/` })),
-});
+const homeLd =
+  latest.length > 0
+    ? collectionPageLd({
+        url: absoluteUrl('/'),
+        name: site.title,
+        description: site.description,
+        items: latest.map((post) => ({ name: post.data.title, path: `/blog/${post.id}/` })),
+      })
+    : [];
 ---
 
 <BaseLayout jsonLd={homeLd}>
   <h1 class="sr-only">{site.title}</h1>
-  <PostList posts={latest} emptyMessage={null} />
+  <PostList posts={latest} emptyMessage="还没有文章。" />
 </BaseLayout>

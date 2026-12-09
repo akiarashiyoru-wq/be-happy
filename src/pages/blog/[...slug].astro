@@ -36,7 +36,7 @@ const articleLd = blogPostingLd({
   published: pubDate,
   modified: updatedDate,
   tags,
-  image: site.ogImage,
+  image: post.data.image ?? site.ogImage,
   words: wordCount(post.body),
   minutes,
 });
@@ -49,6 +49,7 @@ const articleLd = blogPostingLd({
   publishedTime={pubDate}
   modifiedTime={updatedDate}
   tags={tags}
+  image={post.data.image ?? site.ogImage}
   imageAlt={title}
   breadcrumbs={[
     { name: '首页', path: '/' },
@@ -81,7 +82,7 @@ const articleLd = blogPostingLd({
     </div>
 
     <footer class="article-foot">
-      <a href="/blog">← 返回文章列表</a>
+      <a href="/blog/">← 返回文章列表</a>
       {(prev || next) && (
         <nav class="pager" aria-label="上一篇 / 下一篇">
           {prev ? (
@@ -105,5 +106,3 @@ const articleLd = blogPostingLd({
     </footer>
   </article>
 </BaseLayout>
-
-

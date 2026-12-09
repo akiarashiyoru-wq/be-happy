@@ -10,6 +10,8 @@ const blog = defineCollection({
     updatedDate: z.coerce.date().optional(),
     draft: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
+    /** 可选：文章分享图，放在 public/ 下，例如 /images/cover.png */
+    image: z.string().optional(),
     /** 可选：置顶到首页最前面 */
     pinned: z.boolean().default(false),
   }),

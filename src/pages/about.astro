@@ -20,17 +20,16 @@ const description = `关于 ${site.author}：${site.tagline}`;
   <div class="prose">
     <p>
       你好，我是 <strong>{site.author}</strong>
-      。这里是我的个人博客，用来记录技术笔记、读书和生活中值得留下的东西。
+      。这里是我的个人博客，记录技术笔记、读书，以及生活里值得留下的东西。
     </p>
-    <p>
-      这个页面是占位内容，改成你自己的介绍即可，文件在 <code>src/pages/about.astro</code>。
-    </p>
+    <p>{site.tagline}</p>
+    <p>写给自己，也写给碰巧路过的人。</p>
     <h2>关于本站</h2>
     <ul>
-      <li>框架：Astro（静态输出，零客户端 JS 负担）</li>
+      <li>框架：Astro，静态输出，客户端没有框架运行时</li>
       <li>托管：Cloudflare Pages</li>
       <li>
-        代码：GitHub，推送 <code>main</code> 分支自动构建部署
+        更新：推送到 GitHub 的 <code>main</code> 分支后自动构建部署
       </li>
       <li>
         订阅：<a href="/rss.xml">RSS</a>

@@ -86,7 +86,9 @@ export function blogPostingLd(input: {
     publisher: { '@type': 'Person', '@id': `${site.url}/#person`, name: site.author },
     isPartOf: { '@id': `${site.url}/#website` },
     inLanguage: site.lang,
-    ...(input.tags.length > 0 ? { keywords: input.tags.join(', '), articleSection: input.tags[0] } : {}),
+    ...(input.tags.length > 0
+      ? { keywords: input.tags.join(', '), articleSection: input.tags[0] }
+      : {}),
     ...(input.words > 0 ? { wordCount: input.words } : {}),
     timeRequired: `PT${input.minutes}M`,
   };
@@ -118,16 +120,21 @@ export function collectionPageLd(input: {
     description: input.description,
     inLanguage: site.lang,
     isPartOf: { '@id': `${site.url}/#website` },
-    mainEntity: {
-      '@type': 'ItemList',
-      numberOfItems: input.items.length,
-      itemListElement: input.items.map((item, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: item.name,
-        url: absoluteUrl(normalizePath(item.path)),
-      })),
-    },
+    // 空列表不输出 ItemList，避免结构化数据里出现 numberOfItems: 0 的空壳
+    ...(input.items.length > 0
+      ? {
+          mainEntity: {
+            '@type': 'ItemList',
+            numberOfItems: input.items.length,
+            itemListElement: input.items.map((item, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              name: item.name,
+              url: absoluteUrl(normalizePath(item.path)),
+            })),
+          },
+        }
+      : {}),
   };
 }
 
@@ -150,5 +157,3 @@ export function serializeLd(nodes: JsonLdNode[]): string {
     '\\u003c',
   );
 }
-
-

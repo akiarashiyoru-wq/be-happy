@@ -3,6 +3,7 @@ title: '文章标题'
 description: '一句话摘要，显示在列表和 RSS 里'
 pubDate: 2026-12-09
 tags: ['标签一']
+# image: '/images/cover.png'
 draft: true
 pinned: false
 ---

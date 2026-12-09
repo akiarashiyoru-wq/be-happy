@@ -48,7 +48,11 @@ const robots = noindex
   ? 'noindex, follow'
   : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
-const nodes: JsonLdNode[] = [websiteLd(), personLd(), ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd])];
+const nodes: JsonLdNode[] = [
+  websiteLd(),
+  personLd(),
+  ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd]),
+];
 if (breadcrumbs.length > 0) nodes.push(breadcrumbLd(breadcrumbs));
 const ldJson = serializeLd(nodes);
 ---
@@ -58,13 +62,15 @@ const ldJson = serializeLd(nodes);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="format-detection" content="telephone=no" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.author} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="author" href="/about/" />
     <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />
     <meta name="theme-color" content="#fdfcf9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)" />
@@ -110,7 +116,7 @@ const ldJson = serializeLd(nodes);
   </head>
   <body>
     <Header />
-    <main>
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <Footer />

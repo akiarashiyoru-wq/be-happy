@@ -2,8 +2,15 @@
 import { site } from '../site.config';
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const isActive = (href: string) => href !== '/' && path.startsWith(href);
+const isActive = (href: string) => {
+  const base = href.replace(/\/+$/, '') || '/';
+  return base === '/' ? path === '/' : path === base || path.startsWith(`${base}/`);
+};
 ---
+
+<a class="skip-link" href="#main-content">
+  跳到正文
+</a>
 
 <header class="site-header">
   <div class="site-header__inner">
@@ -17,18 +24,18 @@ const isActive = (href: string) => href !== '/' && path.startsWith(href);
           {item.label}
         </a>
       ))}
-      <button
-        class="theme-toggle"
-        id="theme-toggle"
-        type="button"
-        aria-label="切换深浅色主题"
-        title="切换深浅色主题"
-      >
-        <span id="theme-toggle-icon" aria-hidden="true">
-          ◐
-        </span>
-      </button>
     </nav>
+    <button
+      class="theme-toggle"
+      id="theme-toggle"
+      type="button"
+      aria-label="切换深浅色主题"
+      title="切换深浅色主题"
+    >
+      <span id="theme-toggle-icon" aria-hidden="true">
+        ◐
+      </span>
+    </button>
   </div>
 </header>
 

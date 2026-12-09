@@ -1,17 +1,23 @@
 ---
 import { site } from '../site.config';
+import { publicEmail } from '../lib/seo';
 
 const year = new Date().getFullYear();
+const email = publicEmail();
 const copyright = (site.copyright || '© {year} {author}.')
   .replace('{year}', String(year))
   .replace('{author}', site.author);
+const links = site.social.filter(
+  (link) =>
+    link.href.startsWith('/') || (/^https?:\/\//i.test(link.href) && !/YOUR_/i.test(link.href)),
+);
 ---
 
 <footer class="site-footer">
   <div class="site-footer__inner">
     <p style="margin:0">{copyright}</p>
     <div class="site-footer__links">
-      {site.social.map((link) => (
+      {links.map((link) => (
         <a
           href={link.href}
           rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
@@ -20,8 +26,8 @@ const copyright = (site.copyright || '© {year} {author}.')
           {link.label}
         </a>
       ))}
-      {site.email && (
-        <a href={`mailto:${site.email}`} rel="noopener noreferrer">
+      {email && (
+        <a href={`mailto:${email}`} rel="noopener noreferrer">
           邮件
         </a>
       )}
