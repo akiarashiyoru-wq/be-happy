@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://be-happy.pages.dev/sitemap-index.xml
+Sitemap: https://be-happy-6ne.pages.dev/sitemap-index.xml

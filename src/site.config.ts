@@ -26,7 +26,7 @@ export const site = {
   email: 'you@example.com',
 
   /** [必填] 线上地址，末尾不要斜杠。绑定自定义域名后改成自己的域名 */
-  url: 'https://be-happy.pages.dev',
+  url: 'https://be-happy-6ne.pages.dev',
 
   /**
    * [必填] 站点语言：zh-CN / zh-TW / en / ja ...
