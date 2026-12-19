@@ -1,0 +1,175 @@
+---
+const estimateStartedAt = new Date('2026-12-19T10:00:00+08:00');
+const monthlyCost = 25;
+const monthlyFreeAllowance = 5;
+const credits = 200;
+const monthlySpend = monthlyCost - monthlyFreeAllowance;
+const daysOfCredit = Math.floor((credits / monthlySpend) * 30);
+const estimatedEnd = new Date(estimateStartedAt.getTime() + daysOfCredit * 86_400_000);
+const endLabel = new Intl.DateTimeFormat('zh-CN', {
+  dateStyle: 'long',
+  timeZone: 'Asia/Shanghai',
+}).format(estimatedEnd);
+
+const units = [
+  { label: '天', seconds: 86_400 },
+  { label: '小时', seconds: 3_600, cycle: 24 },
+  { label: '分', seconds: 60, cycle: 60 },
+  { label: '秒', seconds: 1, cycle: 60 },
+];
+---
+
+<section class="server-countdown" aria-labelledby="countdown-title">
+  <p class="eyebrow">AWS EC2 · 预算估算</p>
+  <h1 id="countdown-title">服务器生命倒计时</h1>
+  <p class="end-date">
+    赠金预计用到 <time datetime={estimatedEnd.toISOString()}>{endLabel}</time>
+  </p>
+
+  <div class="clock" role="timer" aria-label="预计剩余时间" data-end={estimatedEnd.toISOString()}>
+    {units.map(({ label, seconds, cycle }) => (
+      <div class="clock-unit">
+        <span class="digits" data-seconds={seconds} data-cycle={cycle}>
+          ––
+        </span>
+        <span class="unit-label">{label}</span>
+      </div>
+    ))}
+  </div>
+
+  <dl class="budget">
+    <div>
+      <dt>每月费用</dt>
+      <dd>${monthlyCost}</dd>
+    </div>
+    <div>
+      <dt>每月免费额度折算</dt>
+      <dd>−${monthlyFreeAllowance}</dd>
+    </div>
+    <div>
+      <dt>AWS 赠金</dt>
+      <dd>${credits}</dd>
+    </div>
+  </dl>
+  <p class="note">
+    按每月 30 天、预计净支出 ${monthlySpend} 计算。实际可用时间取决于用量和赠金有效期。
+  </p>
+</section>
+
+<script>
+  const clock = document.querySelector<HTMLElement>('.clock[data-end]');
+
+  if (clock?.dataset.end) {
+    const end = Date.parse(clock.dataset.end);
+    const digits = Array.from(clock.querySelectorAll<HTMLElement>('[data-seconds]'), (element) => ({
+      element,
+      seconds: Number(element.dataset.seconds),
+      cycle: Number(element.dataset.cycle),
+    }));
+
+    const render = () => {
+      const remaining = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+
+      for (const { element, seconds, cycle } of digits) {
+        const value = Math.floor(remaining / seconds);
+        element.textContent = String(cycle ? value % cycle : value).padStart(2, '0');
+      }
+
+      return remaining > 0;
+    };
+
+    if (render()) {
+      const timer = window.setInterval(() => {
+        if (!render()) window.clearInterval(timer);
+      }, 1000);
+    }
+  }
+</script>
+
+<style>
+  .server-countdown {
+    margin-block: clamp(1rem, 6vw, 4rem) 2rem;
+    padding: clamp(1.15rem, 4vw, 2.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(145deg, var(--accent-soft), transparent 58%), var(--bg-soft);
+  }
+
+  .eyebrow,
+  .unit-label {
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 650;
+  }
+
+  h1 {
+    margin: 0.35rem 0 0;
+    font-size: clamp(1.5rem, 4.8vw, 2.65rem);
+    line-height: 1.25;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .end-date {
+    margin-top: 0.4rem;
+    color: var(--fg-soft);
+    font-size: 0.95rem;
+  }
+
+  .clock,
+  .budget {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .clock {
+    grid-template-columns: 1.2fr repeat(3, 1fr);
+    margin-block: 1.65rem;
+  }
+
+  .clock-unit {
+    display: grid;
+    justify-items: center;
+    padding: 0.8rem 0.2rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+  }
+
+  .digits {
+    font-family: var(--font-mono);
+    font-size: clamp(1.25rem, 7vw, 3.25rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 650;
+    line-height: 1.12;
+  }
+
+  .unit-label {
+    margin-top: 0.4rem;
+  }
+
+  .budget {
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  dt,
+  .note {
+    color: var(--fg-soft);
+    font-size: 0.8rem;
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-weight: 650;
+  }
+
+  .note {
+    margin-top: 0.75rem;
+  }
+</style>
