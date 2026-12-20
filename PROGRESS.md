@@ -1,6 +1,6 @@
 # 老登开心点一期实施进度
 
-更新日期为 2026-12-21。当前工作树位于 `E:\aws\be-happy`。正确 Cloudflare 账户中的生产 Worker、D1 与 Pages 项目 `be-happy` 已存在，Worker 健康检查和 D1 迁移已核验。Pages 生产变量 `PUBLIC_API_URL` 已保存，但新构建尚未部署。对 Pages 最近部署的重试失败，Cloudflare 日志报 GitHub 找不到本地提交 `d2b7c2beeaf25b0d6a52496567249f04a3b9939d`，因为该提交尚未推到 `origin/main`。GitHub OAuth 新 Secret 已部署到生产 Worker，授权回调已抵达 `/account/`，随后因 Pages 构建未包含 `PUBLIC_API_URL` 而显示账户 API 未配置。尚未验证登录后的资料、初始积分及业务流程。详见 [`ACCEPTANCE.md`](./ACCEPTANCE.md)。
+更新日期为 2026-12-21。当前工作树位于 `E:\aws\be-happy`。正确 Cloudflare 账户中的生产 Worker、D1 与 Pages 项目 `be-happy` 已存在，Worker 健康检查和 D1 迁移已核验。Pages 提交 `56014fe` 已推送并成功部署为生产版本 `9990c883`。OAuth callback 已抵达 `/account/`，但线上 HTML 的 `data-api-base` 为空。Cloudflare 控制台显示生产变量已保存，构建日志却列出无构建变量。已在本地 `wrangler.jsonc` 增加顶层生产 API/OAuth 变量和 `preview` 环境覆盖，并用显式环境变量做本地构建验证，静态账户页生成了正确 Worker API 地址。配置修复待推送和线上复测。登录后的资料、初始积分及业务流程仍未验证。详见 [`ACCEPTANCE.md`](./ACCEPTANCE.md)。
 
 ## 已完成
 

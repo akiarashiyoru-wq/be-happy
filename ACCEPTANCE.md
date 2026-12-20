@@ -1,6 +1,6 @@
 # 老登开心点部署与验收记录
 
-更新日期为 2026-12-21。正确 Cloudflare 账户中的生产 Worker 与独立 D1 已部署，Worker 健康检查正常。Pages 项目 `be-happy` 已关联生产域名，当前线上站点尚未包含本地生产部署提交 `d2b7c2b`。Cloudflare 重试最新部署时因 GitHub 返回 `not our ref d2b7c2beeaf25b0d6a52496567249f04a3b9939d` 而失败，本地提交尚未推送到 `origin/main`。Pages 生产变量 `PUBLIC_API_URL=https://soofun-api-production.akiarashiyoru.workers.dev` 已保存，等待成功构建后验证。生产 GitHub OAuth App 已创建，新 Worker Secret 已部署；授权 callback 已抵达 `/account/`，当时页面因 API 地址未生效显示账户 API 未配置。登录后账号数据、初始 300 积分与下注等流程仍待验证。本记录不代表生产 Pages 更新或一期全部验收通过。
+更新日期为 2026-12-21。正确 Cloudflare 账户中的生产 Worker 与独立 D1 已部署，Worker 健康检查正常。Pages 项目 `be-happy` 已关联生产域名，`d2b7c2b` 后续提交 `56014fe` 已推送到 `origin/main`，Pages 生产部署 `9990c883` 已成功并绑定自定义域。线上账户页 `document.body.dataset.apiBase` 实测为空，仍显示“账户 API 未配置”。Cloudflare 控制台的生产变量表中存在 `PUBLIC_API_URL`，但构建日志的 Wrangler 配置摘要为“Build environment variables: (none found)”。本地已将生产 API 地址及 `PUBLIC_AUTH_ENABLED=true` 写入根 `wrangler.jsonc` 的 `vars`，并为 `env.preview` 设置预览 Worker 地址与关闭 OAuth。该配置修复待推送和生产/预览构建验证。生产 GitHub OAuth App 已创建，新 Worker Secret 已部署；授权 callback 已抵达 `/account/`，当时页面因 API 地址未生效显示账户 API 未配置。登录后账号数据、初始 300 积分与下注等流程仍待验证。本记录不代表生产 Pages 更新或一期全部验收通过。
 
 ## 预览环境
 

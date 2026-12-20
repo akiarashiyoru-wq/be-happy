@@ -1,5 +1,17 @@
 {
   "name": "be-happy",
   "pages_build_output_dir": "dist",
-  "compatibility_date": "2025-12-01"
+  "compatibility_date": "2025-12-01",
+  "vars": {
+    "PUBLIC_API_URL": "https://soofun-api-production.akiarashiyoru.workers.dev",
+    "PUBLIC_AUTH_ENABLED": "true"
+  },
+  "env": {
+    "preview": {
+      "vars": {
+        "PUBLIC_API_URL": "https://soofun-api-preview.lwmoonmoe.workers.dev",
+        "PUBLIC_AUTH_ENABLED": "false"
+      }
+    }
+  }
 }
