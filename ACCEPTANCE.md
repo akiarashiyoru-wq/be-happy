@@ -1,6 +1,6 @@
 # 老登开心点部署与验收记录
 
-更新日期为 2026-12-20。审计修复已发布到预览，生产 Pages、Worker 与独立 D1 已创建并部署。当前生产 Pages 预览地址可访问，但 soofun.icu 尚未绑定到新项目，域名仍由旧站点响应。生产 OAuth Secrets 尚未配置，所以登录与账号流程未开放。本记录不代表一期全部验收通过。
+更新日期为 2026-12-21。正确 Cloudflare 账户中的生产 Worker 与独立 D1 已部署，Worker 健康检查正常。Pages 项目 `be-happy` 已关联生产域名，当前线上站点尚未包含本地生产部署提交 `d2b7c2b`。Cloudflare 重试最新部署时因 GitHub 返回 `not our ref d2b7c2beeaf25b0d6a52496567249f04a3b9939d` 而失败，本地提交尚未推送到 `origin/main`。Pages 生产变量 `PUBLIC_API_URL=https://soofun-api-production.akiarashiyoru.workers.dev` 已保存，等待成功构建后验证。生产 GitHub OAuth App 已创建，新 Worker Secret 已部署；授权 callback 已抵达 `/account/`，当时页面因 API 地址未生效显示账户 API 未配置。登录后账号数据、初始 300 积分与下注等流程仍待验证。本记录不代表生产 Pages 更新或一期全部验收通过。
 
 ## 预览环境
 
@@ -23,8 +23,8 @@
 | 预览 Pages 与 Worker | 通过 | 首页和 Worker 健康检查在线返回 200 |
 | 独立预览 D1 与 migration | 通过 | 远程 migration 查询无待执行 migration，D1 ID 见上表 |
 | SEO 基础元数据 | 通过 | 页面 layout 输出 title、description、canonical 与 JSON-LD，预览 sitemap 和 robots 可访问 |
-| GitHub OAuth 与管理员登录 | 未完成 | Cloudflare `wrangler secret list` 实测为空。GitHub CLI 当前有效登录账号已通过 GitHub API 验证为 `soramoe`，与 `ADMIN_GITHUB_LOGIN` 配置一致。OAuth App Client ID 与 Secret 尚未创建/配置，故 OAuth start 仍不可用 |
-| 登录至点评完整端到端 | 未完成 | OAuth 尚不可用，未创建或伪造远程测试会话，故无法通过真实 Worker HTTP 流程完成 |
+| GitHub OAuth 配置 | 部分完成 | 生产 OAuth App「老登开心点」已创建，Client ID 与 callback 配置已核对。生产 Worker 的 `GITHUB_CLIENT_ID` 与轮换后的 `GITHUB_CLIENT_SECRET` 保存为加密 Secret。用户授权后的 callback 已抵达 `https://soofun.icu/account/`，表明 token exchange 已越过错误阶段。该次 Pages 版本没有 `PUBLIC_API_URL`，账户 API 未配置。现已在 Pages 生产环境保存 `PUBLIC_API_URL=https://soofun-api-production.akiarashiyoru.workers.dev`，待成功构建后复测。管理员仍配置为 `soramoe`，当前 OAuth 用户 `akiarashiyoru-wq` 是普通用户路径 |
+| 登录至点评完整端到端 | 未完成 | GitHub 用户授权和 OAuth callback token exchange 尚未实测，因此尚未运行真实登录、下注、撤销、管理员结算、点评与限频流程。未创建或伪造远程测试会话 |
 | 首页 Lighthouse 移动端 | 通过 | Performance 100、Accessibility 96、Best Practices 100、SEO 100 |
 | 首页 Lighthouse 桌面端 | 通过 | Performance 100、Accessibility 96、Best Practices 100、SEO 100 |
 | 390px 移动布局 | 待复测 | 本轮增加首页分类入口和排行榜/空状态元素，需在预览部署后重新生成截图与溢出检查 |
@@ -55,29 +55,28 @@
 
 | 项目 | 当前状态 |
 | --- | --- |
-| Pages 项目 | `be-happy-production`，部署地址为 [最新部署](https://64156c6b.be-happy-production.pages.dev/) 和 [稳定 Pages 地址](https://be-happy-production.pages.dev/) |
-| 生产构建 | canonical、sitemap 和 robots 使用 `https://soofun.icu/`，前端 API 指向生产 Worker，GitHub 登录保持关闭 |
-| Worker API | [https://soofun-api-production.lwmoonmoe.workers.dev](https://soofun-api-production.lwmoonmoe.workers.dev)，健康检查返回 `ok: true` 且 environment 为 `production` |
-| 生产 D1 | `soofun-api-production`，ID `ae0f052c-4a0c-4fa9-ba41-bf6958e2013d`，独立于预览库 |
-| Migration | `0001_initial.sql` 已远程应用，后续 migration 查询返回无待执行项 |
-| 自定义域名 | 尚未绑定。Cloudflare Pages 项目列表只显示 `be-happy-production.pages.dev`，没有 `soofun.icu` |
-| 现有生产站 | `https://soofun.icu/` 仍返回 HTTP 200，响应 `Last-Modified` 为 2026-12-19 02:31:32 GMT，说明旧站响应未切换 |
-| 授权范围 | Wrangler 当前账户为 `lwmoonmoe@gmail.com`，可见项目没有历史生产项目，Token scope 只有 `zone:read`，没有 DNS 写入权限 |
-| OAuth | 生产 Worker Secrets 返回空数组，GitHub OAuth 登录未启用 |
+| Cloudflare 账户 | `akiarashiyoru@gmail.com`，账户 ID `4281c3bc78b0a542dd651332dc0e16dd` |
+| Pages 项目 | `be-happy`，稳定地址为 [be-happy-6ne.pages.dev](https://be-happy-6ne.pages.dev/)，当前部署为 [ca4e39b4](https://ca4e39b4.be-happy-6ne.pages.dev/) |
+| 生产首页 | `https://soofun.icu/` 与 `https://www.soofun.icu/` 均返回 HTTP 200，新首页标题为「老登开心点 · 捡 AI 的便宜，先看这里」；两者 canonical 均为 `https://soofun.icu/` |
+| Pages 自定义域 | `soofun.icu` 与 `www.soofun.icu` 均显示活动且 SSL 已启用 |
+| DNS | apex 与 `www` 两条 CNAME 均指向 `be-happy-6ne.pages.dev` 且保持代理。`ai`、`ec2-preview`、Bing 验证和 Google 验证记录未修改 |
+| sitemap 与 robots | `https://soofun.icu/sitemap-index.xml` 和 `/robots.txt` 均返回 HTTP 200 |
+| Worker API | [生产 Worker 健康检查](https://soofun-api-production.akiarashiyoru.workers.dev/health) 返回 HTTP 200，`ok: true`、environment 为 `production` |
+| Worker 版本 | 原始应用部署 `2da52429-c363-4873-9288-2dc3014ef5c9`；最新 OAuth Secret 版本前缀 `ae591760` 已在 Cloudflare 部署页提升至 100% 流量。绑定生产 D1 `3cb8fddd-9711-4ca9-aa00-e5a0f2640441`，回调主机为 `soofun-api-production.akiarashiyoru.workers.dev` |
+| D1 迁移 | `soofun-api-production`，ID `3cb8fddd-9711-4ca9-aa00-e5a0f2640441`；迁移查询返回无待执行项 |
+| Worker Secrets | 生产设置页显示 `GITHUB_CLIENT_ID` 与 `GITHUB_CLIENT_SECRET` 均为加密 Secret。Secret 值没有保存到仓库。OAuth 起始路由使用正确 Client ID 和 callback 重定向通过 |
 
-生产资源配置保存在 [`worker/wrangler.production.jsonc`](./worker/wrangler.production.jsonc)。本次没有复用预览 Worker 或预览 D1。`be-happy-production.pages.dev` 已独立发布并返回 HTTP 200。`soofun.icu` 仍由既有服务响应。当前 Cloudflare 授权缺少管理生产 Zone DNS 所需的写入能力，且可见 Pages 项目列表没有现有生产项目，因此没有尝试覆盖原站 DNS 或把预览项目绑定为生产站。
-
-继续切换域名需要使用管理 `soofun.icu` DNS Zone 的 Cloudflare 账户，并授予 Pages 项目管理及 DNS 记录编辑权限。绑定前需核对该 Zone 当前记录和现站项目归属，再将域名指向 `be-happy-production.pages.dev`。当前生产 Worker 的 OAuth Secrets 也需通过安全方式配置后才能开放登录。
+生产 Worker 配置保存在 [`worker/wrangler.production.jsonc`](./worker/wrangler.production.jsonc)。生产 DNS 已通过 Cloudflare 控制台将 apex 与 `www` 的 CNAME 目标改为 Pages 项目地址。旧账户资源尚未清理，当前 Cloudflare 控制台账户切换器仅显示目标账户，未提供旧账户访问。OAuth 配置和起始跳转已通过，登录 callback 与后续业务端到端验收仍未完成。
 
 ## OAuth 与账户测试
 
-OAuth 需要的 `GITHUB_CLIENT_ID` 和 `GITHUB_CLIENT_SECRET` 不存在于 Worker Secrets。远程 `wrangler secret list` 返回空数组。当前 GitHub OAuth App 尚未关联到 Worker，因此 OAuth 登录仍未配置。密钥没有写入仓库、前端构建产物或本地示例配置。
+生产 GitHub OAuth App「老登开心点」已创建并关联到 `soofun-api-production`。Client ID 与 Client Secret 通过 Cloudflare Worker 生产设置保存为加密值，未写入仓库、前端构建产物或本地示例配置。一次性 Secret 曾出现在浏览器辅助工具输出中，随后生成并部署了新 Secret，撤销了曝光和未使用的旧 Secret。此次执行没有在文档中记录任何 Secret 值。
 
 `worker/wrangler.jsonc` 中的 `ADMIN_GITHUB_LOGIN` 为 `soramoe`，已通过当前有效的 GitHub CLI 登录与 `gh api user` 验证为当前账号。身份核验通过，但不代表 OAuth 登录已成功。
 
-生产 GitHub OAuth App 的回调地址应设置为 `https://soofun-api-production.lwmoonmoe.workers.dev/auth/github/callback`。预览环境如需单独测试，应使用独立 OAuth App 和回调地址 `https://soofun-api-preview.lwmoonmoe.workers.dev/auth/github/callback`。
+生产 GitHub OAuth App 的回调地址应设置为 `https://soofun-api-production.akiarashiyoru.workers.dev/auth/github/callback`。Cloudflare CLI 自身跳转到 `localhost:8976/oauth/callback` 是本机授权回调，与网站的 GitHub OAuth 回调不同。预览环境如需单独测试，应使用独立 OAuth App 和回调地址 `https://soofun-api-preview.lwmoonmoe.workers.dev/auth/github/callback`。
 
-创建或确认生产 OAuth App 后，将 Client ID 与 Client Secret 直接写入生产 Worker Secrets。Secret 不应通过聊天发送，也不应写入仓库。配置完成后才可创建隔离测试账号并记录登录、300 初始积分、下注、截止前撤销、管理员结算、点评提交与限频响应。当前没有对远程 D1 人工插入测试用户或会话。
+生产 OAuth 起始路由实测跳转到 `https://github.com/login/oauth/authorize`，用户完成授权后 callback 抵达生产 `/account/` 页面。首次打开显示账户 API 未配置，原因是 Pages 构建中没有 `PUBLIC_API_URL`。该变量已保存到 Pages 生产环境，待新部署成功后需重新执行 OAuth，并核对 GitHub 登录名、300 初始积分、下注、截止前撤销、管理员结算、点评提交与限频响应。管理员设置为 `soramoe`，当前 OAuth 用户 `akiarashiyoru-wq` 属普通用户。当前没有对远程 D1 人工插入测试用户或会话。
 
 ## 截图与小样差异记录
 

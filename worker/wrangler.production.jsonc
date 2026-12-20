@@ -9,13 +9,13 @@
     "ENVIRONMENT": "production",
     "PUBLIC_ORIGIN": "https://soofun.icu",
     "ADMIN_GITHUB_LOGIN": "soramoe",
-    "GITHUB_REDIRECT_URI": "https://soofun-api-production.lwmoonmoe.workers.dev/auth/github/callback"
+    "GITHUB_REDIRECT_URI": "https://soofun-api-production.akiarashiyoru.workers.dev/auth/github/callback"
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "soofun-api-production",
-      "database_id": "ae0f052c-4a0c-4fa9-ba41-bf6958e2013d",
+      "database_id": "3cb8fddd-9711-4ca9-aa00-e5a0f2640441",
       "migrations_dir": "migrations"
     }
   ]
