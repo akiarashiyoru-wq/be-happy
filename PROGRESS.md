@@ -1,6 +1,6 @@
 # 老登开心点一期实施进度
 
-更新日期为 2026-12-21。当前工作树位于 `E:\aws\be-happy`。正确 Cloudflare 账户中的生产 Worker、D1 与 Pages 项目 `be-happy` 已存在，Worker 健康检查和 D1 迁移已核验。Pages 提交 `56014fe` 已推送并成功部署为生产版本 `9990c883`。OAuth callback 已抵达 `/account/`，但线上 HTML 的 `data-api-base` 为空。Cloudflare 控制台显示生产变量已保存，构建日志却列出无构建变量。已在本地 `wrangler.jsonc` 增加顶层生产 API/OAuth 变量和 `preview` 环境覆盖，并用显式环境变量做本地构建验证，静态账户页生成了正确 Worker API 地址。配置修复待推送和线上复测。登录后的资料、初始积分及业务流程仍未验证。详见 [`ACCEPTANCE.md`](./ACCEPTANCE.md)。
+更新日期为 2026-12-21。当前工作树位于 `E:\aws\be-happy`。生产 Pages 的提交 `dd3dfb6` 已成功部署为 `e71c2d78`，并绑定 `soofun.icu` 与 `www.soofun.icu`。Cloudflare 构建日志已识别生产 `PUBLIC_API_URL` 与 `PUBLIC_AUTH_ENABLED=true`。生产登录页显示 GitHub OAuth 入口，个人中心实测显示已登录账号 `akiarashiyoru-wq` 与 300 初始积分流水。生产 `/v1/predictions` 当前返回空题目列表，大盘登记站点为 0。下注、撤销、结算、点评完整链路暂无法用真实生产数据验证，管理员配置 `soramoe` 与当前授权账号不同。详见 [`ACCEPTANCE.md`](./ACCEPTANCE.md)。
 
 ## 已完成
 
