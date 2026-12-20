@@ -17,13 +17,13 @@ const { posts, emptyMessage = '还没有文章。在 src/content/blog/ 里新建
   <ol class="post-list">
     {posts.map((post) => (
       <li class="post-item">
-        <time class="post-item__date" datetime={post.data.pubDate.toISOString()}>
-          {formatDate(post.data.pubDate, site.lang)}
+        <time class="post-item__date" datetime={post.data.publishedAt.toISOString()}>
+          {formatDate(post.data.publishedAt, site.lang)}
         </time>
         <h2>
           <a href={`/blog/${post.id}/`}>{post.data.title}</a>
         </h2>
-        {post.data.description && <p>{post.data.description}</p>}
+        {post.data.summary && <p>{post.data.summary}</p>}
         <div class="post-item__foot">
           <span>{readingTime(post.body)} 分钟阅读</span>
           {post.data.tags.map((tag) => (

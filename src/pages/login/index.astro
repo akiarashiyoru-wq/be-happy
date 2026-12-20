@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const apiUrl = import.meta.env.PUBLIC_API_URL;
+const authEnabled = import.meta.env.PUBLIC_AUTH_ENABLED === 'true';
+---
+<BaseLayout title="登录" noindex><section class="card"><h1>登录</h1>{apiUrl && authEnabled ? <><p>通过 GitHub OAuth 登录站内账号。</p><a class="button yellow" href={`${apiUrl.replace(/\/$/, '')}/auth/github/start`}>使用 GitHub 登录</a><p class="meta">授权由独立 Workers API 完成，本站不会接收 GitHub 密码。</p></> : <><p class="empty">GitHub OAuth API 尚未配置，当前不会收集或保存账号凭据。</p><p>服务配置完成后，这里会显示安全登录入口。</p></>}</section></BaseLayout>
+
+

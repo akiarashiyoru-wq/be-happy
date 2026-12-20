@@ -1,26 +1,28 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostList from '../components/PostList.astro';
-import ServerCountdown from '../components/ServerCountdown.astro';
-import { site } from '../site.config';
-import { sortPosts } from '../lib/posts';
-import { absoluteUrl, collectionPageLd } from '../lib/seo';
-
-const posts = sortPosts(await getCollection('blog', ({ data }) => !data.draft));
-const latest = posts.slice(0, site.homePostCount);
-const homeLd =
-  latest.length > 0
-    ? collectionPageLd({
-        url: absoluteUrl('/'),
-        name: site.title,
-        description: site.description,
-        items: latest.map((post) => ({ name: post.data.title, path: `/blog/${post.id}/` })),
-      })
-    : [];
+import Topic from '../components/Topic.astro';
+import TopicFeed from '../components/TopicFeed.astro';
+import DynamicSidebar from '../components/DynamicSidebar.astro';
+import { publishedPosts } from '../lib/posts';
+import { categories, formatDate } from '../lib/editorial';
+const posts = await publishedPosts();
+const active = posts.filter(({data}) => data.expiresAt && data.expiresAt.getTime() > Date.now());
+const featured = active.filter(({data}) => data.featured);
+const verified = [...posts].filter(({data}) => data.verifiedAt).sort((a,b) => b.data.verifiedAt!.getTime() - a.data.verifiedAt!.getTime());
+const tags = [...new Set(posts.flatMap(({data}) => data.tags))];
+const shortcuts = ['news', 'deals', 'cloud', 'llm', 'guides', 'pitfalls'] as const;
+const shortcutLabels = ['终端快报', '核实清单', '云主机动态', '额度记录', '实用教程', '风险自查'];
 ---
-
-<BaseLayout jsonLd={homeLd}>
-  <ServerCountdown />
-  {latest.length > 0 && <PostList posts={latest} emptyMessage="还没有文章。" />}
+<BaseLayout>
+  <div class="ticker"><div class="card"><b>最近核实</b>{verified[0] ? <a href={`/blog/${verified[0].id}/`}>{verified[0].data.title} · {formatDate(verified[0].data.verifiedAt!)}</a> : <span class="muted">暂无核实记录</span>}</div><div class="card"><b>站长动态</b><span data-home-activity class="muted">暂无发布记录</span></div></div>
+  <a class="card market-strip" href="/market/"><strong>老登指数</strong><span data-market-strip class="muted">暂无行情</span><span class="blue">看大盘 →</span></a>
+  <div class="hero-grid section">
+    <section class="card headline" data-featured><div class="row spread"><span class="tag green">头条问答</span>{featured.length > 1 && <button type="button" data-featured-next>换一个</button>}</div>
+      {featured.length > 0 ? featured.map(({id,data}, index) => <div data-feature data-expires={data.expiresAt?.toISOString()} hidden={index > 0}><h1><a href={`/blog/${id}/`}>{data.title}</a></h1>{data.amount && <strong class="big">{data.amount}</strong>}<p>{data.summary}</p><span class="meta">{data.sourceName} · {formatDate(data.verifiedAt!)} · <span data-deadline={data.expiresAt!.toISOString()}></span></span>{data.affiliate && <span class="tag disclosure">推广</span>}</div>) : <div><h1>今天有什么 AI 羊毛？</h1><p class="muted">暂无已核实且仍可领取的头条活动。</p></div>}
+      {featured.length > 0 && <p data-featured-empty hidden>暂无仍可领取的头条活动。</p>}
+    </section>
+    <div class="stats" aria-label="站内统计"><div class="card stat">可领取活动<strong data-active-count>{active.length}</strong></div><div class="card stat">已核实文章<strong>{verified.length}</strong></div><div class="card stat">在册中转站<strong data-relay-count>—</strong></div><div class="card stat">观察与预警<strong data-warning-count>—</strong></div></div>
+  </div>
+  <div class="body-grid"><div><h2>最新话题</h2><TopicFeed tags={tags}>{posts.map(post => <Topic post={post} />)}</TopicFeed></div><DynamicSidebar><section class="card"><h2>今日福利</h2>{active.length ? active.slice(0,3).map(post => <Topic post={post} />) : <p class="empty">暂无有效活动。</p>}</section>{active.find(post => post.data.category === 'cloud' && post.data.affiliate) && <section class="card"><h2>云主机 <span class="tag disclosure">推广</span></h2><Topic post={active.find(post => post.data.category === 'cloud' && post.data.affiliate)} /></section>}</DynamicSidebar></div>
+  <section class="section"><h2>分类入口</h2><div class="hot-grid">{shortcuts.map((category,index) => <a class="card" href={`/category/${category}/`}><div class="hot-cover">{shortcutLabels[index]}<hr />{categories[category]}</div><h3>{categories[category]}</h3></a>)}</div></section>
 </BaseLayout>

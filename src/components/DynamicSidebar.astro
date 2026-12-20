@@ -1,0 +1,8 @@
+---
+import { relayWarning, marketNotice } from '../lib/editorial';
+---
+<div class="side-grid">
+  <section class="card"><div class="row spread"><h2>中转站状态</h2><a class="blue" href="/market/">看大盘</a></div><p class="risk">{relayWarning}</p><div data-home-status><p class="empty">等待核实记录。</p></div></section>
+  <section class="card"><div class="row spread"><h2>本周竞猜</h2><a class="blue" href="/predictions/">全部竞猜</a></div><div data-home-prediction><p class="empty">等待当前题目。</p></div><p class="market-note">{marketNotice}</p></section>
+  <slot />
+</div>

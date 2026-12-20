@@ -67,9 +67,9 @@ export function blogPostingLd(input: {
   published: Date;
   modified?: Date;
   tags: string[];
-  image: string;
-  words: number;
-  minutes: number;
+  image?: string;
+  words?: number;
+  minutes?: number;
 }): JsonLdNode {
   const modified = input.modified ?? input.published;
   return {
@@ -79,7 +79,7 @@ export function blogPostingLd(input: {
     mainEntityOfPage: { '@type': 'WebPage', '@id': input.url },
     headline: input.title,
     description: input.description,
-    image: [absoluteUrl(input.image)],
+    ...(input.image ? { image: [absoluteUrl(input.image)] } : {}),
     datePublished: input.published.toISOString(),
     dateModified: modified.toISOString(),
     author: { '@type': 'Person', '@id': `${site.url}/#person`, name: site.author },
@@ -89,8 +89,8 @@ export function blogPostingLd(input: {
     ...(input.tags.length > 0
       ? { keywords: input.tags.join(', '), articleSection: input.tags[0] }
       : {}),
-    ...(input.words > 0 ? { wordCount: input.words } : {}),
-    timeRequired: `PT${input.minutes}M`,
+    ...(input.words && input.words > 0 ? { wordCount: input.words } : {}),
+    ...(input.minutes && input.minutes > 0 ? { timeRequired: `PT${input.minutes}M` } : {}),
   };
 }
 

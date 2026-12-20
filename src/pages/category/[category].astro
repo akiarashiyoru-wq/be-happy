@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Topic from '../../components/Topic.astro';
+import { categories, categoryKeys, relayWarning } from '../../lib/editorial';
+import { publishedPosts } from '../../lib/posts';
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return categoryKeys.map((category) => ({
+    params: { category },
+    props: { posts: posts.filter((post) => post.data.category === category) },
+  }));
+}
+const { posts } = Astro.props as { posts: Awaited<ReturnType<typeof publishedPosts>> };
+const category = Astro.params.category as keyof typeof categories;
+const selected = posts.filter(({ data }) => data.category === category);
+const tagList = [...new Set(selected.flatMap(({ data }) => data.tags))];
+---
+
+<BaseLayout
+  title={categories[category]}
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: categories[category], path: '/category/' + category + '/' },
+  ]}
+>
+  <header class="page-head">
+    <p class="crumbs">
+      <a href="/">首页</a> / {categories[category]}
+    </p>
+    <h1>{categories[category]}</h1>
+    <p class="muted">按来源、核实时间与截止时间浏览。</p>
+    <p class="meta">
+      {selected.length} 篇公开文章 ·{' '}
+      <a class="blue" href={`/category/${category}/rss.xml`}>
+        分类 RSS
+      </a>
+    </p>
+    {category === 'llm' && <p class="risk">{relayWarning}</p>}
+  </header>
+  <section class="card section" data-category-feed data-size="12">
+    <div class="chips">
+      <button type="button" data-chip="" aria-pressed="true">
+        全部
+      </button>
+      {tagList.map((tag) => (
+        <button type="button" data-chip={tag} aria-pressed="false">
+          {tag}
+        </button>
+      ))}
+    </div>
+    <div data-category-articles>
+      {selected.map((post) => (
+        <div data-category-row data-tags={JSON.stringify(post.data.tags)}>
+          <Topic post={post} />
+        </div>
+      ))}
+    </div>
+    <p class="empty" data-category-empty hidden={selected.length > 0}>
+      这个分类暂时没有已发布文章。
+    </p>
+    <div class="pager row" data-category-pager hidden>
+      <button type="button" data-page-step="-1">
+        上一页
+      </button>
+      <span data-page-label></span>
+      <button type="button" data-page-step="1">
+        下一页
+      </button>
+    </div>
+  </section>
+</BaseLayout>

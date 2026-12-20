@@ -1,0 +1,4 @@
+---
+const { content, headings = [] } = Astro.props;
+---
+<div class="prose" data-markdown-content={JSON.stringify(headings)} set:html={content} />

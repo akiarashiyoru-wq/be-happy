@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Topic from '../../../../components/Topic.astro';
+import { categories, categoryKeys, relayWarning } from '../../../../lib/editorial';
+import { publishedPosts } from '../../../../lib/posts';
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return categoryKeys.flatMap((category) => {
+    const selected = posts.filter((post) => post.data.category === category);
+    const totalPages = Math.ceil(selected.length / 12);
+    return Array.from({ length: Math.max(0, totalPages - 1) }, (_, index) => {
+      const page = index + 2;
+      return {
+        params: { category, page: String(page) },
+        props: {
+          posts: selected.slice((page - 1) * 12, page * 12),
+          total: selected.length,
+          totalPages,
+        },
+      };
+    });
+  });
+}
+const category = Astro.params.category as keyof typeof categories;
+const current = Number(Astro.params.page);
+const { posts, total, totalPages } = Astro.props as {
+  posts: Awaited<ReturnType<typeof publishedPosts>>;
+  total: number;
+  totalPages: number;
+};
+const tags = [...new Set(posts.flatMap(({ data }) => data.tags))];
+---
+
+<BaseLayout title={`${categories[category]} · 第 ${current} 页`}>
+  <header class="page-head">
+    <p class="crumbs">
+      <a href="/">首页</a> / <a href={`/category/${category}/`}>{categories[category]}</a> / 第{' '}
+      {current} 页
+    </p>
+    <h1>{categories[category]}</h1>
+    <p class="meta">
+      {total} 篇 · 第 {current} / {totalPages} 页 ·{' '}
+      <a href={`/category/${category}/rss.xml`}>分类 RSS</a>
+    </p>
+    {category === 'llm' && <p class="risk">{relayWarning}</p>}
+  </header>
+  <section class="card section">
+    <div class="chips">
+      <a class="button" href={`/category/${category}/`}>
+        全部
+      </a>
+      {tags.map((tag) => (
+        <a class="button" href={`/category/${category}/?tag=${encodeURIComponent(tag)}`}>
+          {tag}
+        </a>
+      ))}
+    </div>
+    <div>
+      {posts.map((post) => (
+        <Topic post={post} />
+      ))}
+    </div>
+    <nav class="pager row" aria-label="分类分页">
+      <a
+        class="button"
+        href={
+          current <= 2 ? `/category/${category}/` : `/category/${category}/page/${current - 1}/`
+        }
+      >
+        上一页
+      </a>
+      <span>
+        第 {current} 页，共 {totalPages} 页
+      </span>
+      {current < totalPages && (
+        <a class="button" href={`/category/${category}/page/${current + 1}/`}>
+          下一页
+        </a>
+      )}
+    </nav>
+  </section>
+</BaseLayout>

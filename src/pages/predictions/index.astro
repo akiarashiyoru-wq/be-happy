@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { marketNotice } from '../../lib/editorial';
+const apiUrl = import.meta.env.PUBLIC_API_URL;
+---
+
+<BaseLayout title="竞猜">
+  <section class="card" data-predictions data-api-url={apiUrl || ''}>
+    <h1>积分竞猜</h1>
+    <p class="market-note">{marketNotice}</p>
+    <p>积分只用于站内，不能充值购买或兑换现金。</p>
+    <p data-prediction-state class="empty" aria-live="polite">
+      正在读取竞猜服务。
+    </p>
+    <p>
+      <a data-prediction-login href="/login/">
+        登录后参与
+      </a>
+    </p>
+    <div data-prediction-list></div>
+    <h2>排行榜</h2>
+    <div class="tabs">
+      <button type="button" data-rank-type="points" aria-pressed="true">
+        积分榜
+      </button>
+      <button type="button" data-rank-type="winrate" aria-pressed="false">
+        胜率榜
+      </button>
+    </div>
+    <p data-leaderboard-empty class="empty" aria-live="polite">正在读取积分榜。</p>
+    <ol data-leaderboard></ol>
+  </section>
+</BaseLayout>

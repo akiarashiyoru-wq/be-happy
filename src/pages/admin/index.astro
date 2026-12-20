@@ -1,0 +1,297 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { marketNotice } from '../../lib/editorial';
+const apiUrl = import.meta.env.PUBLIC_API_URL;
+---
+
+<BaseLayout title="站长后台" noindex>
+  <section class="card" data-admin-panel data-api-url={apiUrl || ''}>
+    <h1>站长后台</h1>
+    <p data-admin-state aria-live="polite">
+      正在检查管理员会话。
+    </p>
+    <div data-admin-controls hidden>
+      <p class="market-note">{marketNotice}</p>
+      <h2>登记站点</h2>
+      <form class="form-grid" data-admin-action="relay">
+        <label>
+          代码
+          <input name="code" maxlength="20" pattern="[A-Za-z0-9_-]{2,20}" required />
+        </label>
+        <label>
+          站名
+          <input name="name" required />
+        </label>
+        <label>
+          来源 URL
+          <input name="sourceUrl" type="url" required />
+        </label>
+        <label>
+          本人邀请/推广 URL（可空）
+          <input name="inviteUrl" type="url" />
+        </label>
+        <label>
+          披露内容（有邀请链接时必填）
+          <input name="disclosure" />
+        </label>
+        <label>
+          <input name="ownerUses" type="checkbox" required />
+          站长本人正在使用
+        </label>
+        <button>登记站点</button>
+      </form>
+      <h2>录入状态核实</h2>
+      <form class="form-grid" data-admin-action="relay-event">
+        <label>
+          代码
+          <input name="code" required />
+        </label>
+        <label>
+          状态
+          <select name="status">
+            <option value="normal">正常</option>
+            <option value="watch">观察</option>
+            <option value="alert">预警</option>
+            <option value="retired">已退市</option>
+          </select>
+        </label>
+        <label>
+          可核实事实<textarea name="fact" minlength="4" required></textarea>
+        </label>
+        <label>
+          证据 URL
+          <input name="evidenceUrl" type="url" required />
+        </label>
+        <button>保存带时间戳的记录</button>
+      </form>
+      <h2>录入机器体检结果</h2>
+      <form class="form-grid" data-admin-action="probe">
+        <label>
+          代码
+          <input name="code" required />
+        </label>
+        <label>
+          结果
+          <select name="success">
+            <option value="true">成功</option>
+            <option value="false">失败</option>
+          </select>
+        </label>
+        <label>
+          延迟毫秒
+          <input name="latencyMs" type="number" min="0" />
+        </label>
+        <label>
+          首字时间毫秒
+          <input name="firstTokenMs" type="number" min="0" />
+        </label>
+        <label>
+          数据可信度
+          <select name="credibility">
+            <option value="verified">已核实</option>
+            <option value="blocked">机房 IP 被拦</option>
+            <option value="limited">限流</option>
+            <option value="uncertain">可信度不确定</option>
+          </select>
+        </label>
+        <label>
+          记录说明<textarea name="details" minlength="4" required></textarea>
+        </label>
+        <button>保存体检记录</button>
+      </form>
+      <h2>创建积分竞猜</h2>
+      <form class="form-grid" data-admin-action="market">
+        <label>
+          题目
+          <input name="title" minlength="8" required />
+        </label>
+        <label>
+          关联站点代码（可空）
+          <input name="relayCode" />
+        </label>
+        <label>
+          截止时间
+          <input name="closesAt" type="datetime-local" required />
+        </label>
+        <label>
+          证据 URL
+          <input name="evidenceUrl" type="url" required />
+        </label>
+        <label>
+          选项，每行一个 ID|显示名称
+          <textarea
+            name="options"
+            placeholder="stable|稳定&#10;unstable|不稳定"
+            required
+          ></textarea>
+        </label>
+        <button>创建竞猜</button>
+      </form>
+      <h2>结算竞猜</h2>
+      <form class="form-grid" data-admin-action="settle">
+        <label>
+          题目 ID
+          <input name="marketId" required />
+        </label>
+        <label>
+          胜出选项 ID
+          <input name="winningOption" required />
+        </label>
+        <label>
+          证据 URL
+          <input name="evidenceUrl" type="url" required />
+        </label>
+        <label>
+          结算理由<textarea name="reason" minlength="4" required></textarea>
+        </label>
+        <button>按积分比例结算</button>
+      </form>
+      <h2>取消并退回竞猜积分</h2>
+      <form class="form-grid" data-admin-action="cancel">
+        <label>
+          题目 ID
+          <input name="marketId" required />
+        </label>
+        <label>
+          证据 URL
+          <input name="evidenceUrl" type="url" required />
+        </label>
+        <label>
+          取消理由<textarea name="reason" minlength="4" required></textarea>
+        </label>
+        <button>取消并退款</button>
+      </form>
+      <h2>点评审核</h2>
+      <form class="form-grid" data-admin-action="review">
+        <label>
+          点评 ID
+          <input name="reviewId" required />
+        </label>
+        <label>
+          处理
+          <select name="action">
+            <option value="visible">通过</option>
+            <option value="hidden">隐藏</option>
+          </select>
+        </label>
+        <label>
+          权重
+          <select name="weight">
+            <option value="1">正常</option>
+            <option value="0.25">低权重</option>
+            <option value="0">不计入</option>
+          </select>
+        </label>
+        <label>
+          原因<textarea name="reason" minlength="4" required></textarea>
+        </label>
+        <button>保存审核记录</button>
+      </form>
+      <p data-admin-result class="meta" aria-live="polite"></p>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-admin-action]').forEach((form) =>
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const panel = document.querySelector<HTMLElement>('[data-admin-panel]');
+      const api = panel?.dataset.apiUrl?.replace(/\/$/, '');
+      const output = document.querySelector<HTMLElement>('[data-admin-result]');
+      if (!api) {
+        if (output) output.textContent = 'Workers API 未配置。';
+        return;
+      }
+      const fields = new FormData(form);
+      const value = (name: string) => String(fields.get(name) || '').trim();
+      let body: Record<string, unknown> = {};
+      let endpoint = '';
+      if (form.dataset.adminAction === 'relay') {
+        endpoint = '/v1/admin/relays';
+        body = {
+          code: value('code'),
+          name: value('name'),
+          sourceUrl: value('sourceUrl'),
+          inviteUrl: value('inviteUrl'),
+          disclosure: value('disclosure'),
+          ownerUses: fields.has('ownerUses'),
+        };
+      }
+      if (form.dataset.adminAction === 'relay-event') {
+        endpoint = '/v1/admin/relay-event';
+        body = {
+          code: value('code'),
+          status: value('status'),
+          fact: value('fact'),
+          evidenceUrl: value('evidenceUrl'),
+        };
+      }
+      if (form.dataset.adminAction === 'probe') {
+        endpoint = '/v1/admin/probes';
+        body = {
+          code: value('code'),
+          success: value('success') === 'true',
+          latencyMs: value('latencyMs') === '' ? null : Number(value('latencyMs')),
+          firstTokenMs: value('firstTokenMs') === '' ? null : Number(value('firstTokenMs')),
+          credibility: value('credibility'),
+          details: value('details'),
+        };
+      }
+      if (form.dataset.adminAction === 'market') {
+        endpoint = '/v1/admin/markets';
+        body = {
+          title: value('title'),
+          relayCode: value('relayCode') || null,
+          closesAt: new Date(value('closesAt')).toISOString(),
+          evidenceUrl: value('evidenceUrl'),
+          options: value('options')
+            .split(/\r?\n/)
+            .map((row) => {
+              const [id, ...label] = row.split('|');
+              return { id: id.trim(), label: label.join('|').trim() };
+            }),
+        };
+      }
+      if (form.dataset.adminAction === 'settle') {
+        endpoint = '/v1/admin/settle';
+        body = {
+          marketId: value('marketId'),
+          winningOption: value('winningOption'),
+          evidenceUrl: value('evidenceUrl'),
+          reason: value('reason'),
+        };
+      }
+      if (form.dataset.adminAction === 'cancel') {
+        endpoint = '/v1/admin/cancel';
+        body = {
+          marketId: value('marketId'),
+          evidenceUrl: value('evidenceUrl'),
+          reason: value('reason'),
+        };
+      }
+      if (form.dataset.adminAction === 'review') {
+        endpoint = '/v1/admin/reviews';
+        body = {
+          reviewId: value('reviewId'),
+          action: value('action'),
+          weight: Number(value('weight')),
+          reason: value('reason'),
+        };
+      }
+      try {
+        const response = await fetch(api + endpoint, {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'request_failed');
+        if (output) output.textContent = `已保存 · ${JSON.stringify(result)}`;
+        form.reset();
+      } catch (error) {
+        if (output) output.textContent = error instanceof Error ? error.message : '保存失败';
+      }
+    }),
+  );
+</script>

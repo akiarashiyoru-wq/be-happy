@@ -1,108 +1,303 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { render, type CollectionEntry } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { site } from '../../site.config';
-import { sortPosts } from '../../lib/posts';
-import { formatDate, readingTime, wordCount } from '../../lib/format';
-import { blogPostingLd } from '../../lib/seo';
-
-export async function getStaticPaths() {
-  const posts = sortPosts(await getCollection('blog', ({ data }) => !data.draft));
-  return posts.map((post, index) => ({
-    params: { slug: post.id },
-    props: {
-      post,
-      prev: posts[index + 1] ?? null,
-      next: posts[index - 1] ?? null,
-    },
-  }));
-}
-
-interface Props {
-  post: CollectionEntry<'blog'>;
-  prev: CollectionEntry<'blog'> | null;
-  next: CollectionEntry<'blog'> | null;
-}
-
-const { post, prev, next } = Astro.props;
-const { Content } = await render(post);
-const { title, description, pubDate, updatedDate, tags } = post.data;
-const minutes = readingTime(post.body);
-const postUrl = new URL(`/blog/${post.id}/`, site.url).toString();
-const articleLd = blogPostingLd({
-  url: postUrl,
-  title,
-  description: description || site.description,
-  published: pubDate,
-  modified: updatedDate,
-  tags,
-  image: post.data.image ?? site.ogImage,
-  words: wordCount(post.body),
-  minutes,
-});
+import DynamicSidebar from '../../components/DynamicSidebar.astro';
+import { categories, formatDate, marketNotice, relayWarning } from '../../lib/editorial';
+import { publishedPosts } from '../../lib/posts';
+import { absoluteUrl, blogPostingLd } from '../../lib/seo';
+const posts = await publishedPosts();
+export const getStaticPaths: GetStaticPaths = async () =>
+  (await publishedPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+const { post } = Astro.props as { post: CollectionEntry<'blog'> };
+const { Content, headings } = await render(post);
+const { data, id } = post;
+const related = posts
+  .filter(
+    (item) =>
+      item.id !== id &&
+      (item.data.category === data.category ||
+        item.data.tags.some((tag) => data.tags.includes(tag))),
+  )
+  .slice(0, 3);
+const index = posts.findIndex((item) => item.id === id);
+const previous = posts[index + 1];
+const next = posts[index - 1];
+const type = (
+  {
+    deals: 'activity',
+    cloud: 'activity',
+    llm: 'activity',
+    news: 'news',
+    guides: 'guides',
+    pitfalls: 'pitfalls',
+  } as const
+)[data.category];
+const days = data.expiresAt ? Math.ceil((data.expiresAt.getTime() - Date.now()) / 86400000) : null;
+const apiEnabled = Boolean(import.meta.env.PUBLIC_API_URL);
 ---
 
 <BaseLayout
-  title={title}
-  description={description || site.description}
-  type="article"
-  publishedTime={pubDate}
-  modifiedTime={updatedDate}
-  tags={tags}
-  image={post.data.image ?? site.ogImage}
-  imageAlt={title}
+  title={data.title}
+  description={data.summary}
+  image={data.image}
+  ogType="article"
+  articlePublishedAt={data.publishedAt.toISOString()}
+  articleModifiedAt={(data.updatedAt ?? data.publishedAt).toISOString()}
   breadcrumbs={[
     { name: '首页', path: '/' },
-    { name: '文章', path: '/blog/' },
-    { name: title, path: `/blog/${post.id}/` },
+    { name: categories[data.category], path: '/category/' + data.category + '/' },
+    { name: data.title, path: '/blog/' + id + '/' },
   ]}
-  jsonLd={articleLd}
+  jsonLd={blogPostingLd({
+    url: absoluteUrl('/blog/' + id + '/'),
+    title: data.title,
+    description: data.summary,
+    published: data.publishedAt,
+    modified: data.updatedAt,
+    tags: data.tags,
+    image: data.image,
+  })}
 >
-  <article>
-    <header class="article-header">
-      <h1>{title}</h1>
-      <div class="meta">
-        <time datetime={pubDate.toISOString()}>{formatDate(pubDate, site.lang)}</time>
-        <span>{minutes} 分钟阅读</span>
-        {updatedDate && <span>更新于 {formatDate(updatedDate, site.lang)}</span>}
-        {tags.length > 0 && (
-          <span class="tags">
-            {tags.map((tag) => (
-              <a class="tag" href={`/tags/${encodeURIComponent(tag)}/`}>
-                #{tag}
+  <div class:list={['body-grid', data.category === 'guides' && 'article-layout']}>
+    <article class:list={['card', 'article', 'article-' + type]} data-pagefind-body data-article data-article-id={id}>
+      <header>
+        <div class="row">
+          <span class="tag" data-category={data.category}>
+            {categories[data.category]}
+          </span>
+          {data.affiliate && <span class="tag disclosure">推广 · 链接可能含推广关系</span>}
+          {data.expiresAt && (
+            <span class:list={['tag', days !== null && days <= 0 && 'red']}>
+              {days !== null && days <= 0 ? '已结束' : '剩余 ' + days + ' 天'}
+            </span>
+          )}
+        </div>
+        <h1>{data.title}</h1>
+        <p class="intro">{data.summary}</p>
+        {data.image && (
+          <figure class="article-image">
+            <img src={data.image} alt={data.imageAlt!} loading="lazy" decoding="async" />
+          </figure>
+        )}
+        <div class="meta row">
+          {data.sourceName && <span>{data.sourceName}</span>}
+          {data.sourceUrl && (
+            <a
+              class="blue"
+              href={data.sourceUrl}
+              rel="nofollow noopener noreferrer"
+              target="_blank"
+            >
+              查看原始来源 ↗
+            </a>
+          )}
+          <time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt)}</time>
+          {data.verifiedAt && <span>核实于 {formatDate(data.verifiedAt)}</span>}
+        </div>
+        <div class="row">
+          {apiEnabled && (
+            <button type="button" data-favorite data-id={id} aria-pressed="false">
+              收藏
+            </button>
+          )}
+          <button type="button" data-copy-summary>
+            复制要点
+          </button>
+          <span class="meta" data-interaction-status aria-live="polite"></span>
+        </div>
+      </header>
+      {type === 'activity' && (
+        <section class="card activity">
+          <div class="row spread">
+            <span>活动额度</span>
+            <strong class="amount">{data.amount ?? '以原文为准'}</strong>
+          </div>
+          {data.expiresAt && (
+            <p>
+              截止{' '}
+              <time
+                data-deadline={data.expiresAt.toISOString()}
+                datetime={data.expiresAt.toISOString()}
+              >
+                {formatDate(data.expiresAt)}
+              </time>
+            </p>
+          )}
+          {data.sourceUrl && (
+            <p>
+              来源{' '}
+              <a class="blue" href={data.sourceUrl} rel="nofollow noopener noreferrer">
+                {data.sourceName}
+              </a>
+            </p>
+          )}
+          {data.verifiedAt && <p>核实时间 {formatDate(data.verifiedAt)}</p>}
+          {data.affiliate && <p class="disclosure">本文含推广关系，请以来源页面和当前条款为准。</p>}
+          {days !== null && days <= 0 && <strong class="red">已结束</strong>}
+          {data.category === 'llm' && <p class="risk">{relayWarning}</p>}
+        </section>
+      )}
+      {data.comparisons.length > 0 && (
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{data.category === 'pitfalls' ? '宣传说法' : '项目'}</th>
+                <th>{data.category === 'pitfalls' ? '核实事实' : '实际信息'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.comparisons.map((row) => (
+                <tr>
+                  <td>{row.claim}</td>
+                  <td>{row.actual}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {type === 'pitfalls' && (
+        <section class="risk">
+          <b>风险等级：{data.risk}</b>
+          {data.verdict && <p>{data.verdict}</p>}
+        </section>
+      )}
+      {type === 'pitfalls' && data.checks.length > 0 && (
+        <section>
+          <h2>自查清单</h2>
+          {data.checks.map((check) => (
+            <label class="row">
+              <input data-pitfall-check type="checkbox" />
+              {check}
+            </label>
+          ))}
+          <p class="meta" data-check-progress aria-live="polite"></p>
+        </section>
+      )}
+      {type === 'news' && data.highlights.length > 0 && (
+        <section class="highlights">
+          <h2>快报要点</h2>
+          <ul>
+            {data.highlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <div class="prose">
+        <Content />
+      </div>
+      {data.cautions.length > 0 && (
+        <section class="risk">
+          <h2>注意事项</h2>
+          <ul>
+            {data.cautions.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {data.steps.length > 0 && (
+        <section>
+          <h2>领取步骤</h2>
+          <ol>
+            {data.steps.map((step) => (
+              <li>{step}</li>
+            ))}
+          </ol>
+        </section>
+      )}
+      {data.category === 'pitfalls' && data.remedy && (
+        <section>
+          <h2>已经遇到问题</h2>
+          <p>{data.remedy}</p>
+        </section>
+      )}
+      {data.faq.length > 0 && (
+        <section>
+          <h2>常见问题</h2>
+          {data.faq.map((row) => (
+            <details>
+              <summary>{row.question}</summary>
+              <p>{row.answer}</p>
+            </details>
+          ))}
+        </section>
+      )}
+      {type === 'news' && data.highlights.length > 0 && (
+        <section class="notice">
+          <h2>今日要点</h2>
+          <ul>
+            {data.highlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {type === 'activity' && (
+        <section class="notice">
+          <h2>核实记录</h2>
+          {data.verificationLog.length > 0 ? (
+            <ol>
+              {data.verificationLog.map((log) => (
+                <li>
+                  <time>{formatDate(log.at)}</time> · {log.fact} ·{' '}
+                  <a href={log.url} rel="nofollow noopener noreferrer">
+                    核实来源
+                  </a>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p class="empty">暂无其他公开核实记录。</p>
+          )}
+        </section>
+      )}
+      <section class="notice">
+        <p class="market-note">{marketNotice}</p>
+        <p>有事实更新？请联系站长更正。</p>
+      </section>
+      <nav class="row spread pager">
+        {previous && <a href={'/blog/' + previous.id + '/'}>← 上一篇</a>}
+        {next && <a href={'/blog/' + next.id + '/'}>下一篇 →</a>}
+      </nav>
+    </article>
+    {data.category === 'guides' ? (
+      <aside class="card toc">
+        <h2>本文目录</h2>
+        <nav>
+          {headings
+            .filter((item) => item.depth <= 3)
+            .map((item) => (
+              <a href={'#' + item.slug} data-toc-link={item.slug}>
+                {item.text}
               </a>
             ))}
-          </span>
-        )}
-      </div>
-    </header>
-
-    <div class="prose">
-      <Content />
-    </div>
-
-    <footer class="article-foot">
-      <a href="/blog/">← 返回文章列表</a>
-      {(prev || next) && (
-        <nav class="pager" aria-label="上一篇 / 下一篇">
-          {prev ? (
-            <a href={`/blog/${prev.id}/`}>
-              <span class="pager__label">上一篇</span>
-              <span class="pager__title">{prev.data.title}</span>
-            </a>
-          ) : (
-            <span></span>
-          )}
-          {next ? (
-            <a class="next" href={`/blog/${next.id}/`}>
-              <span class="pager__label">下一篇</span>
-              <span class="pager__title">{next.data.title}</span>
-            </a>
-          ) : (
-            <span></span>
-          )}
         </nav>
-      )}
-    </footer>
-  </article>
+        <h3>相关教程</h3>
+        {related.map((item) => (
+          <p>
+            <a href={'/blog/' + item.id + '/'}>{item.data.title}</a>
+          </p>
+        ))}
+      </aside>
+    ) : (
+      <DynamicSidebar />
+    )}
+  </div>
+  <section class="section">
+    <h2>相关阅读</h2>
+    {related.length ? (
+      related.map((item) => (
+        <div class="card">
+          <a href={'/blog/' + item.id + '/'}>{item.data.title}</a>
+          <p class="muted">{item.data.summary}</p>
+        </div>
+      ))
+    ) : (
+      <p class="card empty">暂无相关文章。</p>
+    )}
+  </section>
 </BaseLayout>

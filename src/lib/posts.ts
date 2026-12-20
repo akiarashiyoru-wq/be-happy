@@ -1,9 +1,9 @@
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 
-/** 置顶优先，其次按发布日期倒序 */
-export function sortPosts(posts: CollectionEntry<'blog'>[]): CollectionEntry<'blog'>[] {
-  return [...posts].sort((a, b) => {
-    if (!!a.data.pinned !== !!b.data.pinned) return a.data.pinned ? -1 : 1;
-    return b.data.pubDate.getTime() - a.data.pubDate.getTime();
-  });
+export function sortPosts(posts: CollectionEntry<'blog'>[]) {
+  return [...posts].sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+}
+
+export async function publishedPosts() {
+  return sortPosts(await getCollection('blog', ({ data }) => !data.draft && data.publishedAt.getTime() <= Date.now()));
 }

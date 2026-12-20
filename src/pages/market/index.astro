@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { marketNotice } from '../../lib/editorial';
+---
+<BaseLayout title="跑路币大盘">
+<section class="card terminal section" data-market><p class="meta">健康指数 · 站内展示</p><h1>老登指数</h1><strong data-market-index>—</strong><p>在册站点健康指数等权平均</p><div class="row"><span>在册 <b data-market-count>—</b></span><span>观察与预警 <b data-market-warning>—</b></span><button class="algorithm-toggle" data-algorithm aria-expanded="false">计价算法说明</button></div><div data-algorithm-panel hidden><p>站长核实 35% + 机器采集 40% + 用户点评 25%。三类数据均有样本后按公开权重计算站点健康指数，在册站点等权平均。已退市归零并留档。</p><a href="/about/#index">查看规则与参数</a></div><p class="meta" data-market-updated>等待已部署的公开 API</p></section>
+<section class="card section"><p class="market-note">{marketNotice}</p><div class="table-wrap"><table><thead><tr><th>排名</th><th>代码 / 站名</th><th>指数价</th><th>状态</th><th>最后核实/状态时间</th></tr></thead><tbody data-market-rows><tr><td colspan="5">暂无已公开的实测行情。</td></tr></tbody></table></div></section>
+<div class="body-grid"><section class="card"><h2>积分竞猜</h2><div data-market-bets>暂无已发布题目。</div><a href="/predictions/">竞猜规则和排行榜</a></section><section class="card"><h2>状态记录</h2><p class="muted">状态只描述有时间戳和来源的核实事实。</p><a href="/about/#corrections">申诉与更正</a></section></div>
+</BaseLayout>

@@ -1,13 +1,22 @@
 ---
-title: '文章标题'
-description: '一句话摘要，显示在列表和 RSS 里'
-pubDate: 2026-12-09
-tags: ['标签一']
-# image: '/images/cover.png'
+title: '填写活动标题'
+category: deals
+tags: []
+publishedAt: '2026-12-19T12:00:00+08:00'
+# updatedAt: 'YYYY-MM-DDTHH:MM:SS+08:00' # 正文有实质更新时填写
+summary: '填写核实过的摘要'
+sourceUrl: 'https://example.com/'
+sourceName: '填写原始发布方'
+verifiedAt: '2026-12-19T11:00:00+08:00'
+expiresAt: '2026-12-31T23:59:59+08:00'
+featured: false
+affiliate: false
+# image: '/images/illustration.webp'
+# imageAlt: '准确描述图片内容'
 draft: true
-pinned: false
+steps: []
+cautions: []
+verificationLog: []
 ---
 
-正文从这里开始。
-
-写好后把这个文件的 `draft` 改成 `false`，并改掉文件名（文件名就是 URL 路径）。
+填写正文。移除示例值后再发布。

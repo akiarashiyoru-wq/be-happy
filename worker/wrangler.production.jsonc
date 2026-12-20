@@ -1,0 +1,22 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "soofun-api-production",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-18",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "vars": {
+    "ENVIRONMENT": "production",
+    "PUBLIC_ORIGIN": "https://soofun.icu",
+    "ADMIN_GITHUB_LOGIN": "soramoe",
+    "GITHUB_REDIRECT_URI": "https://soofun-api-production.lwmoonmoe.workers.dev/auth/github/callback"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "soofun-api-production",
+      "database_id": "ae0f052c-4a0c-4fa9-ba41-bf6958e2013d",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

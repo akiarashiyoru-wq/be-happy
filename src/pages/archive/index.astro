@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Topic from '../../components/Topic.astro';
+import { publishedPosts } from '../../lib/posts';
+const posts = await publishedPosts();
+const groups = Map.groupBy(posts, (post) => `${post.data.publishedAt.getFullYear()}-${String(post.data.publishedAt.getMonth()+1).padStart(2,'0')}`);
+---
+<BaseLayout title="按月归档"><header class="page-head"><h1>按月归档</h1><p class="muted">按发布时间整理公开文章。</p></header>
+{groups.size ? [...groups].sort(([a],[b])=>b.localeCompare(a)).map(([month,items])=><section class="section"><h2>{month} <span class="meta">{items.length} 篇</span></h2><div class="card">{items.map(post=><Topic post={post}/>)}</div></section>) : <section class="card empty">暂无已发布文章。编辑前先补齐可核实来源、核实时间与内容。</section>}
+</BaseLayout>

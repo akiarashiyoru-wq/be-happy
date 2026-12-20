@@ -1,11 +1,10 @@
 import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
 import { site } from '../site.config';
-import { sortPosts } from '../lib/posts';
+import { publishedPosts } from '../lib/posts';
 
 export async function GET(context: APIContext) {
-  const posts = sortPosts(await getCollection('blog', ({ data }) => !data.draft));
+  const posts = await publishedPosts();
 
   return rss({
     title: site.title,
@@ -13,10 +12,10 @@ export async function GET(context: APIContext) {
     site: context.site ?? site.url,
     items: posts.map((post) => ({
       title: post.data.title,
-      description: post.data.description,
-      pubDate: post.data.pubDate,
+      description: post.data.summary,
+      pubDate: post.data.publishedAt,
       link: `/blog/${post.id}/`,
-      categories: post.data.tags,
+      categories: [post.data.category, ...post.data.tags],
     })),
     customData: `<language>${site.lang}</language>`,
   });

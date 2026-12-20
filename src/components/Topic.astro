@@ -1,0 +1,13 @@
+---
+import { categories, formatDate } from '../lib/editorial';
+const { post } = Astro.props;
+const { id, data } = post;
+const expiry = data.expiresAt?.toISOString();
+const expired = expiry && Date.parse(expiry) <= Date.now();
+---
+<article class="topic" data-topic data-id={id} data-category={data.category} data-published={data.publishedAt.toISOString()} data-verified={data.verifiedAt?.toISOString()} data-expires={expiry} data-tags={JSON.stringify(data.tags)}>
+  <div class="row"><span class="tag" data-category={data.category}>{categories[data.category as keyof typeof categories]}</span>{data.affiliate && <span class="tag disclosure">推广</span>}{data.verifiedAt && <span class="green meta">已核实</span>}{expiry && <span class="tag red" data-deadline={expiry}>{expired ? '已结束' : ''}</span>}</div>
+  <h3><a href={`/blog/${id}/`}>{data.title}</a></h3>
+  <p class="muted">{data.summary}</p>
+  <div class="meta">{data.sourceName && `${data.sourceName} · `}<time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt)}</time>{data.tags.length > 0 && ` · ${data.tags.join(' / ')}`}</div>
+</article>

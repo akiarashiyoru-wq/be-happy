@@ -1,124 +1,152 @@
 ---
-import '../styles/global.css';
+import editorialStyles from '../styles/editorial.css?raw';
 import { site } from '../site.config';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import {
-  absoluteUrl,
-  breadcrumbLd,
-  normalizePath,
-  personLd,
-  serializeLd,
-  websiteLd,
-  type JsonLdNode,
-} from '../lib/seo';
-
-interface Props {
-  title?: string;
-  description?: string;
-  type?: 'website' | 'article';
-  noindex?: boolean;
-  image?: string;
-  imageAlt?: string;
-  publishedTime?: Date;
-  modifiedTime?: Date;
-  tags?: string[];
-  breadcrumbs?: { name: string; path: string }[];
-  jsonLd?: JsonLdNode | JsonLdNode[];
-}
+import { publishedPosts } from '../lib/posts';
+import EditorialNav from '../components/EditorialNav.astro';
+import { absoluteUrl, breadcrumbLd, normalizePath, personLd, websiteLd, type JsonLdNode } from '../lib/seo';
 
 const {
   title,
-  description = site.description,
-  type = 'website',
+  description: requestedDescription,
   noindex = false,
-  image = site.ogImage,
-  imageAlt = `${site.title}：${site.tagline}`,
-  publishedTime,
-  modifiedTime,
-  tags = [],
-  breadcrumbs = [],
-  jsonLd = [],
+  jsonLd,
+  breadcrumbs,
+  image,
+  ogType = 'website',
+  articlePublishedAt,
+  articleModifiedAt,
 } = Astro.props;
+const posts = await publishedPosts();
+const counts: Record<string, number> = {
+  home: posts.length,
+  deals: 0,
+  news: 0,
+  cloud: 0,
+  llm: 0,
+  guides: 0,
+  pitfalls: 0,
+};
+for (const { data } of posts) counts[data.category]++;
 
+const path = normalizePath(Astro.url.pathname);
+const routeDescriptions: Record<string, string> = {
+  '/': site.description,
+  '/about/': '了解老登开心点的内容核实方式、推广披露、指数算法、竞猜规则与更正渠道。',
+  '/archive/': '按月份浏览老登开心点发布的 AI 羊毛、快报、云主机、LLM 额度、教程和避坑文章。',
+  '/account/': '查看本站账号积分、积分流水、竞猜记录和收藏。',
+  '/admin/': '站点内容核实、竞猜和点评管理入口。',
+  '/login/': '使用 GitHub 登录老登开心点，参与无现金价值的站内积分竞猜。',
+  '/market/': '查看老登指数、中转站状态、核实记录和站内积分竞猜。',
+  '/market/relay/': '查看中转站健康记录、核实证据和用户点评。',
+  '/predictions/': '查看积分竞猜题目、参与规则和排行榜。',
+  '/search/': '搜索老登开心点已发布的 AI 羊毛与资讯内容。',
+  '/404/': '页面不存在。返回老登开心点首页继续浏览。',
+};
+const description =
+  requestedDescription ||
+  routeDescriptions[path] ||
+  (path.startsWith('/category/') ? `${title || '分类'}的已发布文章与核实记录。` : site.description);
+const canonical = new URL(path, site.url).toString();
+const socialImage = image ? absoluteUrl(image) : undefined;
 const pageTitle = title ? `${title} · ${site.title}` : `${site.title} · ${site.tagline}`;
-const canonical = absoluteUrl(normalizePath(Astro.url.pathname));
-const imageUrl = absoluteUrl(image);
-const robots = noindex
-  ? 'noindex, follow'
-  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
-
-const nodes: JsonLdNode[] = [
+const pageJsonLd: JsonLdNode = {
+  '@type': 'WebPage',
+  '@id': `${canonical}#webpage`,
+  url: canonical,
+  name: pageTitle,
+  description,
+  inLanguage: site.lang,
+  isPartOf: { '@id': `${site.url}/#website` },
+};
+const breadcrumbItems = breadcrumbs?.length
+  ? breadcrumbs
+  : path === '/'
+    ? []
+    : [
+        { name: '首页', path: '/' },
+        { name: title || '当前页面', path },
+      ];
+const structuredData = [
   websiteLd(),
   personLd(),
-  ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd]),
+  ...(jsonLd ? [jsonLd] : []),
+  ...(breadcrumbItems.length ? [breadcrumbLd(breadcrumbItems)] : []),
+  pageJsonLd,
 ];
-if (breadcrumbs.length > 0) nodes.push(breadcrumbLd(breadcrumbs));
-const ldJson = serializeLd(nodes);
 ---
-
 <!doctype html>
-<html lang={site.lang}>
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="format-detection" content="telephone=no" />
+    <style is:inline set:html={editorialStyles} />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="author" content={site.author} />
-    <meta name="robots" content={robots} />
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
-    <link rel="author" href="/about/" />
-    <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />
-    <meta name="theme-color" content="#fdfcf9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)" />
-
-    <meta property="og:type" content={type} />
-    <meta property="og:site_name" content={site.title} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content={site.lang.replace('-', '_')} />
-    <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={imageAlt} />
-
-    {type === 'article' && publishedTime && (
-      <meta property="article:published_time" content={publishedTime.toISOString()} />
-    )}
-    {type === 'article' && modifiedTime && (
-      <meta property="article:modified_time" content={modifiedTime.toISOString()} />
-    )}
-    {type === 'article' && <meta property="article:author" content={`${site.url}/about/`} />}
-    {type === 'article' && tags.map((tag) => <meta property="article:tag" content={tag} />)}
-
-    <meta name="twitter:card" content="summary_large_image" />
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    {articlePublishedAt && <meta property="article:published_time" content={articlePublishedAt} />}
+    {articleModifiedAt && <meta property="article:modified_time" content={articleModifiedAt} />}
+    <meta name="twitter:card" content={socialImage ? "summary_large_image" : "summary"} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={imageUrl} />
-    <meta name="twitter:image:alt" content={imageAlt} />
-
-    <script type="application/ld+json" is:inline set:html={ldJson} />
+    {socialImage && <meta name="twitter:image" content={socialImage} />}
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': structuredData }).replace(/</g, '\\u003c')}
+    />
     <script is:inline>
-      (function () {
-        try {
-          var saved = localStorage.getItem('theme');
-          if (saved === 'light' || saved === 'dark') {
-            document.documentElement.dataset.theme = saved;
-          }
-        } catch (e) {}
-      })();
+      try {
+        const preference = localStorage.getItem('theme');
+        if (['light', 'dark'].includes(preference)) document.documentElement.dataset.theme = preference;
+      } catch {}
     </script>
   </head>
-  <body>
-    <Header />
-    <main id="main-content" tabindex="-1">
-      <slot />
-    </main>
-    <Footer />
+  <body data-api-base={import.meta.env.PUBLIC_API_URL ?? ''}>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <header class="topbar">
+      <div class="topbar-in">
+        <a class="brand" href="/"><strong>老登<span>开心点</span></strong><small>SOOFUN.ICU</small></a>
+        <div class="slogan"><b>{site.tagline}</b><span>{site.slogan}</span></div>
+        <form class="site-search" action="/search/" role="search">
+          <input name="q" type="search" placeholder="搜额度、云主机、教程…" aria-label="搜索文章" />
+          <kbd>/</kbd><button class="yellow">搜索</button>
+        </form>
+        <div class="top-links">
+          <a href="/rss.xml">RSS</a><a href="/account/">个人中心</a>
+          <button type="button" class="theme" data-theme-toggle aria-label="切换深浅色">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="19" height="19" aria-hidden="true"><path d="M20.9 13A9 9 0 0111 3.1a9 9 0 109.9 9.9z" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="layout">
+      <aside class="rail">
+        <EditorialNav counts={counts} />
+        <nav class="rail-links" aria-label="站务">
+          <a href="/archive/">按月归档</a><a href="/about/">关于 / 规则</a><a href="/predictions/">竞猜</a>
+        </nav>
+        <section class="principle">
+          <h2>站内原则</h2>
+          <ul><li>活动先看来源与截止</li><li>推广链接明确披露</li><li>中转状态按证据更新</li></ul>
+        </section>
+      </aside>
+      <main id="main"><slot /></main>
+    </div>
+    <footer class="footer">
+      <div><strong>{site.title}</strong><p>{site.tagline} / {site.slogan}</p></div>
+      <div><a href="/about/#contact">投稿与更正</a> <a href="/about/#updates">更新日志</a> <a href="/about/#rules">免责声明</a> <a href="/rss.xml">RSS</a></div>
+    </footer>
+    <EditorialNav mobile />
   </body>
 </html>
+<script>
+  import '../lib/editorial-client';
+</script>
