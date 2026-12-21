@@ -16,6 +16,7 @@ const blog = defineCollection({
     sourceName: z.string().min(1).optional(),
     verifiedAt: date.optional(),
     expiresAt: date.optional(),
+    deadlineUnannounced: z.boolean().default(false),
     featured: z.boolean().default(false),
     affiliate: z.boolean().default(false),
     affiliateUrl: httpUrl.optional(),
@@ -48,6 +49,10 @@ const blog = defineCollection({
     if (!entry.image && entry.imageAlt) issue('imageAlt','未配置图片时请移除 imageAlt');
     if (entry.affiliateUrl && !entry.affiliate) issue('affiliate','使用推广链接时必须披露');
     if (entry.category === 'llm' && entry.affiliateUrl && !entry.ownerUsesRelay) issue('ownerUsesRelay','仅推广站长在用的中转站');
-  }),
+  }).transform((entry) => ({
+    ...entry,
+    // An internal review placeholder must never be treated as an activity deadline.
+    expiresAt: entry.deadlineUnannounced ? undefined : entry.expiresAt,
+  })),
 });
 export const collections = { blog };

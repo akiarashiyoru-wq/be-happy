@@ -178,3 +178,13 @@ git diff --check
 - 用户自带 Key 的公开验真后置。上线前落实 HTTPS 限制、内网地址拦截、Key 只在内存使用且不落盘不写日志、Turnstile 和限流。结论以概率和样本说明表达，附方法与免责声明，证据不足标为存疑。
 - AI 工具作为大分类，按编程、写作、图像、视频、音频、办公、搜索/研究等用途分类。工具页说明用途、免费额度/价格、绑卡要求、国内可用性、替代品和站长实测结论及核实日期。工具页与羊毛文章互链，只收站长实测或有明确免费额度的工具。
 - 下载只链接官方下载页或官方仓库，不托管安装包。GitHub Releases 标注版本与校验方法。第三方软件先核实官网与口碑，破解版和来源不明整合包不收录。
+
+## 2026-12-21 文章预览部署
+
+- 将站长提供的 `siliconflow-free-credits.md`、`aliyun-ai-benefit.md`、`workbuddy-free-credits.md` 放入内容集合。三篇正文均与附件逐字比对一致，来源 URL、标题、标签与原推广关系文案保留。字段按 schema 映射，`description` 改用 `summary`，`promo` 改用 `affiliate`，并按入库日期补必需的 `publishedAt`。schema 中 `image` 可选，文章未设置图片。
+- schema 要求活动帖提供 `expiresAt`，且不能接受空截止日期。阿里云和 WorkBuddy 附件中的 `2027-12-31` 占位仅存为内部复核值，并以 `deadlineUnannounced: true` 标记。内容 schema transform 将该日期从公开文章数据中剔除，首页和话题流不会据此筛选或显示倒计时，详情页只显示「截止时间以官方为准」。硅基流动按附件保留 `2026-12-31` 活动截止日和倒计时。
+- Pages 预览分支 `articles-preview` 已部署，固定预览地址为 [文章预览站](https://articles-preview.be-happy-6ne.pages.dev/)，部署版本为 [41fb6665](https://41fb6665.be-happy-6ne.pages.dev/)。生产域名未改动。
+- `npm run check` 通过，43 个文件 0 errors、0 warnings、0 hints。`npm run build` 成功，31 个页面生成，Pagefind 索引 3 篇文章和 805 个词。
+- 部署后用桌面 Edge 和 390px 移动视口复测。首页显示 3 篇，羊毛分类 2 篇，云主机分类 1 篇，其余分类均为 0 篇。分别用「认证专享礼」「自动扣费」「日常活动」搜索，三次各返回对应文章一条。sitemap、全站 RSS、羊毛 RSS、云主机 RSS 均含对应 URL 且返回 HTTP 200。
+- 文章详情实测来源链接、活动信息卡和推广披露正常。硅基流动显示 12 月 31 日截止及按日期计算的剩余天数。阿里云和 WorkBuddy 页面无 `2027-12-31` 或倒计时，显示「截止时间以官方为准」。三个来源与推广链接均保留原值。
+- 部署截图保存在 [`audit-artifacts/preview-articles-2026-12-21/`](./audit-artifacts/preview-articles-2026-12-21/)，包括 [首页桌面截图](./audit-artifacts/preview-articles-2026-12-21/home-desktop.png)、[首页移动截图](./audit-artifacts/preview-articles-2026-12-21/home-mobile.png)、[硅基流动详情桌面截图](./audit-artifacts/preview-articles-2026-12-21/siliconflow-desktop.png)、[硅基流动详情移动截图](./audit-artifacts/preview-articles-2026-12-21/siliconflow-mobile.png)。

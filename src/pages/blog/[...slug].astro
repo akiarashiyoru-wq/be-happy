@@ -113,6 +113,7 @@ const apiEnabled = Boolean(import.meta.env.PUBLIC_API_URL);
             <span>活动额度</span>
             <strong class="amount">{data.amount ?? '以原文为准'}</strong>
           </div>
+          {data.deadlineUnannounced && <p>截止时间以官方为准</p>}
           {data.expiresAt && (
             <p>
               截止{' '}
