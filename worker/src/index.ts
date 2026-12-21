@@ -12,6 +12,7 @@ type Database = {
 type Env = {
   DB: Database;
   PUBLIC_ORIGIN: string;
+  PUBLIC_ORIGINS?: string;
   ENVIRONMENT: string;
   GITHUB_CLIENT_ID?: string;
   GITHUB_CLIENT_SECRET?: string;
@@ -25,13 +26,18 @@ type RelayRow = {
   invite_url: string | null;
   disclosure: string | null;
   owner_uses: number;
+  listing_status: string;
   listed_at: string;
   retired_at: string | null;
   status: string | null;
   status_at: string | null;
   health: number | null;
   health_at: string | null;
+  verification_at: string | null;
+  latest_fact: string | null;
 };
+type SnapshotRow = { relay_code: string; observed_at: string; health: number | null };
+type IndexPoint = { observed_at: string; value: number };
 type MarketRow = {
   id: string;
   title: string;
@@ -110,25 +116,105 @@ const redirect = (location: string, setCookies: string[] = []) => {
   return new Response(null, { status: 302, headers });
 };
 
-async function listRelays(db: Database) {
-  const result = await db
+const round2 = (value: number) => Math.round(value * 100) / 100;
+const maxIso = (values: Array<string | null | undefined>) =>
+  values.filter((value): value is string => typeof value === 'string' && Number.isFinite(Date.parse(value)))
+    .sort((a, b) => Date.parse(b) - Date.parse(a))[0] ?? null;
+const shanghaiDay = (value: string | number | Date) => {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(new Date(value));
+  const get = (type: string) => parts.find((part) => part.type === type)?.value ?? '';
+  return `${get('year')}-${get('month')}-${get('day')}`;
+};
+const shanghaiStartOfToday = () => {
+  const [year, month, day] = shanghaiDay(Date.now()).split('-').map(Number);
+  return Date.UTC(year, month - 1, day) - 8 * 60 * 60 * 1000;
+};
+
+async function indexHistory(db: Database): Promise<IndexPoint[]> {
+  const snapshots = await db
     .prepare(
-      `
-    SELECT r.code, r.name, r.source_url, r.invite_url, r.disclosure, r.owner_uses,
-      r.listed_at, r.retired_at,
-      (SELECT e.new_status FROM relay_events e WHERE e.relay_code=r.code ORDER BY e.observed_at DESC,e.id DESC LIMIT 1) AS status,
-      (SELECT e.observed_at FROM relay_events e WHERE e.relay_code=r.code ORDER BY e.observed_at DESC,e.id DESC LIMIT 1) AS status_at,
-      (SELECT s.health FROM index_snapshots s WHERE s.relay_code=r.code ORDER BY s.observed_at DESC,s.id DESC LIMIT 1) AS health,
-      (SELECT s.observed_at FROM index_snapshots s WHERE s.relay_code=r.code ORDER BY s.observed_at DESC,s.id DESC LIMIT 1) AS health_at
-    FROM relays r WHERE r.owner_uses=1 ORDER BY r.code
-  `,
+      `SELECT s.relay_code,s.observed_at,s.health FROM index_snapshots s
+       JOIN relays r ON r.code=s.relay_code
+       WHERE r.listing_status='listed' AND s.health IS NOT NULL
+       ORDER BY s.observed_at ASC,s.id ASC`,
     )
-    .all<RelayRow>();
-  return result.results;
+    .all<SnapshotRow>();
+  const days = new Map<string, { observed_at: string; relays: Map<string, number> }>();
+  for (const snapshot of snapshots.results) {
+    if (snapshot.health === null) continue;
+    const day = shanghaiDay(snapshot.observed_at);
+    const point = days.get(day) ?? { observed_at: snapshot.observed_at, relays: new Map<string, number>() };
+    point.relays.set(snapshot.relay_code, snapshot.health);
+    if (Date.parse(snapshot.observed_at) >= Date.parse(point.observed_at)) point.observed_at = snapshot.observed_at;
+    days.set(day, point);
+  }
+  return [...days.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([, point]) => {
+      const values = [...point.relays.values()];
+      return {
+        observed_at: point.observed_at,
+        value: round2(values.reduce((sum, value) => sum + value, 0) / values.length),
+      };
+    });
+}
+
+async function listRelays(db: Database) {
+  const [result, snapshots] = await Promise.all([
+    db
+      .prepare(
+        `SELECT r.code,r.name,r.source_url,r.invite_url,r.disclosure,r.owner_uses,r.listing_status,
+          r.listed_at,r.retired_at,
+          (SELECT e.new_status FROM relay_events e WHERE e.relay_code=r.code ORDER BY e.observed_at DESC,e.id DESC LIMIT 1) AS status,
+          (SELECT e.observed_at FROM relay_events e WHERE e.relay_code=r.code ORDER BY e.observed_at DESC,e.id DESC LIMIT 1) AS status_at,
+          (SELECT e.fact FROM relay_events e WHERE e.relay_code=r.code ORDER BY e.observed_at DESC,e.id DESC LIMIT 1) AS latest_fact,
+          (SELECT s.health FROM index_snapshots s WHERE s.relay_code=r.code ORDER BY s.observed_at DESC,s.id DESC LIMIT 1) AS health,
+          (SELECT s.observed_at FROM index_snapshots s WHERE s.relay_code=r.code ORDER BY s.observed_at DESC,s.id DESC LIMIT 1) AS health_at,
+          (SELECT v.observed_at FROM verifications v WHERE v.relay_code=r.code ORDER BY v.observed_at DESC,v.id DESC LIMIT 1) AS verification_at
+        FROM relays r WHERE r.listing_status='listed' ORDER BY r.code`,
+      )
+      .all<RelayRow>(),
+    db
+      .prepare(
+        `SELECT s.relay_code,s.observed_at,s.health FROM index_snapshots s
+         JOIN relays r ON r.code=s.relay_code WHERE r.listing_status='listed'
+         ORDER BY s.observed_at ASC,s.id ASC`,
+      )
+      .all<SnapshotRow>(),
+  ]);
+  const byRelay = new Map<string, SnapshotRow[]>();
+  for (const snapshot of snapshots.results) {
+    const list = byRelay.get(snapshot.relay_code) ?? [];
+    list.push(snapshot);
+    byRelay.set(snapshot.relay_code, list);
+  }
+  const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+  return result.results.map((row) => {
+    const history = byRelay.get(row.code) ?? [];
+    const priced = history.filter((item) => item.health !== null);
+    const previous = [...priced].reverse().find((item) => Date.parse(item.observed_at) <= cutoff);
+    const current = row.health ?? priced.at(-1)?.health ?? null;
+    const change = current !== null && previous?.health !== null && previous?.health !== undefined
+      ? round2(current - previous.health)
+      : null;
+    const listed = Date.parse(row.listed_at);
+    const ended = row.retired_at ? Date.parse(row.retired_at) : Date.now();
+    const { verification_at, latest_fact, ...publicFields } = row;
+    return {
+      ...publicFields,
+      change_24h: change,
+      trend: priced.slice(-7).map((item) => ({ observed_at: item.observed_at, health: item.health })),
+      survival_days: Number.isFinite(listed) ? Math.max(0, Math.floor((ended - listed) / 86_400_000)) : null,
+      last_verified_at: maxIso([row.status_at, row.health_at, verification_at]),
+      status_fact: latest_fact,
+    };
+  });
 }
 
 async function publicMarket(db: Database) {
-  const [relays, rules, activity] = await Promise.all([
+  const [relays, rules, activity, history, events, allRelays] = await Promise.all([
     listRelays(db),
     db
       .prepare(
@@ -137,24 +223,91 @@ async function publicMarket(db: Database) {
       .first(),
     db
       .prepare(
-        'SELECT e.relay_code,r.name,e.observed_at,e.new_status,e.fact FROM relay_events e JOIN relays r ON r.code=e.relay_code ORDER BY e.observed_at DESC,e.id DESC LIMIT 5',
+        `SELECT e.relay_code,r.name,e.observed_at,e.new_status,e.fact FROM relay_events e
+         JOIN relays r ON r.code=e.relay_code WHERE r.listing_status='listed'
+         ORDER BY e.observed_at DESC,e.id DESC LIMIT 5`,
       )
       .all(),
+    indexHistory(db),
+    db
+      .prepare(
+        `SELECT e.relay_code,e.observed_at,e.new_status FROM relay_events e
+         JOIN relays r ON r.code=e.relay_code WHERE r.listing_status='listed'
+         ORDER BY e.observed_at ASC,e.id ASC`,
+      )
+      .all<{ relay_code: string; observed_at: string; new_status: string }>(),
+    db
+      .prepare("SELECT code,listed_at,retired_at FROM relays WHERE listing_status='listed'")
+      .all<{ code: string; listed_at: string; retired_at: string | null }>(),
   ]);
   const priced = relays.filter((relay) => relay.health !== null && !relay.retired_at);
   const index = priced.length
-    ? priced.reduce((sum, relay) => sum + (relay.health ?? 0), 0) / priced.length
+    ? round2(priced.reduce((sum, relay) => sum + (relay.health ?? 0), 0) / priced.length)
     : null;
+  const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+  const previousPoint = [...history].reverse().find((point) => Date.parse(point.observed_at) <= cutoff);
+  const indexChange = index !== null && previousPoint ? round2(index - previousPoint.value) : null;
+  const startToday = shanghaiStartOfToday();
+  let yesterday: { listed: number; warnings: number; as_of: string } | null = null;
+  if (allRelays.results.length > 0 || events.results.length > 0) {
+    const statusAtCutoff = new Map<string, string>();
+    for (const event of events.results) {
+      if (Date.parse(event.observed_at) < startToday) statusAtCutoff.set(event.relay_code, event.new_status);
+    }
+    const listed = allRelays.results.filter((relay) => {
+      const listedAt = Date.parse(relay.listed_at);
+      const retiredAt = relay.retired_at ? Date.parse(relay.retired_at) : Infinity;
+      return listedAt < startToday && retiredAt >= startToday;
+    }).length;
+    const warnings = allRelays.results.filter((relay) => {
+      const status = statusAtCutoff.get(relay.code);
+      return (status === 'watch' || status === 'alert') && !(relay.retired_at && Date.parse(relay.retired_at) < startToday);
+    }).length;
+    yesterday = { listed, warnings, as_of: new Date(startToday - 1).toISOString() };
+  }
+  const asOf = maxIso([
+    ...relays.flatMap((relay) => [relay.health_at, relay.status_at, relay.last_verified_at]),
+    ...activity.results.map((event) => (event as { observed_at?: string }).observed_at),
+  ]);
   return {
-    asOf: now(),
-    index: index === null ? null : Math.round(index * 100) / 100,
+    asOf,
+    index,
+    index_change_24h: indexChange,
+    index_trend: history.slice(-7),
     listed: relays.filter((relay) => !relay.retired_at).length,
     warnings: relays.filter((relay) => relay.status === 'watch' || relay.status === 'alert').length,
+    yesterday,
     rule: rules ?? null,
     activity: activity.results,
     disclaimer:
       '跑路币不上链、不是虚拟货币，不可交易、不可提现，只是站内健康指数。积分无现金价值，不能充值购买或兑换现金。',
     relays,
+  };
+}
+
+async function contentStats(db: Database, requestedIds: string[]) {
+  const ids = [...new Set(requestedIds.filter((id) => /^[a-z0-9][a-z0-9-]{0,119}$/i.test(id)))].slice(0, 60);
+  if (ids.length === 0) return { items: [], totals: { views_today: 0, views_yesterday: 0 } };
+  const marks = ids.map(() => '?').join(',');
+  const today = shanghaiDay(Date.now());
+  const yesterday = shanghaiDay(Date.now() - 86_400_000);
+  const [metrics, pins, daily] = await Promise.all([
+    db.prepare(`SELECT article_id,views,updated_at FROM article_metrics WHERE article_id IN (${marks})`).bind(...ids).all<{ article_id: string; views: number; updated_at: string }>(),
+    db.prepare(`SELECT article_id,pinned_at FROM article_pins WHERE article_id IN (${marks})`).bind(...ids).all<{ article_id: string; pinned_at: string }>(),
+    db.prepare(`SELECT view_date,COUNT(*) AS views FROM article_views WHERE article_id IN (${marks}) AND view_date IN (?,?) GROUP BY view_date`).bind(...ids, today, yesterday).all<{ view_date: string; views: number }>(),
+  ]);
+  const metricMap = new Map(metrics.results.map((row) => [row.article_id, row]));
+  const pinMap = new Map(pins.results.map((row) => [row.article_id, row.pinned_at]));
+  const dailyMap = new Map(daily.results.map((row) => [row.view_date, row.views]));
+  return {
+    items: ids.map((article_id) => ({
+      article_id,
+      views: metricMap.get(article_id)?.views ?? 0,
+      updated_at: metricMap.get(article_id)?.updated_at ?? null,
+      pinned: pinMap.has(article_id),
+      pinned_at: pinMap.get(article_id) ?? null,
+    })),
+    totals: { views_today: dailyMap.get(today) ?? 0, views_yesterday: dailyMap.get(yesterday) ?? 0 },
   };
 }
 
@@ -415,7 +568,12 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const requestOrigin = request.headers.get('origin');
-    const allowedOrigin = requestOrigin === env.PUBLIC_ORIGIN ? requestOrigin : undefined;
+    const allowedOrigins = new Set(
+      [env.PUBLIC_ORIGIN, ...(env.PUBLIC_ORIGINS ?? '').split(',')]
+        .map((value) => value.trim())
+        .filter(Boolean),
+    );
+    const allowedOrigin = requestOrigin && allowedOrigins.has(requestOrigin) ? requestOrigin : undefined;
     if (request.method === 'OPTIONS') {
       if (!allowedOrigin) return new Response(null, { status: 403 });
       return new Response(null, {
@@ -443,7 +601,7 @@ export default {
     }
     if (request.method !== 'GET' && request.method !== 'POST')
       return json({ error: 'method_not_allowed' }, 405, allowedOrigin);
-    if (request.method === 'POST' && requestOrigin !== env.PUBLIC_ORIGIN)
+    if (request.method === 'POST' && (!requestOrigin || !allowedOrigins.has(requestOrigin)))
       return json({ error: 'origin_rejected' }, 403, allowedOrigin);
     try {
       if (url.pathname === '/health' && request.method === 'GET') {
@@ -456,6 +614,25 @@ export default {
       }
       if (url.pathname === '/v1/market' && request.method === 'GET')
         return json(await publicMarket(env.DB), 200, allowedOrigin);
+      if (url.pathname === '/v1/content-stats' && request.method === 'GET') {
+        const ids = (url.searchParams.get('ids') ?? '').split(',').map((id) => id.trim()).filter(Boolean);
+        return json(await contentStats(env.DB, ids), 200, allowedOrigin);
+      }
+      if (url.pathname.startsWith('/v1/articles/') && url.pathname.endsWith('/view') && request.method === 'POST') {
+        const id = decodeURIComponent(url.pathname.slice('/v1/articles/'.length, -'/view'.length));
+        if (!/^[a-z0-9][a-z0-9-]{0,119}$/i.test(id))
+          return json({ error: 'invalid_article_id' }, 400, allowedOrigin);
+        const timestamp = now();
+        const viewDate = shanghaiDay(timestamp);
+        const forwarded = request.headers.get('cf-connecting-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'anonymous';
+        const userAgent = request.headers.get('user-agent') ?? 'unknown';
+        const visitorHash = await hash(`${viewDate}|${id}|${forwarded}|${userAgent}`);
+        const inserted = await env.DB.prepare(
+          'INSERT OR IGNORE INTO article_views(article_id,view_date,visitor_hash,created_at) VALUES(?,?,?,?)',
+        ).bind(id, viewDate, visitorHash, timestamp).run();
+        const metric = await env.DB.prepare('SELECT views FROM article_metrics WHERE article_id=?').bind(id).first<{ views: number }>();
+        return json({ ok: true, articleId: id, views: metric?.views ?? 0, counted: inserted.meta.changes > 0 }, 200, allowedOrigin);
+      }
       if (url.pathname === '/v1/relays' && request.method === 'GET')
         return json({ items: await listRelays(env.DB) }, 200, allowedOrigin);
       if (url.pathname.startsWith('/v1/relays/') && request.method === 'GET') {
@@ -683,7 +860,7 @@ export default {
         )
           return json({ error: 'invalid_probe' }, 400, allowedOrigin);
         const timestamp = now();
-        const relay = await env.DB.prepare('SELECT code FROM relays WHERE code=? AND owner_uses=1')
+        const relay = await env.DB.prepare("SELECT code FROM relays WHERE code=? AND listing_status='listed'")
           .bind(code)
           .first();
         if (!relay) return json({ error: 'relay_not_found' }, 404, allowedOrigin);
@@ -754,7 +931,7 @@ export default {
         const relayCode = typeof body.relayCode === 'string' ? body.relayCode.toUpperCase() : null;
         if (
           relayCode &&
-          !(await env.DB.prepare('SELECT code FROM relays WHERE code=? AND owner_uses=1')
+          !(await env.DB.prepare("SELECT code FROM relays WHERE code=? AND listing_status='listed'")
             .bind(relayCode)
             .first())
         )
@@ -965,12 +1142,12 @@ export default {
         const sourceUrl = typeof body.sourceUrl === 'string' ? body.sourceUrl : '';
         const inviteUrl = typeof body.inviteUrl === 'string' ? body.inviteUrl.trim() : '';
         const disclosure = typeof body.disclosure === 'string' ? body.disclosure.trim() : '';
+        const ownerUses = body.ownerUses === true;
         if (
           !/^[A-Z0-9_-]{2,20}$/.test(code) ||
           name.length < 2 ||
           name.length > 100 ||
           !/^https?:\/\//i.test(sourceUrl) ||
-          body.ownerUses !== true ||
           (inviteUrl && (!/^https?:\/\//i.test(inviteUrl) || disclosure.length < 4))
         )
           return json({ error: 'invalid_relay' }, 400, allowedOrigin);
@@ -978,8 +1155,8 @@ export default {
         try {
           await env.DB.batch([
             env.DB.prepare(
-              'INSERT INTO relays(code,name,source_url,invite_url,disclosure,owner_uses,listed_at) VALUES(?,?,?,?,?,1,?)',
-            ).bind(code, name, sourceUrl, inviteUrl || null, disclosure || null, timestamp),
+              'INSERT INTO relays(code,name,source_url,invite_url,disclosure,owner_uses,listing_status,listed_at) VALUES(?,?,?,?,?,?,\'listed\',?)',
+            ).bind(code, name, sourceUrl, inviteUrl || null, disclosure || null, ownerUses ? 1 : 0, timestamp),
             env.DB.prepare(
               'INSERT INTO admin_audit_log(admin_id,action,object_type,object_id,after_json,reason,created_at) VALUES(?,?,?,?,?,?,?)',
             ).bind(
@@ -992,9 +1169,10 @@ export default {
                 sourceUrl,
                 inviteUrl: inviteUrl || null,
                 disclosure: disclosure || null,
-                ownerUses: true,
+                ownerUses,
+                listingStatus: 'listed',
               }),
-              '登记站长本人使用的服务',
+              '登记公开目录中转站',
               timestamp,
             ),
           ]);
@@ -1002,6 +1180,37 @@ export default {
           return json({ error: 'relay_code_conflict' }, 409, allowedOrigin);
         }
         return json({ ok: true, code, status: 'unverified' }, 201, allowedOrigin);
+      }
+      if (url.pathname === '/v1/admin/articles/pin' && request.method === 'POST') {
+        const admin = await currentUser(request, env.DB);
+        if (!admin || admin.role !== 'admin')
+          return json({ error: 'admin_required' }, 403, allowedOrigin);
+        const body = await parseJson(request);
+        const articleId = typeof body.articleId === 'string' ? body.articleId.trim() : '';
+        const action = body.action === 'unpin' ? 'unpin' : body.action === 'pin' ? 'pin' : '';
+        const reason = typeof body.reason === 'string' ? body.reason.trim() : '';
+        if (!/^[a-z0-9][a-z0-9-]{0,119}$/i.test(articleId) || !action || reason.length < 4 || reason.length > 500)
+          return json({ error: 'invalid_pin' }, 400, allowedOrigin);
+        const timestamp = now();
+        if (action === 'pin') {
+          await env.DB.batch([
+            env.DB.prepare(
+              `INSERT INTO article_pins(article_id,pinned_at,pinned_by,created_at) VALUES(?,?,?,?)
+               ON CONFLICT(article_id) DO UPDATE SET pinned_at=excluded.pinned_at,pinned_by=excluded.pinned_by,created_at=excluded.created_at`,
+            ).bind(articleId, timestamp, admin.id, timestamp),
+            env.DB.prepare(
+              'INSERT INTO admin_audit_log(admin_id,action,object_type,object_id,after_json,reason,created_at) VALUES(?,?,?,?,?,?,?)',
+            ).bind(admin.id, 'article_pin', 'article', articleId, JSON.stringify({ pinned: true }), reason, timestamp),
+          ]);
+        } else {
+          await env.DB.batch([
+            env.DB.prepare('DELETE FROM article_pins WHERE article_id=?').bind(articleId),
+            env.DB.prepare(
+              'INSERT INTO admin_audit_log(admin_id,action,object_type,object_id,after_json,reason,created_at) VALUES(?,?,?,?,?,?,?)',
+            ).bind(admin.id, 'article_unpin', 'article', articleId, JSON.stringify({ pinned: false }), reason, timestamp),
+          ]);
+        }
+        return json({ ok: true, articleId, pinned: action === 'pin', pinnedAt: action === 'pin' ? timestamp : null }, 200, allowedOrigin);
       }
       if (url.pathname === '/v1/admin/relay-event' && request.method === 'POST') {
         const admin = await currentUser(request, env.DB);
@@ -1021,7 +1230,7 @@ export default {
         )
           return json({ error: 'invalid_status_record' }, 400, allowedOrigin);
         const relay = await env.DB.prepare(
-          'SELECT code,retired_at FROM relays WHERE code=? AND owner_uses=1',
+          "SELECT code,retired_at FROM relays WHERE code=? AND listing_status='listed'",
         )
           .bind(code)
           .first<{ code: string; retired_at: string | null }>();

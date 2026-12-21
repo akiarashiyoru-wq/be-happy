@@ -1,10 +1,10 @@
 ---
 title: 阿里云AI新用户福利怎么领？百炼免费Token+ECS试用抵扣一次看清
-summary: 阿里云AI益站新用户福利：百炼大模型免费Token额度、ECS试用抵扣金，领取条件与步骤整理。本文含推广链接。
+summary: 阿里云智启AI邀新有礼活动新用户福利：百炼大模型免费Token额度、ECS试用抵扣金，领取条件与步骤整理。本文含推广链接。
 category: cloud
 sourceUrl: https://www.aliyun.com/benefit/ai/aistar?userCode=hkv6poao&clubBiz=subTask..13066232..10293..
 sourceName: 阿里云官方活动页
-publishedAt: '2026-12-21T00:00:00+08:00'
+publishedAt: '2026-12-21'
 verifiedAt: '2026-12-21'
 expiresAt: '2027-12-31'
 deadlineUnannounced: true
@@ -14,7 +14,7 @@ tags: [阿里云, 百炼, 免费额度, 云服务器]
 
 ## 一句话结论
 
-阿里云 AI 益站面向新用户提供百炼大模型免费 Token 额度与云产品试用抵扣，适合想用官方 API 或部署自己 AI 应用的人。本文含站长推广链接，通过链接领取不影响你的福利。
+阿里云「智启AI · 邀新有礼」活动面向新用户提供百炼大模型免费 Token 额度与云产品试用抵扣，适合想用官方 API 或部署自己 AI 应用的人。本文含站长推广链接，通过链接领取不影响你的福利。
 
 ## 能领什么
 
@@ -22,7 +22,7 @@ tags: [阿里云, 百炼, 免费额度, 云服务器]
 - ECS 云服务器试用抵扣：新用户可领试用金抵扣服务器费用
 - 活动页还有其他 AI 产品的新用户权益，按需领取
 
-[前往阿里云AI益站领取](https://www.aliyun.com/benefit/ai/aistar?userCode=hkv6poao&clubBiz=subTask..13066232..10293..)（含推广关系）
+[前往阿里云「智启AI · 邀新有礼」活动页领取](https://www.aliyun.com/benefit/ai/aistar?userCode=hkv6poao&clubBiz=subTask..13066232..10293..)（含推广关系）
 
 ## 注意事项
 

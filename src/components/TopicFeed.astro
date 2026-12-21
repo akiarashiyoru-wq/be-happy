@@ -1,14 +1,33 @@
 ---
 const { tags = [], pageSize = 12 } = Astro.props;
+const tabs = [
+  ['latest', '最新'],
+  ['hot', '热门'],
+  ['soon', '即将过期'],
+  ['verified', '已核实'],
+];
 ---
-<section class="card section" data-feed data-page-size={pageSize}>
-  <div class="tabs" aria-label="排序">
-    {Object.entries({ latest:'最新', soon:'即将过期', verified:'已核实' }).map(([key,label]) => <button type="button" data-tab={key} aria-pressed={key === 'latest'}>{label}</button>)}
+<section class="card topics-card" data-feed data-page-size={pageSize}>
+  <div class="tabs" role="tablist" aria-label="话题排序">
+    {tabs.map(([key, label]) => (
+      <button type="button" role="tab" class:list={[key === 'latest' && 'on']} data-tab={key} aria-selected={key === 'latest'}>{label}</button>
+    ))}
+    <span class="tab-ink" data-tab-ink aria-hidden="true"></span>
   </div>
-  {tags.length > 0 && <div class="chips" aria-label="标签"><button type="button" data-chip="" aria-pressed="true">全部</button>{tags.map((tag: string) => <button type="button" data-chip={tag} aria-pressed="false">{tag}</button>)}</div>}
+  {tags.length > 0 && (
+    <div class="chips" aria-label="按标签筛选">
+      <button type="button" class="on" data-chip="" aria-pressed="true">全部</button>
+      {tags.map((tag: string) => (
+        <button type="button" data-chip={tag} aria-pressed="false">{tag}</button>
+      ))}
+    </div>
+  )}
+  <div class="result-line" data-feed-count aria-live="polite"></div>
   <div data-topic-list><slot /></div>
-  <p class="empty" data-feed-empty hidden>暂无符合条件的文章。</p>
-  <div class="pager row" data-pager hidden><button type="button" data-page-step="-1">上一页</button><span data-page-label></span><button type="button" data-page-step="1">下一页</button></div>
+  <p class="empty" data-feed-empty hidden><b>这里暂时没有内容</b>换个标签，或看看其他排序。</p>
+  <div class="pager row" data-pager hidden>
+    <button type="button" data-page-step="-1">上一页</button>
+    <span data-page-label></span>
+    <button type="button" data-page-step="1">下一页</button>
+  </div>
 </section>
-
-

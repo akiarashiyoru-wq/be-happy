@@ -1,0 +1,97 @@
+{
+  "checks": {
+    "settled": true,
+    "noRedErrorText": true,
+    "apiBase": "https://soofun-api-preview.akiarashiyoru.workers.dev",
+    "overflow1440": true,
+    "state": "{\"status\":\"ready\",\"prediction\":\"empty\",\"strip\":\"ready\"}",
+    "refreshIdentical": true,
+    "overflow390": true,
+    "bottomNav": [
+      "首页",
+      "羊毛\nHOT",
+      "快报",
+      "云主机\nNEW",
+      "LLM 额度",
+      "大盘\n娱乐"
+    ],
+    "article": "{\"hasActivity\":true,\"noPlaceholder\":true,\"hasVerified\":true}"
+  },
+  "screenshots": [
+    "preview-desktop-full.png",
+    "preview-mobile-viewport-bottombar.png",
+    "preview-mobile-full.png"
+  ],
+  "signatures": [
+    {
+      "qa": [
+        "问\n今天有什么已核实 AI 羊毛？"
+      ],
+      "idx": "暂无",
+      "coins": 0,
+      "stats": [
+        "可领取活动 全部 › 3 进行中 较昨日 +3",
+        "已核实文章 全部 › 3 累计 较昨日 +3",
+        "在册中转站 大盘 › 0 在册 较昨日 —",
+        "观察与预警 大盘 › 0 需留意 较昨日 —"
+      ],
+      "topicCount": 3
+    },
+    {
+      "qa": [
+        "问\n今天有什么已核实 AI 羊毛？"
+      ],
+      "idx": "暂无",
+      "coins": 0,
+      "stats": [
+        "可领取活动 全部 › 3 进行中 较昨日 +3",
+        "已核实文章 全部 › 3 累计 较昨日 +3",
+        "在册中转站 大盘 › 0 在册 较昨日 —",
+        "观察与预警 大盘 › 0 需留意 较昨日 —"
+      ],
+      "topicCount": 3
+    },
+    {
+      "qa": [
+        "问\n今天有什么已核实 AI 羊毛？"
+      ],
+      "idx": "暂无",
+      "coins": 0,
+      "stats": [
+        "可领取活动 全部 › 3 进行中 较昨日 +3",
+        "已核实文章 全部 › 3 累计 较昨日 +3",
+        "在册中转站 大盘 › 0 在册 较昨日 —",
+        "观察与预警 大盘 › 0 需留意 较昨日 —"
+      ],
+      "topicCount": 3
+    },
+    {
+      "qa": [
+        "问\n今天有什么已核实 AI 羊毛？"
+      ],
+      "idx": "暂无",
+      "coins": 0,
+      "stats": [
+        "可领取活动 全部 › 3 进行中 较昨日 +3",
+        "已核实文章 全部 › 3 累计 较昨日 +3",
+        "在册中转站 大盘 › 0 在册 较昨日 —",
+        "观察与预警 大盘 › 0 需留意 较昨日 —"
+      ],
+      "topicCount": 3
+    },
+    {
+      "qa": [
+        "问\n今天有什么已核实 AI 羊毛？"
+      ],
+      "idx": "暂无",
+      "coins": 0,
+      "stats": [
+        "可领取活动 全部 › 3 进行中 较昨日 +3",
+        "已核实文章 全部 › 3 累计 较昨日 +3",
+        "在册中转站 大盘 › 0 在册 较昨日 —",
+        "观察与预警 大盘 › 0 需留意 较昨日 —"
+      ],
+      "topicCount": 3
+    }
+  ]
+}

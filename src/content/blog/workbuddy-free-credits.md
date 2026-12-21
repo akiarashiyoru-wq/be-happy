@@ -4,11 +4,12 @@ summary: 腾讯WorkBuddy桌面AI助手免费版积分获取方式：新用户礼
 category: deals
 sourceUrl: https://www.workbuddy.cn/events/invite?inviteCode=rd3htnqy7edf73
 sourceName: WorkBuddy官方邀请页
-publishedAt: '2026-12-21T00:00:00+08:00'
+publishedAt: '2026-12-21'
 verifiedAt: '2026-12-21'
 expiresAt: '2027-12-31'
 deadlineUnannounced: true
 affiliate: true
+amount: 2000 新用户积分
 tags: [WorkBuddy, 腾讯, AI工具, 免费额度]
 ---
 

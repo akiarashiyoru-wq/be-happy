@@ -1,18 +1,73 @@
 ---
-import { categories, categoryKeys } from '../lib/editorial';
-const paths = { home: '/', market: '/market/', other: '/about/' };
-const links = [{ key:'home', label:'首页', href:paths.home }, ...categoryKeys.map(key => ({ key, label:categories[key], href:`/category/${key}/` })), { key:'market', label:'跑路币大盘', href:paths.market }];
-const { mobile = false, counts = {} } = Astro.props;
-const selected = (href: string) => href === '/' ? Astro.url.pathname === href : Astro.url.pathname.startsWith(href);
-const icons: Record<string, string> = {
-home:'M3 11l9-8 9 8v9H3z M9 20v-6h6v6', deals:'M4 5h8l8 8-7 7-9-9z M8 9h.01', news:'M5 4h14v16H5z M8 8h8m-8 4h8m-8 4h5', cloud:'M6 17a4 4 0 010-8 6 6 0 0111-1 4.5 4.5 0 010 9z', llm:'M4 5h16v12H9l-5 4z M8 10h8m-8 3h5', guides:'M4 5h6l2 2 2-2h6v15h-6l-2 2-2-2H4z M12 7v15', pitfalls:'M12 3l10 18H2z M12 9v5m0 3h.01', market:'M3 19h18M5 15l4-5 4 3 6-7',
+import { categories } from '../lib/editorial';
+const { mobile = false, counts = {}, activeCategory = undefined } = Astro.props as {
+  mobile?: boolean;
+  counts?: Record<string, number>;
+  activeCategory?: string;
 };
+// 顺序与徽章按小样源码逐字还原：首页、羊毛(HOT)、云主机(NEW)、LLM 额度、跑路币大盘(娱乐+指数行)、竞猜(娱乐)、快报、教程、避坑、归档
+const links = [
+  {
+    key: 'home', label: '首页', href: '/', badge: '',
+    icon: 'm3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
+  },
+  {
+    key: 'deals', label: categories.deals, href: '/category/deals/', badge: 'hot',
+    icon: 'M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3z',
+  },
+  {
+    key: 'cloud', label: categories.cloud, href: '/category/cloud/', badge: 'new',
+    icon: 'M3 4h18v7H3zM3 13h18v7H3zM7 7.5h.5M7 16.5h.5',
+  },
+  {
+    key: 'llm', label: categories.llm, href: '/category/llm/', badge: '',
+    icon: 'M6 6h12v12H6zM10 10h4M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4',
+  },
+  {
+    key: 'market', label: '跑路币大盘', href: '/market/', badge: 'fun', navIdx: true,
+    icon: 'M3 3v18h18M7 14l4-4 3 3 5-6',
+  },
+  {
+    key: 'predictions', label: '竞猜', href: '/predictions/', badge: 'fun',
+    icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 3v3M12 18v3M3 12h3M18 12h3',
+  },
+  {
+    key: 'news', label: categories.news, href: '/category/news/', badge: '',
+    icon: 'M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z',
+  },
+  {
+    key: 'guides', label: categories.guides, href: '/category/guides/', badge: '',
+    icon: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5',
+  },
+  {
+    key: 'pitfalls', label: categories.pitfalls, href: '/category/pitfalls/', badge: '',
+    icon: 'M12 3 2.5 20h19zM12 10v4M12 17.5v.5',
+  },
+  {
+    key: 'archive', label: '归档', href: '/archive/', badge: '',
+    icon: 'M3 4h18v5H3zM5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4',
+  },
+];
+const mobileKeys = ['home', 'deals', 'news', 'cloud', 'llm', 'market'];
+const badgeText: Record<string, string> = { hot: 'HOT', new: 'NEW', fun: '娱乐' };
+const badgeClass: Record<string, string> = { hot: 'badge-hot', new: 'badge-new', fun: 'badge-fun' };
+const selected = (href: string, key: string) =>
+  key === activeCategory || (href === '/' ? Astro.url.pathname === href : Astro.url.pathname.startsWith(href));
+const mobileLinks = mobileKeys
+  .map((key) => links.find((link) => link.key === key)!)
+  .filter(Boolean);
+const visible = mobile ? mobileLinks : links;
 ---
 <nav class:list={[mobile ? 'bottom-nav' : 'nav']} aria-label={mobile ? '移动导航' : '分类导航'}>
-  {links.filter(({key}) => !mobile || !['guides','pitfalls'].includes(key)).map(({key,label,href}) => <a href={href} aria-current={selected(href) ? 'page' : undefined}>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[key]} /></svg>
-    <span>{mobile && key === 'market' ? '大盘' : mobile && key === 'llm' ? 'LLM' : label}</span>
-    {!mobile && key in counts && <span class="nav-count">{counts[key]}</span>}
-    {!mobile && key === 'market' && <span class="nav-count" data-nav-index></span>}
-  </a>)}
+  {visible.map(({ key, label, href, badge, icon, navIdx }) => (
+    <a href={href} aria-current={selected(href, key) ? 'page' : undefined} data-empty={key in counts && counts[key] === 0 ? 'true' : undefined}>
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon} /></svg>
+      <span>{mobile && key === 'market' ? '大盘' : label}</span>
+      {badge && <span class={badgeClass[badge]}>{badgeText[badge]}</span>}
+      {!mobile && key in counts && <span class:list={['nav-count', counts[key] === 0 && 'empty-count']}>{counts[key]}</span>}
+      {!mobile && navIdx && (
+        <span class="nav-idx">老登指数 <b class="num" data-nav-index data-pending></b>{' '}<span class="num" data-nav-change hidden></span></span>
+      )}
+    </a>
+  ))}
 </nav>

@@ -1,0 +1,120 @@
+{
+  "checks": {
+    "overflow390": true,
+    "bottomNav": [
+      "首页",
+      "羊毛",
+      "快报",
+      "云主机",
+      "LLM",
+      "大盘"
+    ],
+    "refreshSettledIdentical": true,
+    "earlySkeletonConsistent": true,
+    "early": {
+      "relayPending": false,
+      "relayText": "0",
+      "warnPending": false,
+      "warnText": "0",
+      "idxPending": false,
+      "idxText": "暂无"
+    },
+    "settled": {
+      "qa": [
+        "今天有什么已核实 AI 羊毛？"
+      ],
+      "stats": [
+        "可领取活动 全部 › 3 进行中 较昨日 +3",
+        "已核实文章 全部 › 3 累计 较昨日 +3",
+        "在册中转站 大盘 › 0 在册 较昨日 —",
+        "观察与预警 大盘 › 0 需留意 较昨日 —"
+      ],
+      "relayState": "ready",
+      "predState": "empty",
+      "stripState": "ready",
+      "relayCountText": "0",
+      "navIndexText": "无指数",
+      "tickHeight": 40,
+      "activityStatic": true,
+      "hotGapAfterTopics": 22,
+      "hotCards": 1,
+      "welfareCards": 2,
+      "dedupOverlap": [],
+      "promoPresent": false,
+      "views": [
+        {
+          "id": "aliyun-ai-benefit",
+          "viewsShown": true,
+          "text": "阅读 1"
+        },
+        {
+          "id": "siliconflow-free-credits",
+          "viewsShown": true,
+          "text": "阅读 0"
+        },
+        {
+          "id": "workbuddy-free-credits",
+          "viewsShown": true,
+          "text": "阅读 0"
+        }
+      ],
+      "topicClamp": "2",
+      "footerClean": true,
+      "overflow1440": true
+    },
+    "articleNav": {
+      "current": [
+        "/category/cloud/"
+      ],
+      "bodyHasVerifiedBadge": true
+    },
+    "articleDedup": {
+      "noVerifiedTimeRow": true,
+      "sourceRowHiddenWithCta": true,
+      "disclosureOnce": 2
+    },
+    "categoryPage": {
+      "hasSidebar": true,
+      "navCurrent": [
+        "/category/deals/"
+      ],
+      "chipOnBg": "rgb(25, 27, 30)"
+    }
+  },
+  "early": [
+    "{\"relayPending\":false,\"relayText\":\"0\",\"warnPending\":false,\"warnText\":\"0\",\"idxPending\":false,\"idxText\":\"暂无\"}",
+    "{\"relayPending\":false,\"relayText\":\"0\",\"warnPending\":false,\"warnText\":\"0\",\"idxPending\":false,\"idxText\":\"暂无\"}",
+    "{\"relayPending\":false,\"relayText\":\"0\",\"warnPending\":false,\"warnText\":\"0\",\"idxPending\":false,\"idxText\":\"暂无\"}",
+    "{\"relayPending\":false,\"relayText\":\"0\",\"warnPending\":false,\"warnText\":\"0\",\"idxPending\":false,\"idxText\":\"暂无\"}",
+    "{\"relayPending\":false,\"relayText\":\"0\",\"warnPending\":false,\"warnText\":\"0\",\"idxPending\":false,\"idxText\":\"暂无\"}"
+  ],
+  "signatures": [
+    "{\"qa\":[\"今天有什么已核实 AI 羊毛？\"],\"stats\":[\"可领取活动 全部 › 3 进行中 较昨日 +3\",\"已核实文章 全部 › 3 累计 较昨日 +3\",\"在册中转站 大盘 › 0 在册 较昨日 —\",\"观察与预警 大盘 › 0 需留意 较昨日 —\"],\"relayState\":\"ready\",\"predState\":\"empty\",\"stripState\":\"ready\",\"relayCountText\":\"0\",\"navIndexText\":\"无指数\",\"tickHeight\":40,\"activityStatic\":true,\"hotGapAfterTopics\":22,\"hotCards\":1,\"welfareCards\":2,\"dedupOverlap\":[],\"promoPresent\":false,\"views\":[{\"id\":\"aliyun-ai-benefit\",\"viewsShown\":true,\"text\":\"阅读 1\"},{\"id\":\"siliconflow-free-credits\",\"viewsShown\":true,\"text\":\"阅读 0\"},{\"id\":\"workbuddy-free-credits\",\"viewsShown\":true,\"text\":\"阅读 0\"}],\"topicClamp\":\"2\",\"footerClean\":true,\"overflow1440\":true}",
+    "{\"qa\":[\"今天有什么已核实 AI 羊毛？\"],\"stats\":[\"可领取活动 全部 › 3 进行中 较昨日 +3\",\"已核实文章 全部 › 3 累计 较昨日 +3\",\"在册中转站 大盘 › 0 在册 较昨日 —\",\"观察与预警 大盘 › 0 需留意 较昨日 —\"],\"relayState\":\"ready\",\"predState\":\"empty\",\"stripState\":\"ready\",\"relayCountText\":\"0\",\"navIndexText\":\"无指数\",\"tickHeight\":40,\"activityStatic\":true,\"hotGapAfterTopics\":22,\"hotCards\":1,\"welfareCards\":2,\"dedupOverlap\":[],\"promoPresent\":false,\"views\":[{\"id\":\"aliyun-ai-benefit\",\"viewsShown\":true,\"text\":\"阅读 1\"},{\"id\":\"siliconflow-free-credits\",\"viewsShown\":true,\"text\":\"阅读 0\"},{\"id\":\"workbuddy-free-credits\",\"viewsShown\":true,\"text\":\"阅读 0\"}],\"topicClamp\":\"2\",\"footerClean\":true,\"overflow1440\":true}",
+    "{\"qa\":[\"今天有什么已核实 AI 羊毛？\"],\"stats\":[\"可领取活动 全部 › 3 进行中 较昨日 +3\",\"已核实文章 全部 › 3 累计 较昨日 +3\",\"在册中转站 大盘 › 0 在册 较昨日 —\",\"观察与预警 大盘 › 0 需留意 较昨日 —\"],\"relayState\":\"ready\",\"predState\":\"empty\",\"stripState\":\"ready\",\"relayCountText\":\"0\",\"navIndexText\":\"无指数\",\"tickHeight\":40,\"activityStatic\":true,\"hotGapAfterTopics\":22,\"hotCards\":1,\"welfareCards\":2,\"dedupOverlap\":[],\"promoPresent\":false,\"views\":[{\"id\":\"aliyun-ai-benefit\",\"viewsShown\":true,\"text\":\"阅读 1\"},{\"id\":\"siliconflow-free-credits\",\"viewsShown\":true,\"text\":\"阅读 0\"},{\"id\":\"workbuddy-free-credits\",\"viewsShown\":true,\"text\":\"阅读 0\"}],\"topicClamp\":\"2\",\"footerClean\":true,\"overflow1440\":true}",
+    "{\"qa\":[\"今天有什么已核实 AI 羊毛？\"],\"stats\":[\"可领取活动 全部 › 3 进行中 较昨日 +3\",\"已核实文章 全部 › 3 累计 较昨日 +3\",\"在册中转站 大盘 › 0 在册 较昨日 —\",\"观察与预警 大盘 › 0 需留意 较昨日 —\"],\"relayState\":\"ready\",\"predState\":\"empty\",\"stripState\":\"ready\",\"relayCountText\":\"0\",\"navIndexText\":\"无指数\",\"tickHeight\":40,\"activityStatic\":true,\"hotGapAfterTopics\":22,\"hotCards\":1,\"welfareCards\":2,\"dedupOverlap\":[],\"promoPresent\":false,\"views\":[{\"id\":\"aliyun-ai-benefit\",\"viewsShown\":true,\"text\":\"阅读 1\"},{\"id\":\"siliconflow-free-credits\",\"viewsShown\":true,\"text\":\"阅读 0\"},{\"id\":\"workbuddy-free-credits\",\"viewsShown\":true,\"text\":\"阅读 0\"}],\"topicClamp\":\"2\",\"footerClean\":true,\"overflow1440\":true}",
+    "{\"qa\":[\"今天有什么已核实 AI 羊毛？\"],\"stats\":[\"可领取活动 全部 › 3 进行中 较昨日 +3\",\"已核实文章 全部 › 3 累计 较昨日 +3\",\"在册中转站 大盘 › 0 在册 较昨日 —\",\"观察与预警 大盘 › 0 需留意 较昨日 —\"],\"relayState\":\"ready\",\"predState\":\"empty\",\"stripState\":\"ready\",\"relayCountText\":\"0\",\"navIndexText\":\"无指数\",\"tickHeight\":40,\"activityStatic\":true,\"hotGapAfterTopics\":22,\"hotCards\":1,\"welfareCards\":2,\"dedupOverlap\":[],\"promoPresent\":false,\"views\":[{\"id\":\"aliyun-ai-benefit\",\"viewsShown\":true,\"text\":\"阅读 1\"},{\"id\":\"siliconflow-free-credits\",\"viewsShown\":true,\"text\":\"阅读 0\"},{\"id\":\"workbuddy-free-credits\",\"viewsShown\":true,\"text\":\"阅读 0\"}],\"topicClamp\":\"2\",\"footerClean\":true,\"overflow1440\":true}"
+  ],
+  "screenshots": [
+    "site-desktop-full.png",
+    "site-mobile-full.png",
+    "sample-desktop-full.png",
+    "sample-mobile-full.png",
+    "site-mobile-viewport-bottombar.png",
+    "sample-leftnav.png",
+    "site-leftnav.png",
+    "sample-ticker.png",
+    "site-ticker.png",
+    "sample-hero.png",
+    "site-hero.png",
+    "sample-topics.png",
+    "site-topics.png",
+    "sample-rail.png",
+    "site-rail.png",
+    "sample-hot.png",
+    "site-hot.png",
+    "site-categories.png",
+    "sample-footer.png",
+    "site-footer.png"
+  ]
+}

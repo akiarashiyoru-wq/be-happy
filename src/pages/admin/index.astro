@@ -161,6 +161,24 @@ const apiUrl = import.meta.env.PUBLIC_API_URL;
         </label>
         <button>取消并退款</button>
       </form>
+      <h2>文章置顶</h2>
+      <form class="form-grid" data-admin-action="pin">
+        <label>
+          文章 slug
+          <input name="articleId" maxlength="120" pattern="[A-Za-z0-9][A-Za-z0-9-]{0,119}" required />
+        </label>
+        <label>
+          操作
+          <select name="action">
+            <option value="pin">置顶</option>
+            <option value="unpin">取消置顶</option>
+          </select>
+        </label>
+        <label>
+          原因<textarea name="reason" minlength="4" maxlength="500" required></textarea>
+        </label>
+        <button>保存置顶记录</button>
+      </form>
       <h2>点评审核</h2>
       <form class="form-grid" data-admin-action="review">
         <label>
@@ -266,6 +284,14 @@ const apiUrl = import.meta.env.PUBLIC_API_URL;
         body = {
           marketId: value('marketId'),
           evidenceUrl: value('evidenceUrl'),
+          reason: value('reason'),
+        };
+      }
+      if (form.dataset.adminAction === 'pin') {
+        endpoint = '/v1/admin/articles/pin';
+        body = {
+          articleId: value('articleId'),
+          action: value('action'),
           reason: value('reason'),
         };
       }

@@ -19,6 +19,7 @@ const {
 const posts = await publishedPosts();
 const counts: Record<string, number> = {
   home: posts.length,
+  archive: posts.length,
   deals: 0,
   news: 0,
   cloud: 0,
@@ -29,6 +30,11 @@ const counts: Record<string, number> = {
 for (const { data } of posts) counts[data.category]++;
 
 const path = normalizePath(Astro.url.pathname);
+// 详情页对应文章的分类，用于左栏选中态
+const blogSlug = /^\/blog\/([^/]+)\/?$/.exec(Astro.url.pathname)?.[1];
+const activeCategory = blogSlug
+  ? posts.find(({ id }) => id === blogSlug)?.data.category
+  : undefined;
 const routeDescriptions: Record<string, string> = {
   '/': site.description,
   '/about/': '了解老登开心点的内容核实方式、推广披露、指数算法、竞猜规则与更正渠道。',
@@ -113,14 +119,17 @@ const structuredData = [
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="topbar">
       <div class="topbar-in">
-        <a class="brand" href="/"><strong>老登<span>开心点</span></strong><small>SOOFUN.ICU</small></a>
+        <a class="brand" href="/">
+  <strong class="brand-name"><span class="wm-under">老登</span>开心点<span class="wm-dot" aria-hidden="true"></span></strong>
+  <small class="brand-domain">SOOFUN.ICU</small>
+</a>
         <div class="slogan"><b>{site.tagline}</b><span>{site.slogan}</span></div>
         <form class="site-search" action="/search/" role="search">
-          <input name="q" type="search" placeholder="搜额度、云主机、教程…" aria-label="搜索文章" />
+          <input name="q" type="search" value={path === '/search/' ? Astro.url.searchParams.get('q') ?? '' : undefined} placeholder="搜额度、云主机、教程…" aria-label="搜索文章" />
           <kbd>/</kbd><button class="yellow">搜索</button>
         </form>
         <div class="top-links">
-          <a href="/rss.xml">RSS</a><a href="/account/">个人中心</a>
+          <a href="/rss.xml">RSS</a><a class="top-login" data-auth-link href="/login/">登录</a>
           <button type="button" class="theme" data-theme-toggle aria-label="切换深浅色">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="19" height="19" aria-hidden="true"><path d="M20.9 13A9 9 0 0111 3.1a9 9 0 109.9 9.9z" /></svg>
           </button>
@@ -129,20 +138,58 @@ const structuredData = [
     </header>
     <div class="layout">
       <aside class="rail">
-        <EditorialNav counts={counts} />
-        <nav class="rail-links" aria-label="站务">
-          <a href="/archive/">按月归档</a><a href="/about/">关于 / 规则</a><a href="/predictions/">竞猜</a>
-        </nav>
+        <EditorialNav counts={counts} activeCategory={activeCategory} />
+        <div class="rail-sub" aria-label="快捷筛选">
+          <a href="/?tab=soon">即将过期</a><a href="/?tab=verified">已核实</a><a href="/?chip=免费额度">免费额度</a><a href="/?chip=云服务器">云服务器</a><a href="/?chip=AI工具">AI工具</a><a href="/?chip=API">API</a><a href="/?chip=阿里云">阿里云</a><a href="/?chip=腾讯">腾讯</a>
+        </div>
         <section class="principle">
-          <h2>站内原则</h2>
-          <ul><li>活动先看来源与截止</li><li>推广链接明确披露</li><li>中转状态按证据更新</li></ul>
+          <h2>本站原则</h2>
+          <ul><li>不卖账号</li><li>中转站只推自己在用的</li><li>推广 / 邀请链接会标注</li><li>跑路预警置顶</li><li>跑路币只是娱乐指数，不上链、不可交易</li><li>每条写明来源与核实日期</li></ul>
         </section>
+        <nav class="rail-links" aria-label="站务">
+          <a href="/predictions/">全部竞猜</a><a href="/archive/">归档</a><a href="/about/">关于 / 规则</a><a href="/rss.xml">RSS</a>
+        </nav>
+        <p class="rail-note">羊毛信息变化快，领取前请再点开原文确认。中转站余额不是现金，只充小额、随充随用，别往里存重要数据。</p>
       </aside>
       <main id="main"><slot /></main>
     </div>
     <footer class="footer">
-      <div><strong>{site.title}</strong><p>{site.tagline} / {site.slogan}</p></div>
-      <div><a href="/about/#contact">投稿与更正</a> <a href="/about/#updates">更新日志</a> <a href="/about/#rules">免责声明</a> <a href="/rss.xml">RSS</a></div>
+      <div class="foot-in">
+        <div>
+          <div class="foot-brand">老登<span class="wm-under">开心点</span><span class="wm-dot" aria-hidden="true"></span></div>
+          <p class="foot-risk"><b>先看风险：</b>中转站随时可能跑路或降智，只充小额、随充随用，余额别囤，建议单站余额不超过一周用量。</p>
+          <p>活动信息以官方页面为准，领取前请再次确认。含推广或邀请链接的内容会明确标注。</p>
+        </div>
+        <div>
+          <h3>站点</h3>
+          <ul>
+            <li><a href="/archive/">按月归档</a></li>
+            <li><a href="/blog/">全部文章</a></li>
+            <li><a href="/market/">跑路币大盘</a></li>
+            <li><a href="/predictions/">积分竞猜</a></li>
+            <li><a href="/rss.xml">RSS 订阅</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>规则与联系</h3>
+          <ul>
+            <li><a href="/about/#rules">收录与核实规则</a></li>
+            <li><a href="/about/#index">指数算法与参数</a></li>
+            <li><a href="/about/#contact">投稿、纠错与更正</a></li>
+            <li><a href="/about/#updates">更新日志</a></li>
+            {site.email && <li><a href={`mailto:${site.email}`}>投稿邮箱 · {site.email}</a></li>}
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bar">
+        <div class="foot-bar-in">
+          <span>© {new Date().getFullYear()} {site.title} · soofun.icu</span>
+          <span>活动信息以官方页面为准，领取前请再次确认</span>
+          <span>含推广或邀请链接的内容会明确标注</span>
+          <span>中转站只充小额，余额别囤</span>
+          <span>跑路币为站内健康指数，不上链、不可交易提现</span>
+        </div>
+      </div>
     </footer>
     <EditorialNav mobile />
   </body>
@@ -150,3 +197,4 @@ const structuredData = [
 <script>
   import '../lib/editorial-client';
 </script>
+

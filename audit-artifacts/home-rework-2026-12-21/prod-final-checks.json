@@ -1,0 +1,2009 @@
+{
+  "generatedAt": "2026-12-21T10:00:35.680Z",
+  "routes": {
+    "/": {
+      "status": 200,
+      "bytes": 105600,
+      "title": "老登开心点 · 捡 AI 的便宜，先看这里",
+      "h1": 1,
+      "description": 28,
+      "canonical": "https://soofun.icu/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": false
+    },
+    "/about/": {
+      "status": 200,
+      "bytes": 85487,
+      "title": "关于与规则 · 老登开心点",
+      "h1": 1,
+      "description": 35,
+      "canonical": "https://soofun.icu/about/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": false
+    },
+    "/account/": {
+      "status": 200,
+      "bytes": 84887,
+      "title": "个人中心 · 老登开心点",
+      "h1": 1,
+      "description": 22,
+      "canonical": "https://soofun.icu/account/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": true
+    },
+    "/admin/": {
+      "status": 200,
+      "bytes": 90891,
+      "title": "站长后台 · 老登开心点",
+      "h1": 1,
+      "description": 17,
+      "canonical": "https://soofun.icu/admin/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": true
+    },
+    "/archive/": {
+      "status": 200,
+      "bytes": 88380,
+      "title": "按月归档 · 老登开心点",
+      "h1": 1,
+      "description": 42,
+      "canonical": "https://soofun.icu/archive/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": false
+    },
+    "/blog/": {
+      "status": 200,
+      "bytes": 86930,
+      "title": "文章 · 老登开心点",
+      "h1": 1,
+      "description": 25,
+      "canonical": "https://soofun.icu/blog/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": false
+    },
+    "/blog/aliyun-ai-benefit/": {
+      "status": 200,
+      "bytes": 90836,
+      "title": "阿里云AI新用户福利怎么领？百炼免费Token+ECS试用抵扣一次看清 · 老登开心点",
+      "h1": 1,
+      "description": 61,
+      "canonical": "https://soofun.icu/blog/aliyun-ai-benefit/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": false
+    },
+    "/blog/siliconflow-free-credits/": {
+      "status": 200,
+      "bytes": 91026,
+      "title": "硅基流动注册送16元怎么领？实名赠券+邀请双方各得16元（12月31日截止） · 老登开心点",
+      "h1": 1,
+      "description": 69,
+      "canonical": "https://soofun.icu/blog/siliconflow-free-credits/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": false
+    },
+    "/blog/workbuddy-free-credits/": {
+      "status": 200,
+      "bytes": 90957,
+      "title": "腾讯WorkBuddy免费积分怎么领？新用户礼包+每月免费额度整理 · 老登开心点",
+      "h1": 1,
+      "description": 62,
+      "canonical": "https://soofun.icu/blog/workbuddy-free-credits/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": false
+    },
+    "/category/cloud/": {
+      "status": 200,
+      "bytes": 88285,
+      "title": "云主机 · 老登开心点",
+      "h1": 1,
+      "description": 15,
+      "canonical": "https://soofun.icu/category/cloud/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": false
+    },
+    "/category/deals/": {
+      "status": 200,
+      "bytes": 89792,
+      "title": "羊毛 · 老登开心点",
+      "h1": 1,
+      "description": 14,
+      "canonical": "https://soofun.icu/category/deals/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": false
+    },
+    "/category/guides/": {
+      "status": 200,
+      "bytes": 86666,
+      "title": "教程 · 老登开心点",
+      "h1": 1,
+      "description": 14,
+      "canonical": "https://soofun.icu/category/guides/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": false
+    },
+    "/category/llm/": {
+      "status": 200,
+      "bytes": 86773,
+      "title": "LLM 额度 · 老登开心点",
+      "h1": 1,
+      "description": 18,
+      "canonical": "https://soofun.icu/category/llm/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": false
+    },
+    "/category/news/": {
+      "status": 200,
+      "bytes": 86674,
+      "title": "快报 · 老登开心点",
+      "h1": 1,
+      "description": 14,
+      "canonical": "https://soofun.icu/category/news/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": false
+    },
+    "/category/pitfalls/": {
+      "status": 200,
+      "bytes": 86678,
+      "title": "避坑 · 老登开心点",
+      "h1": 1,
+      "description": 14,
+      "canonical": "https://soofun.icu/category/pitfalls/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": false
+    },
+    "/login/": {
+      "status": 200,
+      "bytes": 84770,
+      "title": "登录 · 老登开心点",
+      "h1": 1,
+      "description": 33,
+      "canonical": "https://soofun.icu/login/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": true
+    },
+    "/market/": {
+      "status": 200,
+      "bytes": 85670,
+      "title": "跑路币大盘 · 老登开心点",
+      "h1": 1,
+      "description": 25,
+      "canonical": "https://soofun.icu/market/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": false
+    },
+    "/market/relay/": {
+      "status": 200,
+      "bytes": 86848,
+      "title": "中转站详情 · 老登开心点",
+      "h1": 1,
+      "description": 20,
+      "canonical": "https://soofun.icu/market/relay/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": true
+    },
+    "/predictions/": {
+      "status": 200,
+      "bytes": 85183,
+      "title": "竞猜 · 老登开心点",
+      "h1": 1,
+      "description": 18,
+      "canonical": "https://soofun.icu/predictions/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": false
+    },
+    "/search/": {
+      "status": 200,
+      "bytes": 85072,
+      "title": "搜索 · 老登开心点",
+      "h1": 1,
+      "description": 23,
+      "canonical": "https://soofun.icu/search/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": true
+    },
+    "/tags/": {
+      "status": 200,
+      "bytes": 86733,
+      "title": "标签 · 老登开心点",
+      "h1": 1,
+      "description": 25,
+      "canonical": "https://soofun.icu/tags/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": false
+    },
+    "/tags/API/": {
+      "status": 200,
+      "bytes": 85636,
+      "title": "#API · 老登开心点",
+      "h1": 1,
+      "description": 21,
+      "canonical": "https://soofun.icu/tags/API/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": false
+    },
+    "/does-not-exist-xyz/": {
+      "status": 404,
+      "bytes": 84686,
+      "title": "404 · 老登开心点",
+      "h1": 1,
+      "description": 5,
+      "canonical": "https://soofun.icu/404/",
+      "ogTitle": true,
+      "ogImage": false,
+      "twitterCard": "summary",
+      "jsonLd": [
+        "graph"
+      ],
+      "noindex": true
+    },
+    "/rss.xml": {
+      "status": 200,
+      "bytes": 1585,
+      "items": 3,
+      "locs": 0,
+      "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><title>老登开心点</title><description>AI 羊毛与资讯、云主机、LLM 额度和中转站核实记录。</description><link>https://soofu"
+    },
+    "/sitemap-index.xml": {
+      "status": 200,
+      "bytes": 224,
+      "items": 0,
+      "locs": 1,
+      "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><sitemap><loc>https://soofun.icu/sitemap-0.xml</loc><las"
+    },
+    "/robots.txt": {
+      "status": 200,
+      "bytes": 144,
+      "items": 0,
+      "locs": 0,
+      "head": "User-agent: * Allow: / Disallow: /account/ Disallow: /admin/ Disallow: /login/ Disallow: /search/ Sitemap: https://soofun.icu/sitemap-index.xml "
+    }
+  },
+  "api": {
+    "health": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "environment": "production",
+        "checkedAt": "2026-12-21T10:00:45.892Z"
+      }
+    },
+    "market": {
+      "status": 200,
+      "listed": 0,
+      "warnings": 0,
+      "index": null,
+      "relays": 0,
+      "asOf": null
+    },
+    "predictions": {
+      "status": 200,
+      "items": 0,
+      "disclaimer": true
+    },
+    "contentStats": {
+      "status": 200,
+      "items": [
+        {
+          "article_id": "aliyun-ai-benefit",
+          "views": 1,
+          "updated_at": "2026-12-21T09:45:45.977Z",
+          "pinned": false,
+          "pinned_at": null
+        },
+        {
+          "article_id": "siliconflow-free-credits",
+          "views": 0,
+          "updated_at": null,
+          "pinned": false,
+          "pinned_at": null
+        },
+        {
+          "article_id": "workbuddy-free-credits",
+          "views": 0,
+          "updated_at": null,
+          "pinned": false,
+          "pinned_at": null
+        }
+      ],
+      "totals": {
+        "views_today": 1,
+        "views_yesterday": 0
+      }
+    },
+    "leaderboardPoints": {
+      "status": 200,
+      "type": "points",
+      "count": 1,
+      "first": "akiarashiyoru-wq",
+      "score": 300
+    },
+    "leaderboardWinrate": {
+      "status": 200,
+      "type": "winrate",
+      "count": 0
+    },
+    "relays": {
+      "status": 200,
+      "count": 0
+    },
+    "me": {
+      "status": 401,
+      "body": {
+        "error": "authentication_required"
+      }
+    },
+    "adminPinUnauth": {
+      "status": 403,
+      "body": {
+        "error": "admin_required"
+      }
+    },
+    "oauthStart": {
+      "status": 302,
+      "locationHost": "github.com",
+      "hasClientId": true,
+      "redirectUri": "https://soofun-api-production.akiarashiyoru.workers.dev/auth/github/callback",
+      "stateCookie": true
+    }
+  },
+  "cors": {
+    "https://soofun.icu": {
+      "status": 200,
+      "acao": "https://soofun.icu",
+      "vary": "Origin"
+    },
+    "https://www.soofun.icu": {
+      "status": 200,
+      "acao": null,
+      "vary": null
+    },
+    "https://evil.example": {
+      "status": 200,
+      "acao": null,
+      "vary": null
+    }
+  },
+  "browser": {
+    "desktop": [
+      {
+        "route": "/",
+        "settled": true,
+        "info": {
+          "title": "老登开心点 · 捡 AI 的便宜，先看这里",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [
+            "ready",
+            "ready",
+            "empty"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 2407
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/about/",
+        "settled": true,
+        "info": {
+          "title": "关于与规则 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 1273
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/account/",
+        "settled": true,
+        "info": {
+          "title": "个人中心 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 602
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          },
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/admin/",
+        "settled": true,
+        "info": {
+          "title": "站长后台 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 596
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          },
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/archive/",
+        "settled": true,
+        "info": {
+          "title": "按月归档 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 1018
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/blog/",
+        "settled": true,
+        "info": {
+          "title": "文章 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 1018
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/blog/aliyun-ai-benefit/",
+        "settled": true,
+        "info": {
+          "title": "阿里云AI新用户福利怎么领？百炼免费Token+ECS试用抵扣一次看清 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [
+            "ready",
+            "empty"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 1807
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          },
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/blog/siliconflow-free-credits/",
+        "settled": true,
+        "info": {
+          "title": "硅基流动注册送16元怎么领？实名赠券+邀请双方各得16元（12月31日截止） · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [
+            "ready",
+            "empty"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 1841
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          },
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/blog/workbuddy-free-credits/",
+        "settled": true,
+        "info": {
+          "title": "腾讯WorkBuddy免费积分怎么领？新用户礼包+每月免费额度整理 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [
+            "ready",
+            "empty"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 1883
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          },
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/category/cloud/",
+        "settled": true,
+        "info": {
+          "title": "云主机 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [
+            "ready"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 1080
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/category/deals/",
+        "settled": true,
+        "info": {
+          "title": "羊毛 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [
+            "ready"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 1236
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/category/guides/",
+        "settled": true,
+        "info": {
+          "title": "教程 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [
+            "ready"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 945
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/category/llm/",
+        "settled": true,
+        "info": {
+          "title": "LLM 额度 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [
+            "ready"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 996
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/category/news/",
+        "settled": true,
+        "info": {
+          "title": "快报 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [
+            "ready"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 945
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/category/pitfalls/",
+        "settled": true,
+        "info": {
+          "title": "避坑 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [
+            "ready"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 945
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/login/",
+        "settled": true,
+        "info": {
+          "title": "登录 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 660
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/market/",
+        "settled": true,
+        "info": {
+          "title": "跑路币大盘 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [
+            "empty"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 805
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/market/relay/",
+        "settled": true,
+        "info": {
+          "title": "中转站详情 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 785
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/predictions/",
+        "settled": true,
+        "info": {
+          "title": "竞猜 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 713
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          },
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/search/",
+        "settled": true,
+        "info": {
+          "title": "搜索 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 603
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/tags/",
+        "settled": true,
+        "info": {
+          "title": "标签 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 662
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/tags/API/",
+        "settled": true,
+        "info": {
+          "title": "#API · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 743
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/does-not-exist-xyz/",
+        "settled": true,
+        "info": {
+          "title": "404 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 1425,
+          "innerWidth": 1440,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 619
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 404 () https://soofun.icu/does-not-exist-xyz/",
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 404,
+            "url": "https://soofun.icu/does-not-exist-xyz/"
+          },
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "route": "/",
+        "settled": true,
+        "info": {
+          "title": "老登开心点 · 捡 AI 的便宜，先看这里",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [
+            "ready",
+            "ready",
+            "empty"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 2320
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/about/",
+        "settled": true,
+        "info": {
+          "title": "关于与规则 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 1186
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/account/",
+        "settled": true,
+        "info": {
+          "title": "个人中心 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 515
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          },
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/admin/",
+        "settled": true,
+        "info": {
+          "title": "站长后台 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 509
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          },
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/archive/",
+        "settled": true,
+        "info": {
+          "title": "按月归档 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 931
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/blog/",
+        "settled": true,
+        "info": {
+          "title": "文章 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 931
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/blog/aliyun-ai-benefit/",
+        "settled": true,
+        "info": {
+          "title": "阿里云AI新用户福利怎么领？百炼免费Token+ECS试用抵扣一次看清 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [
+            "ready",
+            "empty"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 1720
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          },
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/blog/siliconflow-free-credits/",
+        "settled": true,
+        "info": {
+          "title": "硅基流动注册送16元怎么领？实名赠券+邀请双方各得16元（12月31日截止） · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [
+            "ready",
+            "empty"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 1754
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          },
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/blog/workbuddy-free-credits/",
+        "settled": true,
+        "info": {
+          "title": "腾讯WorkBuddy免费积分怎么领？新用户礼包+每月免费额度整理 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [
+            "ready",
+            "empty"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 1796
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          },
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/category/cloud/",
+        "settled": true,
+        "info": {
+          "title": "云主机 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [
+            "ready"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 993
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/category/deals/",
+        "settled": true,
+        "info": {
+          "title": "羊毛 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [
+            "ready"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 1149
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/category/guides/",
+        "settled": true,
+        "info": {
+          "title": "教程 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [
+            "ready"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 858
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/category/llm/",
+        "settled": true,
+        "info": {
+          "title": "LLM 额度 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [
+            "ready"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 909
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/category/news/",
+        "settled": true,
+        "info": {
+          "title": "快报 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [
+            "ready"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 858
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/category/pitfalls/",
+        "settled": true,
+        "info": {
+          "title": "避坑 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [
+            "ready"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 858
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/login/",
+        "settled": true,
+        "info": {
+          "title": "登录 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 573
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/market/",
+        "settled": true,
+        "info": {
+          "title": "跑路币大盘 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [
+            "empty"
+          ],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 718
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/market/relay/",
+        "settled": true,
+        "info": {
+          "title": "中转站详情 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 698
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/predictions/",
+        "settled": true,
+        "info": {
+          "title": "竞猜 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 626
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          },
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/search/",
+        "settled": true,
+        "info": {
+          "title": "搜索 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 516
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/tags/",
+        "settled": true,
+        "info": {
+          "title": "标签 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 575
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/tags/API/",
+        "settled": true,
+        "info": {
+          "title": "#API · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 656
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      {
+        "route": "/does-not-exist-xyz/",
+        "settled": true,
+        "info": {
+          "title": "404 · 老登开心点",
+          "h1": 1,
+          "overflow": true,
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "states": [],
+          "bottomNav": 6,
+          "redError": false,
+          "textLen": 532
+        },
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 404 () https://soofun.icu/does-not-exist-xyz/",
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 404,
+            "url": "https://soofun.icu/does-not-exist-xyz/"
+          },
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      }
+    ],
+    "interactions": {
+      "qaBefore": "问 今天有什么已核实 AI 羊毛？ 今日速答当前有 3 项已核实且仍可领取的活动：阿里云AI新用户福利怎么领？百炼免费Token+ECS试用抵扣一次看清；硅基流",
+      "qaAfter": "问 云主机试用怎么开，抵扣怎么算？ 云主机阿里云智启AI邀新有礼活动新用户福利：百炼大模型免费Token额度、ECS试用抵扣金，领取条件与步骤整理。本文含推广链",
+      "qaSwitched": true,
+      "tabSoonOn": [
+        "soon"
+      ],
+      "tabSoonVisible": 1,
+      "chipOn": [
+        "免费额度"
+      ],
+      "chipVisible": 3,
+      "themeBefore": "#f4f5f7|auto",
+      "themeAfterClick": "dark|dark",
+      "themeAfterReload": "dark",
+      "themeRestored": "light|light",
+      "homeConsoleErrors": [
+        "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+        "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+      ],
+      "homeHttpErrors": [
+        {
+          "status": 401,
+          "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        },
+        {
+          "status": 401,
+          "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        }
+      ],
+      "search": {
+        "status": "1 条结果",
+        "results": 1,
+        "firstTitle": "硅基流动注册送16元怎么领？实名赠券+邀请双方各得16元（12月31日截止）",
+        "input": "认证专享礼",
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      "article": {
+        "hasActivity": true,
+        "hasVerified": true,
+        "noPlaceholder": true,
+        "readText": "",
+        "hasCountdown": true,
+        "cta": [
+          "前往活动页 · 含邀请关系/推广链接 →"
+        ],
+        "ogImage": false,
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          },
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      "login": {
+        "href": "https://soofun-api-production.akiarashiyoru.workers.dev/auth/github/start",
+        "text": "登录 通过 GitHub OAuth 登录站内账号。 使用 GitHub 登录 授权由独立 Workers API 完成，本站不会接收 GitHub 密码。",
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      },
+      "account": {
+        "state": "",
+        "text": "个人中心 尚未登录或账户服务暂不可用。 登录",
+        "consoleErrors": [
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+          "[log] Failed to load resource: the server responded with a status of 401 () https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": [
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          },
+          {
+            "status": 401,
+            "url": "https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+          }
+        ]
+      }
+    },
+    "www": {
+      "settled": true,
+      "info": {
+        "title": "老登开心点 · 捡 AI 的便宜，先看这里",
+        "h1": 1,
+        "overflow": true,
+        "scrollWidth": 1425,
+        "innerWidth": 1440,
+        "states": [
+          "empty",
+          "empty",
+          "empty"
+        ],
+        "bottomNav": 6,
+        "redError": false,
+        "textLen": 2393
+      },
+      "consoleErrors": [
+        "[log] Access to fetch at 'https://soofun-api-production.akiarashiyoru.workers.dev/v1/me' from origin 'https://www.soofun.icu' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. https://www.soofun.icu/",
+        "[log] Failed to load resource: net::ERR_FAILED https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+        "登录状态检查失败 TypeError: Failed to fetch\n    at y (https://www.soofun.icu/_astro/BaseLayout.astro_astro_type_script_index_0_lang.R8liJt20.js:1:15108)\n    at h (https://www.soofun.icu/_astro/BaseLayout.astro_astro_type_script_index_0_lang.R8liJt20.js:1:15415)\n    at https://www.soofun.icu/_astro/BaseLayou",
+        "[log] Access to fetch at 'https://soofun-api-production.akiarashiyoru.workers.dev/v1/market' from origin 'https://www.soofun.icu' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. https://www.soofun.icu/",
+        "[log] Failed to load resource: net::ERR_FAILED https://soofun-api-production.akiarashiyoru.workers.dev/v1/market",
+        "行情加载失败，稍后自动重试 TypeError: Failed to fetch\n    at t (https://www.soofun.icu/_astro/BaseLayout.astro_astro_type_script_index_0_lang.R8liJt20.js:1:7435)\n    at o (https://www.soofun.icu/_astro/BaseLayout.astro_astro_type_script_index_0_lang.R8liJt20.js:1:7572)\n    at h (https://www.soofun.icu/_astro/Bas",
+        "[log] Access to fetch at 'https://soofun-api-production.akiarashiyoru.workers.dev/v1/predictions' from origin 'https://www.soofun.icu' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. https://www.soofun.icu/",
+        "[log] Failed to load resource: net::ERR_FAILED https://soofun-api-production.akiarashiyoru.workers.dev/v1/predictions",
+        "竞猜加载失败，稍后自动重试 TypeError: Failed to fetch\n    at t (https://www.soofun.icu/_astro/BaseLayout.astro_astro_type_script_index_0_lang.R8liJt20.js:1:7435)\n    at c (https://www.soofun.icu/_astro/BaseLayout.astro_astro_type_script_index_0_lang.R8liJt20.js:1:13306)\n    at h (https://www.soofun.icu/_astro/Ba",
+        "[log] Access to fetch at 'https://soofun-api-production.akiarashiyoru.workers.dev/v1/content-stats?ids=aliyun-ai-benefit%2Csiliconflow-free-credits%2Cworkbuddy-free-credits' from origin 'https://www.soofun.icu' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on th",
+        "[log] Failed to load resource: net::ERR_FAILED https://soofun-api-production.akiarashiyoru.workers.dev/v1/content-stats?ids=aliyun-ai-benefit%2Csiliconflow-free-credits%2Cworkbuddy-free-credits",
+        "内容统计加载失败，稍后自动重试 TypeError: Failed to fetch\n    at t (https://www.soofun.icu/_astro/BaseLayout.astro_astro_type_script_index_0_lang.R8liJt20.js:1:7435)\n    at d (https://www.soofun.icu/_astro/BaseLayout.astro_astro_type_script_index_0_lang.R8liJt20.js:1:14428)\n    at h (https://www.soofun.icu/_astro/"
+      ],
+      "pageErrors": [],
+      "failedRequests": [
+        {
+          "errorText": "net::ERR_FAILED",
+          "type": "Fetch"
+        },
+        {
+          "errorText": "net::ERR_FAILED",
+          "type": "Fetch"
+        },
+        {
+          "errorText": "net::ERR_FAILED",
+          "type": "Fetch"
+        },
+        {
+          "errorText": "net::ERR_FAILED",
+          "type": "Fetch"
+        }
+      ],
+      "httpErrors": []
+    },
+    "homeState": "{\"status\":\"ready\",\"prediction\":\"empty\",\"strip\":\"ready\",\"tickH\":40.140625}",
+    "mobileHome": {
+      "overflow": true,
+      "bottomNav": [
+        "首页",
+        "羊毛 HOT",
+        "快报",
+        "云主机 NEW",
+        "LLM 额度",
+        "大盘 娱乐"
+      ],
+      "heights": {
+        "ticker": 94.28125
+      }
+    }
+  },
+  "screenshots": [
+    "prod-final-desktop-full.png",
+    "prod-final-search.png",
+    "prod-final-article.png",
+    "prod-final-mobile-viewport.png",
+    "prod-final-mobile-full.png"
+  ],
+  "signatures": [
+    {
+      "settled": true,
+      "sig": "{\"qa\":[\"问\\n今天有什么已核实 AI 羊毛？\"],\"idx\":\"暂无\",\"coins\":0,\"stats\":[\"可领取活动 全部 › 3 进行中 较昨日 +3\",\"已核实文章 全部 › 3 累计 较昨日 +3\",\"在册中转站 大盘 › 0 在册 较昨日 —\",\"观察与预警 大盘 › 0 需留意 较昨日 —\"],\"topicCount\":3,\"views\":[\"阅读 1\",\"阅读 1\",\"阅读 1\"]}"
+    },
+    {
+      "settled": true,
+      "sig": "{\"qa\":[\"问\\n今天有什么已核实 AI 羊毛？\"],\"idx\":\"暂无\",\"coins\":0,\"stats\":[\"可领取活动 全部 › 3 进行中 较昨日 +3\",\"已核实文章 全部 › 3 累计 较昨日 +3\",\"在册中转站 大盘 › 0 在册 较昨日 —\",\"观察与预警 大盘 › 0 需留意 较昨日 —\"],\"topicCount\":3,\"views\":[\"阅读 1\",\"阅读 1\",\"阅读 1\"]}"
+    },
+    {
+      "settled": true,
+      "sig": "{\"qa\":[\"问\\n今天有什么已核实 AI 羊毛？\"],\"idx\":\"暂无\",\"coins\":0,\"stats\":[\"可领取活动 全部 › 3 进行中 较昨日 +3\",\"已核实文章 全部 › 3 累计 较昨日 +3\",\"在册中转站 大盘 › 0 在册 较昨日 —\",\"观察与预警 大盘 › 0 需留意 较昨日 —\"],\"topicCount\":3,\"views\":[\"阅读 1\",\"阅读 1\",\"阅读 1\"]}"
+    },
+    {
+      "settled": true,
+      "sig": "{\"qa\":[\"问\\n今天有什么已核实 AI 羊毛？\"],\"idx\":\"暂无\",\"coins\":0,\"stats\":[\"可领取活动 全部 › 3 进行中 较昨日 +3\",\"已核实文章 全部 › 3 累计 较昨日 +3\",\"在册中转站 大盘 › 0 在册 较昨日 —\",\"观察与预警 大盘 › 0 需留意 较昨日 —\"],\"topicCount\":3,\"views\":[\"阅读 1\",\"阅读 1\",\"阅读 1\"]}"
+    },
+    {
+      "settled": true,
+      "sig": "{\"qa\":[\"问\\n今天有什么已核实 AI 羊毛？\"],\"idx\":\"暂无\",\"coins\":0,\"stats\":[\"可领取活动 全部 › 3 进行中 较昨日 +3\",\"已核实文章 全部 › 3 累计 较昨日 +3\",\"在册中转站 大盘 › 0 在册 较昨日 —\",\"观察与预警 大盘 › 0 需留意 较昨日 —\"],\"topicCount\":3,\"views\":[\"阅读 1\",\"阅读 1\",\"阅读 1\"]}"
+    }
+  ],
+  "signaturesIdentical": true
+}

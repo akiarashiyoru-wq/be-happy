@@ -1,13 +1,58 @@
 ---
 import { categories, formatDate } from '../lib/editorial';
+import { site } from '../site.config';
+
 const { post } = Astro.props;
 const { id, data } = post;
 const expiry = data.expiresAt?.toISOString();
-const expired = expiry && Date.parse(expiry) <= Date.now();
+const expired = Boolean(expiry && Date.parse(expiry) <= Date.now());
+const days = expiry ? Math.max(0, Math.ceil((Date.parse(expiry) - Date.now()) / 86_400_000)) : null;
+const avatar: Record<string, string> = {
+  deals: '羊', news: '报', cloud: '云', llm: '额', guides: '教', pitfalls: '避',
+};
+const shanghaiDay = (value: Date) =>
+  new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(value);
+const relativeDate = (value: Date) => {
+  const today = shanghaiDay(new Date());
+  const day = shanghaiDay(value);
+  const delta = Math.max(0, Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${day}T00:00:00Z`)) / 86_400_000));
+  if (delta === 0) return '今天';
+  if (delta === 1) return '昨天';
+  if (delta < 7) return `${delta} 天前`;
+  return formatDate(value);
+};
+const publishedLabel = relativeDate(data.publishedAt);
 ---
-<article class="topic" data-topic data-id={id} data-category={data.category} data-published={data.publishedAt.toISOString()} data-verified={data.verifiedAt?.toISOString()} data-expires={expiry} data-tags={JSON.stringify(data.tags)}>
-  <div class="row"><span class="tag" data-category={data.category}>{categories[data.category as keyof typeof categories]}</span>{data.affiliate && <span class="tag disclosure">推广</span>}{data.verifiedAt && <span class="green meta">已核实</span>}{expiry && <span class="tag red" data-deadline={expiry}>{expired ? '已结束' : ''}</span>}</div>
-  <h3><a href={`/blog/${id}/`}>{data.title}</a></h3>
-  <p class="muted">{data.summary}</p>
-  <div class="meta">{data.sourceName && `${data.sourceName} · `}<time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt)}</time>{data.tags.length > 0 && ` · ${data.tags.join(' / ')}`}</div>
+<article
+  class:list={['topic', expired && 'expired']}
+  data-topic
+  data-id={id}
+  data-article-id={id}
+  data-category={data.category}
+  data-published={data.publishedAt.toISOString()}
+  data-verified={data.verifiedAt?.toISOString()}
+  data-expires={expiry}
+  data-deadline-unannounced={data.deadlineUnannounced ? 'true' : 'false'}
+  data-tags={JSON.stringify(data.tags)}
+  data-views=""
+  data-pinned="unknown"
+>
+  <span class:list={['avatar', `avatar-${data.category}`]} aria-hidden="true">{avatar[data.category]}</span>
+  <div class="t-main">
+    <h3 class="t-title"><a href={`/blog/${id}/`}>{data.title}</a></h3>
+    <p class="t-sum">{data.summary}</p>
+    <div class="t-meta">
+      <span class="pin-badge" data-pinned-badge hidden>置顶</span>
+      <span class:list={['cat', `cat-${data.category}`]}>{categories[data.category as keyof typeof categories]}</span>
+      <span class="author">{site.author}</span>
+      <time datetime={data.publishedAt.toISOString()} title={`发布日期：${formatDate(data.publishedAt)}`}>{publishedLabel}</time>
+      <span data-topic-views hidden>阅读 —</span>
+      {data.affiliate && <span class="aff">含推广关系</span>}
+      {data.verifiedAt && <span class="verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>已核实</span>}
+      {expiry && <span class:list={['days', days !== null && days <= 3 && 'soon']}>{expired ? '已结束' : `剩余 ${days} 天`}</span>}
+      {data.deadlineUnannounced && <span class="days neutral">以官方为准</span>}
+    </div>
+  </div>
 </article>

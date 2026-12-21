@@ -38,9 +38,10 @@ const blog = defineCollection({
   }).superRefine((entry, context) => {
     const issue = (path: string, message: string) => context.addIssue({ code: 'custom', path: [path], message });
     if (['deals','cloud','llm'].includes(entry.category)) {
-      for (const field of ['sourceUrl','sourceName','verifiedAt','expiresAt'] as const) {
+      for (const field of ['sourceUrl','sourceName','verifiedAt'] as const) {
         if (!entry[field]) issue(field, `活动帖必须填写 ${field}`);
       }
+      if (!entry.deadlineUnannounced && !entry.expiresAt) issue('expiresAt', '已公开截止日期的活动帖必须填写 expiresAt');
       if (entry.verifiedAt && entry.expiresAt && entry.verifiedAt > entry.expiresAt) issue('expiresAt','截止时间须晚于核实时间');
       if (entry.expiresAt && entry.publishedAt > entry.expiresAt) issue('expiresAt','截止时间须晚于发布时间');
     }

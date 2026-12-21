@@ -1,8 +1,73 @@
 ---
-import { relayWarning, marketNotice } from '../lib/editorial';
+import { categories, formatDate, marketNotice, relayWarning } from '../lib/editorial';
+import { publishedPosts } from '../lib/posts';
+const { welfarePosts = null, hidePrediction = false } = Astro.props as {
+  welfarePosts?: typeof posts | null;
+  hidePrediction?: boolean;
+};
+const posts = await publishedPosts();
+const now = Date.now();
+const active = posts.filter(({ data }) => {
+  if (data.publishedAt.getTime() > now) return false;
+  return data.expiresAt ? data.expiresAt.getTime() > now : data.deadlineUnannounced;
+});
+const shanghaiDay = (value: Date) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(value);
+const relativeDate = (value: Date) => {
+  const today = shanghaiDay(new Date());
+  const day = shanghaiDay(value);
+  const delta = Math.max(0, Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${day}T00:00:00Z`)) / 86_400_000));
+  if (delta === 0) return '今天';
+  if (delta === 1) return '昨天';
+  if (delta < 7) return `${delta} 天前`;
+  return formatDate(value);
+};
+// 福利条目由首页分配（与热点去重）；独立使用本组件时同样取 2 条，保证两页一致
+const activeForWelfare = welfarePosts ?? [...active]
+  .sort((a, b) => (b.data.verifiedAt?.getTime() ?? 0) - (a.data.verifiedAt?.getTime() ?? 0))
+  .slice(0, 2);
+const firstWelfare = activeForWelfare[0];
+const moreWelfare = activeForWelfare.slice(1, 3);
 ---
 <div class="side-grid">
-  <section class="card"><div class="row spread"><h2>中转站状态</h2><a class="blue" href="/market/">看大盘</a></div><p class="risk">{relayWarning}</p><div data-home-status><p class="empty">等待核实记录。</p></div></section>
-  <section class="card"><div class="row spread"><h2>本周竞猜</h2><a class="blue" href="/predictions/">全部竞猜</a></div><div data-home-prediction><p class="empty">等待当前题目。</p></div><p class="market-note">{marketNotice}</p></section>
-  <slot />
+  <section class="card relay side-status">
+    <div class="relay-title"><h2>中转站状态</h2><a href="/market/">看大盘 →</a></div>
+    <div class="relay-risk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z" /><path d="M12 9v5m0 3h.01" /></svg>
+      <span><b>先看风险：</b>{relayWarning}</span>
+    </div>
+    <div data-home-status data-state="loading" aria-live="polite"><p class="empty compact">暂无已核实中转站</p></div>
+    <p class="relay-foot">状态只描述带时间戳与来源的核实事实，恢复后会按记录改回。</p>
+  </section>
+
+  {!hidePrediction && (
+    <section class="card side-prediction" data-prediction-card>
+      <div class="relay-title"><h2>本周竞猜</h2><a href="/predictions/">全部竞猜 →</a></div>
+      <div class="prediction-body" data-home-prediction data-state="loading" aria-live="polite"><p class="empty compact">暂无进行中的竞猜</p></div>
+      <p class="prediction-note">{marketNotice}</p>
+    </section>
+  )}
+
+  <section class="card welfare">
+    <h2 class="sec-head">今日福利</h2>
+    {firstWelfare ? (
+      <>
+        <a class="w-item w-first" href={`/blog/${firstWelfare.id}/`}>
+          <div class="w-kicker">{categories[firstWelfare.data.category]} · {relativeDate(firstWelfare.data.publishedAt)} · 已核实</div>
+          <div class="w-title">{firstWelfare.data.title}</div>
+          <div class="w-sub">{firstWelfare.data.summary}</div>
+          <span class="btn-dark">去看看<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></span>
+        </a>
+        {moreWelfare.map(({ id, data }) => (
+          <a class="w-item" href={`/blog/${id}/`}>
+            <span class:list={['w-tag', data.category]}>{categories[data.category]}</span>{data.title}
+            <span class="w-time">{relativeDate(data.publishedAt)}</span>
+          </a>
+        ))}
+        <p class="welfare-note">福利帖都带来源链接和核实日期。含推广或邀请链接的会单独标注。</p>
+      </>
+    ) : (
+      <p class="empty compact">暂无可领福利</p>
+    )}
+  </section>
 </div>

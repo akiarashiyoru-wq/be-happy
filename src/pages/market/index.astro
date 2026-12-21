@@ -1,9 +1,144 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { marketNotice } from '../../lib/editorial';
+import { listedRelays, pendingRelays, inspectionFacts, directoryNotes } from '../../data/relay-directory';
 ---
 <BaseLayout title="跑路币大盘">
-<section class="card terminal section" data-market><p class="meta">健康指数 · 站内展示</p><h1>老登指数</h1><strong data-market-index>—</strong><p>在册站点健康指数等权平均</p><div class="row"><span>在册 <b data-market-count>—</b></span><span>观察与预警 <b data-market-warning>—</b></span><button class="algorithm-toggle" data-algorithm aria-expanded="false">计价算法说明</button></div><div data-algorithm-panel hidden><p>站长核实 35% + 机器采集 40% + 用户点评 25%。三类数据均有样本后按公开权重计算站点健康指数，在册站点等权平均。已退市归零并留档。</p><a href="/about/#index">查看规则与参数</a></div><p class="meta" data-market-updated>等待已部署的公开 API</p></section>
-<section class="card section"><p class="market-note">{marketNotice}</p><div class="table-wrap"><table><thead><tr><th>排名</th><th>代码 / 站名</th><th>指数价</th><th>状态</th><th>最后核实/状态时间</th></tr></thead><tbody data-market-rows><tr><td colspan="5">暂无已公开的实测行情。</td></tr></tbody></table></div></section>
-<div class="body-grid"><section class="card"><h2>积分竞猜</h2><div data-market-bets>暂无已发布题目。</div><a href="/predictions/">竞猜规则和排行榜</a></section><section class="card"><h2>状态记录</h2><p class="muted">状态只描述有时间戳和来源的核实事实。</p><a href="/about/#corrections">申诉与更正</a></section></div>
+<section class="card terminal section" data-market>
+  <p class="meta">健康指数 · 站内展示</p>
+  <h1>老登指数</h1>
+  <strong data-market-index class="is-empty">样本不足</strong>
+  <p>在册站点健康指数等权平均；样本不足时不显示 0 分</p>
+  <div class="row">
+    <span>在册 <b data-relay-count>—</b></span>
+    <span>观察与预警 <b data-warning-count>—</b></span>
+    <button class="algorithm-toggle" data-algorithm aria-expanded="false">计价算法说明</button>
+  </div>
+  <div data-algorithm-panel hidden>
+    <p>站长核实 35% + 机器采集 40% + 用户点评 25%。三类数据均有样本后按公开权重计算站点健康指数，在册站点等权平均。已退市归零并留档。</p>
+    <a href="/about/#index">查看规则与参数</a>
+  </div>
+  <p class="meta" data-market-updated>等待已部署的公开 API</p>
+</section>
+
+<section class="card section">
+  <h2>跑路币行情</h2>
+  <p class="market-note">{marketNotice}</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>排名</th><th>代码 / 站名</th><th>指数价</th><th>状态</th><th>最后核实/状态时间</th></tr></thead>
+      <tbody data-market-rows><tr><td colspan="5">正在读取已公开的在册站点。</td></tr></tbody>
+    </table>
+  </div>
+  <p class="meta">{directoryNotes.listedRule}</p>
+</section>
+
+<section class="card section" id="directory">
+  <h2>中转站正式目录（{listedRelays.length} 站已上架）</h2>
+  <p class="meta">按《中转站上架清单（Bob 提供，2026-12-21 巡检）》与《首批目录候选清单》上架；门槛与风险照清单标注，不美化。已上架站点进入跑路币大盘与老登指数计算。</p>
+  <div class="directory-grid">
+    {listedRelays.map((relay) => (
+      <article class="dir-card" data-directory-code={relay.code}>
+        <header class="dir-head">
+          <h3>{relay.name}</h3>
+          <div class="dir-tags">
+            <span class="tag">已上架</span>
+            {relay.verifiedByOwner ? (
+              <span class="tag tag-verified">站长已核实</span>
+            ) : (
+              <span class="tag">Bob 提供邀请链接</span>
+            )}
+            {relay.thresholdBadge && <span class="tag tag-verified">门槛收录</span>}
+            {relay.claimsPending && <span class="tag tag-warn">赠额口径待核实</span>}
+          </div>
+        </header>
+        <p class="meta">{relay.domain}{relay.type && <> · {relay.type}</>}</p>
+        {relay.thresholdBadge && (
+          <p class="threshold-note"><strong>门槛：</strong>{relay.thresholdBadge}</p>
+        )}
+        <dl class="dir-facts">
+          <div><dt>核实状态</dt><dd>{relay.verification}</dd></div>
+          <div><dt>巡检/核实</dt><dd>{relay.inspection}</dd></div>
+          <div><dt>宣称/口径</dt><dd>{relay.claims}</dd></div>
+          <div><dt>门槛</dt><dd>{relay.thresholds}</dd></div>
+          {relay.risks.length > 0 && (
+            <div><dt>风险</dt><dd>{relay.risks.join('；')}</dd></div>
+          )}
+          {relay.personalPool && (
+            <div><dt>账号池</dt><dd>{relay.personalPool}</dd></div>
+          )}
+          <div>
+            <dt>站点</dt>
+            <dd><a href={relay.sourceUrl} target="_blank" rel="nofollow noopener noreferrer">{relay.domain}</a></dd>
+          </div>
+        </dl>
+        {relay.inviteUrl ? (
+          <div class="dir-invite">
+            <p>
+              <a href={relay.inviteUrl} target="_blank" rel="nofollow sponsored noopener noreferrer">邀请注册链接</a>
+              {' '}<code>{relay.inviteUrl}</code>
+            </p>
+            <p class="disclosure">{relay.disclosure}</p>
+          </div>
+        ) : (
+          <p class="meta">清单未提供邀请链接；公开目录门槛收录，个人账号池排除。</p>
+        )}
+      </article>
+    ))}
+  </div>
+  <p class="meta">邀请链接由 Bob 提供，含推广关系，已逐条披露；赠额与门槛未实测到账的照清单标注，不构成收益承诺。中转站只充小额、随充随用。</p>
+</section>
+
+<section class="card section" id="pending">
+  <h2>待核实区（未进正式目录）</h2>
+  <p class="meta">以下候选均未核实，只进待核实区：不进正式目录，不计入大盘与老登指数；不展示未公开的赠额、价格与健康分。</p>
+  <div class="table-wrap">
+    <table class="wrap-table">
+      <thead><tr><th>站点</th><th>核实状态</th><th>门槛 / 备注（按候选清单，未核实）</th></tr></thead>
+      <tbody>
+        {pendingRelays.map((relay) => (
+          <tr>
+            <td>{relay.name} <span class="tag tag-warn">未核实</span></td>
+            <td>{relay.status}</td>
+            <td>{relay.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card section" id="inspection">
+  <h2>巡检异常暂缓（{inspectionFacts.checkedAt}）</h2>
+  <p class="meta">{inspectionFacts.summary} {inspectionFacts.note}</p>
+  <div class="table-wrap">
+    <table class="wrap-table">
+      <thead><tr><th>站点</th><th>巡检状态</th><th>延迟</th><th>说明</th></tr></thead>
+      <tbody>
+        {inspectionFacts.items.map((item) => (
+          <tr>
+            <td>{item.name}</td>
+            <td>{item.status}</td>
+            <td>{item.latency}</td>
+            <td>{item.detail}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="body-grid">
+  <section class="card">
+    <h2>积分竞猜</h2>
+    <div data-market-bets>暂无已发布题目。</div>
+    <p class="meta">首题题目由站长确认后发布；确认前不展示题目与点评。</p>
+    <a href="/predictions/">竞猜规则和排行榜</a>
+  </section>
+  <section class="card">
+    <h2>状态记录</h2>
+    <p class="muted">状态只描述有时间戳和来源的核实事实。</p>
+    <a href="/about/#corrections">申诉与更正</a>
+  </section>
+</div>
 </BaseLayout>

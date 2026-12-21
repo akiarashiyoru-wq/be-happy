@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Topic from '../../components/Topic.astro';
+import DynamicSidebar from '../../components/DynamicSidebar.astro';
 import { categories, categoryKeys, relayWarning } from '../../lib/editorial';
 import { publishedPosts } from '../../lib/posts';
 export async function getStaticPaths() {
@@ -23,21 +24,23 @@ const tagList = [...new Set(selected.flatMap(({ data }) => data.tags))];
     { name: categories[category], path: '/category/' + category + '/' },
   ]}
 >
-  <header class="page-head">
-    <p class="crumbs">
-      <a href="/">首页</a> / {categories[category]}
-    </p>
-    <h1>{categories[category]}</h1>
-    <p class="muted">按来源、核实时间与截止时间浏览。</p>
-    <p class="meta">
-      {selected.length} 篇公开文章 ·{' '}
-      <a class="blue" href={`/category/${category}/rss.xml`}>
-        分类 RSS
-      </a>
-    </p>
-    {category === 'llm' && <p class="risk">{relayWarning}</p>}
-  </header>
-  <section class="card section" data-category-feed data-size="12">
+  <div class="body-grid">
+    <div class="main-col">
+      <header class="page-head">
+        <p class="crumbs">
+          <a href="/">首页</a> / {categories[category]}
+        </p>
+        <h1>{categories[category]}</h1>
+        <p class="muted">按来源、核实时间与截止时间浏览。</p>
+        <p class="meta">
+          {selected.length} 篇公开文章 ·{' '}
+          <a class="blue" href={`/category/${category}/rss.xml`}>
+            分类 RSS
+          </a>
+        </p>
+        {category === 'llm' && <p class="risk">{relayWarning}</p>}
+      </header>
+      <section class="card section topics-card" data-category-feed data-size="12">
     <div class="chips">
       <button type="button" data-chip="" aria-pressed="true">
         全部
@@ -68,4 +71,7 @@ const tagList = [...new Set(selected.flatMap(({ data }) => data.tags))];
       </button>
     </div>
   </section>
+  </div>
+  <DynamicSidebar hidePrediction />
+</div>
 </BaseLayout>

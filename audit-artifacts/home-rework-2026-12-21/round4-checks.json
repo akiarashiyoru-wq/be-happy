@@ -1,0 +1,128 @@
+{
+  "checks": {
+    "overflow390": true,
+    "bottomNav": [
+      "首页",
+      "羊毛",
+      "快报",
+      "云主机",
+      "LLM 额度",
+      "大盘"
+    ],
+    "refreshSettledIdentical": true,
+    "settled": {
+      "stats": [
+        "可领取活动 全部 › 3 进行中 较昨日 +3",
+        "已核实文章 全部 › 3 累计 较昨日 +3",
+        "在册中转站 大盘 › 0 在册 较昨日 —",
+        "观察与预警 大盘 › 0 需留意 较昨日 —"
+      ],
+      "relayState": "ready",
+      "predState": "empty",
+      "stripState": "ready",
+      "tickHeight": 40,
+      "navIdx": "暂无",
+      "views": [
+        "阅读 1",
+        "阅读 0",
+        "阅读 0"
+      ],
+      "statusEmptyText": "暂无已核实中转站",
+      "activityText": "暂无站长动态"
+    },
+    "nav": {
+      "order": [
+        "首页",
+        "羊毛[HOT]",
+        "云主机[NEW]",
+        "LLM 额度",
+        "跑路币大盘[娱乐]",
+        "竞猜[娱乐]",
+        "快报",
+        "教程",
+        "避坑",
+        "归档"
+      ],
+      "navFont": "14.5px/800",
+      "navColor": "rgb(25, 27, 30)",
+      "navIdxText": "老登指数 暂无",
+      "subLinks": [
+        "/?tab=soon",
+        "/?tab=verified",
+        "/?chip=免费额度",
+        "/?chip=云服务器",
+        "/?chip=AI工具",
+        "/?chip=API",
+        "/?chip=阿里云",
+        "/?chip=腾讯"
+      ],
+      "railLinks": [
+        "全部竞猜",
+        "归档",
+        "关于 / 规则",
+        "RSS"
+      ],
+      "principle": [
+        "不卖账号",
+        "中转站只推自己在用的",
+        "推广 / 邀请链接会标注",
+        "跑路预警置顶",
+        "跑路币只是娱乐指数，不上链、不可交易",
+        "每条写明来源与核实日期"
+      ],
+      "principleTitle": "本站原则",
+      "railNote": true
+    },
+    "home": "{\"hotCardWidthRatio\":1,\"hotCoverClip\":true,\"wTitleSize\":\"15px\",\"tTitleSize\":\"15px\",\"qaClamp\":\"3\",\"qaEllipsis\":false,\"welfareCount\":2,\"hotCount\":1,\"dedupOverlap\":[],\"navIdx\":\"老登指数 暂无\",\"topicHover\":\"rgba(0, 0, 0, 0)\",\"stripFunTag\":\"娱乐\",\"overflow1440\":true}",
+    "tabSoon": [
+      "soon"
+    ],
+    "chipFree": {
+      "on": [
+        "免费额度"
+      ],
+      "count": 3,
+      "tagged": true
+    },
+    "category": {
+      "welfareCount": 2,
+      "hasSidebar": true,
+      "navCurrent": [
+        "/category/deals/"
+      ],
+      "gapUnderTopics": 148
+    },
+    "articleNav": [
+      "/category/cloud/"
+    ]
+  },
+  "signatures": [
+    "{\"stats\":[\"可领取活动 全部 › 3 进行中 较昨日 +3\",\"已核实文章 全部 › 3 累计 较昨日 +3\",\"在册中转站 大盘 › 0 在册 较昨日 —\",\"观察与预警 大盘 › 0 需留意 较昨日 —\"],\"relayState\":\"ready\",\"predState\":\"empty\",\"stripState\":\"ready\",\"tickHeight\":40,\"navIdx\":\"暂无\",\"views\":[\"阅读 1\",\"阅读 0\",\"阅读 0\"],\"statusEmptyText\":\"暂无已核实中转站\",\"activityText\":\"暂无站长动态\"}",
+    "{\"stats\":[\"可领取活动 全部 › 3 进行中 较昨日 +3\",\"已核实文章 全部 › 3 累计 较昨日 +3\",\"在册中转站 大盘 › 0 在册 较昨日 —\",\"观察与预警 大盘 › 0 需留意 较昨日 —\"],\"relayState\":\"ready\",\"predState\":\"empty\",\"stripState\":\"ready\",\"tickHeight\":40,\"navIdx\":\"暂无\",\"views\":[\"阅读 1\",\"阅读 0\",\"阅读 0\"],\"statusEmptyText\":\"暂无已核实中转站\",\"activityText\":\"暂无站长动态\"}",
+    "{\"stats\":[\"可领取活动 全部 › 3 进行中 较昨日 +3\",\"已核实文章 全部 › 3 累计 较昨日 +3\",\"在册中转站 大盘 › 0 在册 较昨日 —\",\"观察与预警 大盘 › 0 需留意 较昨日 —\"],\"relayState\":\"ready\",\"predState\":\"empty\",\"stripState\":\"ready\",\"tickHeight\":40,\"navIdx\":\"暂无\",\"views\":[\"阅读 1\",\"阅读 0\",\"阅读 0\"],\"statusEmptyText\":\"暂无已核实中转站\",\"activityText\":\"暂无站长动态\"}",
+    "{\"stats\":[\"可领取活动 全部 › 3 进行中 较昨日 +3\",\"已核实文章 全部 › 3 累计 较昨日 +3\",\"在册中转站 大盘 › 0 在册 较昨日 —\",\"观察与预警 大盘 › 0 需留意 较昨日 —\"],\"relayState\":\"ready\",\"predState\":\"empty\",\"stripState\":\"ready\",\"tickHeight\":40,\"navIdx\":\"暂无\",\"views\":[\"阅读 1\",\"阅读 0\",\"阅读 0\"],\"statusEmptyText\":\"暂无已核实中转站\",\"activityText\":\"暂无站长动态\"}",
+    "{\"stats\":[\"可领取活动 全部 › 3 进行中 较昨日 +3\",\"已核实文章 全部 › 3 累计 较昨日 +3\",\"在册中转站 大盘 › 0 在册 较昨日 —\",\"观察与预警 大盘 › 0 需留意 较昨日 —\"],\"relayState\":\"ready\",\"predState\":\"empty\",\"stripState\":\"ready\",\"tickHeight\":40,\"navIdx\":\"暂无\",\"views\":[\"阅读 1\",\"阅读 0\",\"阅读 0\"],\"statusEmptyText\":\"暂无已核实中转站\",\"activityText\":\"暂无站长动态\"}"
+  ],
+  "screenshots": [
+    "site-desktop-full.png",
+    "site-mobile-full.png",
+    "sample-desktop-full.png",
+    "sample-mobile-full.png",
+    "site-mobile-viewport-bottombar.png",
+    "sample-leftnav.png",
+    "site-leftnav.png",
+    "sample-ticker.png",
+    "site-ticker.png",
+    "sample-hero.png",
+    "site-hero.png",
+    "sample-topics.png",
+    "site-topics.png",
+    "sample-rail.png",
+    "site-rail.png",
+    "sample-hot.png",
+    "site-hot.png",
+    "site-categories.png",
+    "sample-footer.png",
+    "site-footer.png"
+  ]
+}

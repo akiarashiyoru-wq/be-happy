@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-12-21T10:08:08.380Z",
+  "cors": {
+    "https://soofun.icu": {
+      "status": 200,
+      "acao": "https://soofun.icu",
+      "vary": "Origin"
+    },
+    "https://www.soofun.icu": {
+      "status": 200,
+      "acao": "https://www.soofun.icu",
+      "vary": "Origin"
+    },
+    "https://evil.example": {
+      "status": 200,
+      "acao": null,
+      "vary": null
+    }
+  },
+  "domains": {
+    "apex": {
+      "home": {
+        "status": "ready",
+        "prediction": "empty",
+        "strip": "ready",
+        "statsText": [
+          "可领取活动 全部 › 3 进行中 较昨日 +3",
+          "已核实文章 全部 › 3 累计 较昨日 +3",
+          "在册中转站 大盘 › 0 在册 较昨日 —",
+          "观察与预警 大盘 › 0 需留意 较昨日 —"
+        ],
+        "views": [
+          "阅读 1",
+          "阅读 1",
+          "阅读 1"
+        ],
+        "topicCount": 3,
+        "hotCount": 1,
+        "overflow": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [
+        "401 https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+        "401 https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+      ],
+      "article": {
+        "hasActivity": true,
+        "hasVerified": true,
+        "noPlaceholder": true,
+        "viewsShown": ""
+      },
+      "articleLogs": {
+        "consoleErrors": [],
+        "httpErrors": [
+          "401 https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+          "401 https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": []
+      }
+    },
+    "www": {
+      "home": {
+        "status": "ready",
+        "prediction": "empty",
+        "strip": "ready",
+        "statsText": [
+          "可领取活动 全部 › 3 进行中 较昨日 +3",
+          "已核实文章 全部 › 3 累计 较昨日 +3",
+          "在册中转站 大盘 › 0 在册 较昨日 —",
+          "观察与预警 大盘 › 0 需留意 较昨日 —"
+        ],
+        "views": [
+          "阅读 1",
+          "阅读 1",
+          "阅读 1"
+        ],
+        "topicCount": 3,
+        "hotCount": 1,
+        "overflow": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [
+        "401 https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+        "401 https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+      ],
+      "article": {
+        "hasActivity": true,
+        "hasVerified": true,
+        "noPlaceholder": true,
+        "viewsShown": ""
+      },
+      "articleLogs": {
+        "consoleErrors": [],
+        "httpErrors": [
+          "401 https://soofun-api-production.akiarashiyoru.workers.dev/v1/me",
+          "401 https://soofun-api-production.akiarashiyoru.workers.dev/v1/me"
+        ],
+        "pageErrors": [],
+        "failedRequests": []
+      }
+    }
+  }
+}

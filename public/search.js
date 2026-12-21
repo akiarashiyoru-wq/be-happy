@@ -2,6 +2,8 @@ const params = new URLSearchParams(location.search);
 const input = document.querySelector("#q");
 const query = params.get("q") || "";
 if (input) input.value = query;
+const topSearch = document.querySelector(".site-search input[name=\"q\"]");
+if (topSearch) topSearch.value = query;
 const statusMessage = document.querySelector("#search-status");
 const list = document.querySelector("#search-results");
 const empty = document.querySelector("#search-empty");
@@ -28,9 +30,27 @@ if (query && list && statusMessage) {
       const link = document.createElement("a");
       link.href = item.url;
       link.textContent = item.meta.title || item.url;
+      const article = document.createElement("article");
+      article.className = "search-result";
+      const title = document.createElement("h2");
+      title.append(link);
       const excerpt = document.createElement("p");
-      excerpt.textContent = item.excerpt.replace(/<[^>]*>/g, "");
-      row.append(link, excerpt);
+      excerpt.className = "muted";
+      excerpt.textContent = item.meta.summary || item.excerpt.replace(/<[^>]*>/g, "").replace(item.meta.title || "", "").trim();
+      const category = document.createElement("span");
+      category.className = "tag";
+      const categoryName = { deals: "羊毛", cloud: "云主机", news: "快报", llm: "LLM 额度", guides: "教程", pitfalls: "避坑" };
+      category.textContent = categoryName[item.meta.category] || item.meta.category || "文章";
+      const date = document.createElement("time");
+      date.className = "meta";
+      const checkedAt = item.meta.verified_at;
+      if (checkedAt) {
+        date.dateTime = checkedAt;
+        date.textContent = new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", dateStyle: "medium" }).format(new Date(checkedAt));
+      }
+      article.append(category, title, excerpt);
+      if (checkedAt) article.append(date);
+      row.append(article);
       list.append(row);
     }
     if (empty) empty.hidden = results.length > 0;

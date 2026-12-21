@@ -3,6 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { publishedPosts } from '../../lib/posts';
 const posts = await publishedPosts();
 ---
-<BaseLayout title="搜索" noindex><section class="card" data-search data-has-posts={posts.length > 0}><h1>搜索</h1><form action="/search/" role="search"><label for="q">搜索已发布内容</label><div class="row"><input id="q" name="q" type="search" autocomplete="off" /><button class="yellow">搜索</button></div></form><div id="search-status" class="meta" aria-live="polite"></div><ol id="search-results" class="market-list"></ol><p id="search-empty" class="empty" hidden>没有找到匹配内容。</p></section></BaseLayout>
+<BaseLayout title="搜索" noindex><section class="search-page" data-search data-has-posts={posts.length > 0}><div><h1>站内搜索</h1><p class="muted">只搜索已发布文章正文。</p></div><form class="search-form" action="/search/" role="search"><label for="q">关键词</label><div class="search-input-row"><input id="q" name="q" type="search" autocomplete="off" value={Astro.url.searchParams.get('q') ?? ''} /><button class="yellow" type="submit">搜索</button></div></form><div id="search-status" class="meta" aria-live="polite"></div><ol id="search-results" class="search-results"></ol><p id="search-empty" class="empty" hidden>没有找到匹配内容。</p></section></BaseLayout>
 <script is:inline type="module" src="/search.js"></script>
 

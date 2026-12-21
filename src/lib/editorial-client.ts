@@ -16,17 +16,51 @@ document.querySelectorAll<HTMLElement>('[data-feed]').forEach((feed) => {
   const size = Number(feed.dataset.pageSize || 12);
   const tabs = Array.from(feed.querySelectorAll<HTMLButtonElement>('[data-tab]'));
   const chips = Array.from(feed.querySelectorAll<HTMLButtonElement>('[data-chip]'));
+  const ink = feed.querySelector<HTMLElement>('[data-tab-ink]');
   let mode = 'latest';
   let tag = '';
   let page = 0;
+
+  const numericTime = (value?: string) => {
+    const parsed = Date.parse(value || '');
+    return Number.isFinite(parsed) ? parsed : 0;
+  };
+  const numericViews = (value?: string) => {
+    const parsed = Number(value || 0);
+    return Number.isFinite(parsed) ? parsed : 0;
+  };
+  const isPinned = (card: HTMLElement) => card.dataset.pinned === 'true';
+
   const sort = (items: HTMLElement[]) =>
     [...items].sort((a, b) => {
+      const pinnedDelta = Number(isPinned(b)) - Number(isPinned(a));
+      if (pinnedDelta) return pinnedDelta;
+      if (mode === 'hot') return numericViews(b.dataset.views) - numericViews(a.dataset.views);
       if (mode === 'soon')
-        return Number(a.dataset.expires || Infinity) - Number(b.dataset.expires || Infinity);
-      if (mode === 'verified')
-        return Number(b.dataset.verified || 0) - Number(a.dataset.verified || 0);
-      return Number(b.dataset.published || 0) - Number(a.dataset.published || 0);
+        return (numericTime(a.dataset.expires) || Infinity) - (numericTime(b.dataset.expires) || Infinity);
+      if (mode === 'verified') return numericTime(b.dataset.verified) - numericTime(a.dataset.verified);
+      return numericTime(b.dataset.published) - numericTime(a.dataset.published);
     });
+
+  const syncTabs = (active: HTMLButtonElement) => {
+    tabs.forEach((item) => {
+      const selected = item === active;
+      item.classList.toggle('on', selected);
+      item.setAttribute('aria-selected', String(selected));
+    });
+    if (ink) {
+      ink.style.width = `${active.offsetWidth}px`;
+      ink.style.transform = `translateX(${active.offsetLeft}px)`;
+    }
+  };
+  const syncChips = (active: HTMLButtonElement) => {
+    chips.forEach((item) => {
+      const selected = item === active;
+      item.classList.toggle('on', selected);
+      item.setAttribute('aria-pressed', String(selected));
+    });
+  };
+
   const render = () => {
     const eligible = sort(
       cards.filter(
@@ -40,9 +74,18 @@ document.querySelectorAll<HTMLElement>('[data-feed]').forEach((feed) => {
     const pages = Math.max(1, Math.ceil(eligible.length / size));
     page = Math.min(page, pages - 1);
     const visible = new Set(eligible.slice(page * size, (page + 1) * size));
+    if (list) {
+      const rest = cards.filter((card) => !eligible.includes(card));
+      [...eligible, ...rest].forEach((card) => list.append(card));
+    }
     cards.forEach((card) => {
       card.hidden = !visible.has(card);
     });
+    const count = feed.querySelector<HTMLElement>('[data-feed-count]');
+    if (count) {
+      count.textContent = `共 ${eligible.length} 条`;
+      count.classList.add('show');
+    }
     const empty = feed.querySelector<HTMLElement>('[data-feed-empty]');
     if (empty) empty.hidden = eligible.length > 0;
     const pager = feed.querySelector<HTMLElement>('[data-pager]');
@@ -56,11 +99,12 @@ document.querySelectorAll<HTMLElement>('[data-feed]').forEach((feed) => {
       if (next) next.disabled = page >= pages - 1;
     }
   };
+
   tabs.forEach((button) =>
     button.addEventListener('click', () => {
       mode = button.dataset.tab || 'latest';
       page = 0;
-      tabs.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      syncTabs(button);
       render();
     }),
   );
@@ -68,7 +112,7 @@ document.querySelectorAll<HTMLElement>('[data-feed]').forEach((feed) => {
     button.addEventListener('click', () => {
       tag = button.dataset.chip || '';
       page = 0;
-      chips.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      syncChips(button);
       render();
     }),
   );
@@ -78,9 +122,35 @@ document.querySelectorAll<HTMLElement>('[data-feed]').forEach((feed) => {
       render();
     }),
   );
+  addEventListener('resize', () => {
+    const active = tabs.find((item) => item.classList.contains('on'));
+    if (active) syncTabs(active);
+  });
+  feed.addEventListener('soofun:content-stats', render);
+  const initial = tabs.find((item) => item.classList.contains('on')) ?? tabs[0];
+  if (initial) syncTabs(initial);
+  // 左栏快捷筛选（rail-sub）通过 URL 参数预置排序/标签，与按钮状态同步
+  const urlParams = new URLSearchParams(location.search);
+  const urlTab = urlParams.get('tab');
+  const urlChip = urlParams.get('chip');
+  if (urlTab && ['latest', 'hot', 'soon', 'verified'].includes(urlTab)) {
+    const tabButton = tabs.find((item) => item.dataset.tab === urlTab);
+    if (tabButton) {
+      mode = urlTab;
+      page = 0;
+      syncTabs(tabButton);
+    }
+  }
+  if (urlChip) {
+    const chipButton = chips.find((item) => item.dataset.chip === urlChip);
+    if (chipButton) {
+      tag = urlChip;
+      page = 0;
+      syncChips(chipButton);
+    }
+  }
   render();
 });
-
 document.querySelectorAll<HTMLElement>('[data-reading-progress]').forEach((bar) => {
   const update = () => {
     const article = document.querySelector<HTMLElement>('[data-article]');
@@ -149,6 +219,12 @@ const statusLabels: Record<string, string> = {
   alert: '预警',
   retired: '已退市',
 };
+const statusClasses: Record<string, string> = {
+  normal: 'st-ok',
+  watch: 'st-watch',
+  alert: 'st-alert',
+  retired: 'st-dead',
+};
 const displayDate = (value: unknown) =>
   typeof value === 'string'
     ? new Intl.DateTimeFormat('zh-CN', {
@@ -157,168 +233,502 @@ const displayDate = (value: unknown) =>
         timeStyle: 'short',
       }).format(new Date(value))
     : '—';
+const displayTime = (value: unknown) =>
+  typeof value === 'string'
+    ? new Intl.DateTimeFormat('zh-CN', {
+        timeZone: 'Asia/Shanghai',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+      }).format(new Date(value))
+    : '—';
 const appendText = (element: HTMLElement | null, value: unknown) => {
   if (element)
     element.textContent =
-      typeof value === 'string' || typeof value === 'number' ? String(value) : '—';
+      typeof value === 'string' || typeof value === 'number' ? String(value) : '暂无';
 };
+const grayEmpty = (element: HTMLElement | null, message: string) => {
+  if (!element) return;
+  if (element.childElementCount === 0) {
+    const p = document.createElement('p');
+    p.className = 'empty compact';
+    p.textContent = message;
+    element.replaceChildren(p);
+  }
+  element.dataset.state = 'empty';
+};
+const formatChange = (value: unknown) => {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return '';
+  return `${value > 0 ? '+' : ''}${value.toFixed(2)}%`;
+};
+type RelayLike = {
+  code: string;
+  name: string;
+  status?: string | null;
+  status_at?: string | null;
+  last_verified_at?: string | null;
+  retired_at?: string | null;
+  health?: number | null;
+  change_24h?: number | null;
+  survival_days?: number | null;
+  status_fact?: string | null;
+  trend?: Array<{ observed_at?: string; health?: number | null }>;
+};
+type MarketEvent = {
+  relay_code: string;
+  name: string;
+  observed_at: string;
+  new_status: string;
+  fact: string;
+};
+const sparkSvg = (values: Array<number | null | undefined> | undefined, className = 'spark') => {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', className);
+  svg.setAttribute('viewBox', '0 0 64 24');
+  svg.setAttribute('aria-hidden', 'true');
+  const points = (values ?? []).filter(
+    (value): value is number => typeof value === 'number' && Number.isFinite(value),
+  );
+  if (points.length < 2) {
+    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    text.setAttribute('x', '32');
+    text.setAttribute('y', '16');
+    text.setAttribute('text-anchor', 'middle');
+    text.setAttribute('class', 'spark-empty');
+    text.textContent = '—';
+    svg.append(text);
+    return svg;
+  }
+  const min = Math.min(...points);
+  const max = Math.max(...points);
+  const span = max - min || 1;
+  const coords = points.map((value, index) => {
+    const x = (index / (points.length - 1)) * 60 + 2;
+    const y = 20 - ((value - min) / span) * 16;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+  const polyline = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+  polyline.setAttribute('points', coords.join(' '));
+  polyline.setAttribute('fill', 'none');
+  svg.append(polyline);
+  return svg;
+};
+const relayRow = (relay: RelayLike) => {
+  const row = document.createElement('a');
+  row.className = 'relay-row';
+  row.href = `/market/relay/?code=${encodeURIComponent(relay.code)}`;
+  const main = document.createElement('div');
+  main.className = 'r-main';
+  const name = document.createElement('div');
+  name.className = 'r-name';
+  const nm = document.createElement('span');
+  nm.className = 'nm';
+  nm.textContent = relay.name;
+  const status = relay.retired_at ? 'retired' : relay.status || '';
+  const st = document.createElement('span');
+  st.className = `st ${statusClasses[status] || ''}`.trim();
+  st.textContent = statusLabels[status] || '待核实';
+  name.append(nm, st);
+  const note = document.createElement('div');
+  note.className = 'r-note';
+  note.textContent = relay.status_fact || '状态待核实';
+  main.append(name, note);
+  row.append(main);
+  row.append(sparkSvg(relay.trend?.map((point) => point.health)));
+  const checked = document.createElement('span');
+  checked.className = 'r-check';
+  checked.textContent = relay.status_at
+    ? displayTime(relay.status_at)
+    : relay.last_verified_at
+      ? displayTime(relay.last_verified_at)
+      : '尚无记录';
+  row.append(checked);
+  const days = document.createElement('span');
+  days.className = 'r-days';
+  days.textContent = typeof relay.survival_days === 'number' ? `${relay.survival_days} 天` : '—';
+  row.append(days);
+  return row;
+};
+const articleForViews = document.querySelector<HTMLElement>('[data-article][data-article-id]');
+if (apiBase && articleForViews?.dataset.articleId) {
+  const articleId = articleForViews.dataset.articleId;
+  try {
+    if (!sessionStorage.getItem(`view:${articleId}`)) {
+      sessionStorage.setItem(`view:${articleId}`, '1');
+      fetch(`${apiBase}/v1/articles/${encodeURIComponent(articleId)}/view`, {
+        method: 'POST',
+        credentials: 'omit',
+      }).catch(() => undefined);
+    }
+  } catch {}
+}
 if (apiBase) {
-  const loadPublicData = async () => {
-    const response = await fetch(`${apiBase}/v1/market`, { credentials: 'omit' });
-    if (!response.ok) throw new Error('market_api_unavailable');
-    const market = (await response.json()) as {
-      index: number | null;
-      listed: number;
-      warnings: number;
-      asOf: string;
-      activity: Array<{
-        relay_code: string;
-        name: string;
-        observed_at: string;
-        new_status: string;
-        fact: string;
-      }>;
-      relays: Array<{
-        code: string;
-        name: string;
-        health: number | null;
-        status: string | null;
-        status_at: string | null;
-        retired_at: string | null;
-      }>;
-    };
-    document
-      .querySelectorAll<HTMLElement>('[data-market-index]')
-      .forEach((element) =>
-        appendText(element, market.index === null ? '—' : market.index.toFixed(2)),
-      );
-    document
-      .querySelectorAll<HTMLElement>('[data-market-count], [data-relay-count]')
-      .forEach((element) => appendText(element, market.listed));
-    document
-      .querySelectorAll<HTMLElement>('[data-market-warning], [data-warning-count]')
-      .forEach((element) => appendText(element, market.warnings));
-    document
-      .querySelectorAll<HTMLElement>('[data-market-updated]')
-      .forEach((element) => appendText(element, `数据更新时间 ${displayDate(market.asOf)}`));
-    document
-      .querySelectorAll<HTMLElement>('[data-market-strip]')
-      .forEach((element) =>
+  const fetchJson = async (path: string) => {
+    const response = await fetch(`${apiBase}${path}`, { credentials: 'omit' });
+    if (!response.ok) throw new Error(`${path} ${response.status}`);
+    return (await response.json()) as any;
+  };
+  const loadMarket = async () => {
+    try {
+      const market = await fetchJson('/v1/market');
+      const relays: RelayLike[] = Array.isArray(market.relays) ? market.relays : [];
+      const index = typeof market.index === 'number' ? market.index : null;
+      const change = typeof market.index_change_24h === 'number' ? market.index_change_24h : null;
+      document.querySelectorAll<HTMLElement>('[data-market-index]').forEach((element) => {
+        element.textContent = index === null ? '样本不足' : index.toFixed(2);
+        element.classList.toggle('is-empty', index === null);
+        element.removeAttribute('data-pending');
+      });
+      document.querySelectorAll<HTMLElement>('[data-market-change]').forEach((element) => {
+        element.textContent = formatChange(change);
+        element.classList.toggle('up', (change ?? 0) > 0);
+        element.classList.toggle('down', (change ?? 0) < 0);
+        element.classList.toggle('is-empty', change === null);
+        element.removeAttribute('data-pending');
+      });
+      document.querySelectorAll<HTMLElement>('[data-relay-count]').forEach((element) => {
+        appendText(element, relays.length);
+        element.removeAttribute('data-pending');
+        element.classList.remove('stat-pending', 'is-pending');
+        element
+          .closest<HTMLElement>('[data-remote-stat]')
+          ?.classList.toggle('is-empty', relays.length === 0);
+      });
+      document.querySelectorAll<HTMLElement>('[data-warning-count]').forEach((element) => {
+        appendText(element, market.warnings ?? 0);
+        element.removeAttribute('data-pending');
+        element.classList.remove('stat-pending', 'is-pending');
+        element
+          .closest<HTMLElement>('[data-remote-stat]')
+          ?.classList.toggle('is-empty', (market.warnings ?? 0) === 0);
+      });
+      document.querySelectorAll<HTMLElement>('[data-relay-delta]').forEach((element) => {
+        const yesterday =
+          market.yesterday && typeof market.yesterday.listed === 'number'
+            ? market.yesterday.listed
+            : null;
+        element.textContent =
+          yesterday === null ? '较昨日 —' : `较昨日 ${relays.length - yesterday}`;
+        element.classList.toggle('is-empty', yesterday === null);
+        element.removeAttribute('data-pending');
+      });
+      document.querySelectorAll<HTMLElement>('[data-warning-delta]').forEach((element) => {
+        const yesterday =
+          market.yesterday && typeof market.yesterday.warnings === 'number'
+            ? market.yesterday.warnings
+            : null;
+        const today = market.warnings ?? 0;
+        element.textContent =
+          yesterday === null ? '较昨日 —' : `较昨日 ${today - yesterday}`;
+        element.classList.toggle('is-empty', yesterday === null);
+        element.removeAttribute('data-pending');
+      });
+      document.querySelectorAll<HTMLElement>('[data-market-updated]').forEach((element) =>
         appendText(
           element,
-          market.index === null
-            ? '暂无可计算行情'
-            : `${market.index.toFixed(2)} · ${market.listed} 个在册站点`,
+          market.asOf ? `数据更新时间 ${displayDate(market.asOf)}` : '数据更新时间：尚无核实或采集记录',
         ),
       );
-    document
-      .querySelectorAll<HTMLElement>('[data-nav-index]')
-      .forEach((element) =>
-        appendText(element, market.index === null ? '无指数' : market.index.toFixed(1)),
-      );
-    const rows = document.querySelector<HTMLElement>('[data-market-rows]');
-    if (rows) {
-      rows.replaceChildren();
-      market.relays.forEach((relay, index) => {
-        const row = document.createElement('tr');
-        const rank = document.createElement('td');
-        rank.textContent = String(index + 1);
-        const nameCell = document.createElement('td');
-        const link = document.createElement('a');
-        link.href = `/market/relay/?code=${encodeURIComponent(relay.code)}`;
-        link.textContent = `${relay.code} · ${relay.name}`;
-        nameCell.append(link);
-        const health = document.createElement('td');
-        health.textContent = relay.retired_at
-          ? '0 · 已退市'
-          : relay.health === null
-            ? '待核实'
-            : relay.health.toFixed(2);
-        const status = document.createElement('td');
-        status.textContent = relay.retired_at
-          ? '已退市'
-          : statusLabels[relay.status || ''] || '待核实';
-        const checked = document.createElement('td');
-        checked.textContent = displayDate(relay.status_at);
-        row.append(rank, nameCell, health, status, checked);
-        rows.append(row);
+      document.querySelectorAll<HTMLElement>('[data-nav-index]').forEach((element) => {
+        element.textContent = index === null ? '样本不足' : index.toFixed(1);
+        element.classList.toggle('is-empty', index === null);
+        element.removeAttribute('data-pending');
       });
-      if (market.relays.length === 0) {
-        const row = document.createElement('tr');
-        const cell = document.createElement('td');
-        cell.colSpan = 5;
-        cell.textContent = '暂无符合公开条件的中转站记录。';
-        row.append(cell);
-        rows.append(row);
+      document.querySelectorAll<HTMLElement>('[data-nav-change]').forEach((element) => {
+        element.textContent = change === null ? '' : formatChange(change);
+        element.classList.toggle('up', (change ?? 0) > 0);
+        element.classList.toggle('down', (change ?? 0) < 0);
+        element.hidden = change === null;
+      });
+      document
+        .querySelectorAll<HTMLElement>('[data-market-strip]')
+        .forEach((container) => {
+          container.replaceChildren();
+          if (relays.length === 0) {
+            const span = document.createElement('span');
+            span.className = 'muted';
+            span.textContent = '暂无行情';
+            container.append(span);
+          } else {
+            relays.slice(0, 6).forEach((relay) => {
+              const chip = document.createElement('a');
+              chip.className = 'strip-coin';
+              chip.href = `/market/relay/?code=${encodeURIComponent(relay.code)}`;
+              const code = document.createElement('b');
+              code.textContent = relay.code;
+              const price = document.createElement('span');
+              price.className = 'sc-price';
+              price.textContent = relay.health == null ? '样本不足' : relay.health.toFixed(2);
+              price.classList.toggle('is-empty', relay.health == null);
+              const delta = document.createElement('span');
+              const deltaValue = relay.change_24h ?? null;
+              delta.className = deltaValue === null ? 'is-empty' : deltaValue > 0 ? 'up' : deltaValue < 0 ? 'down' : '';
+              delta.textContent = formatChange(deltaValue) || '—';
+              chip.append(code, price, delta);
+              chip.append(sparkSvg(relay.trend?.map((point) => point.health), 'mini-spark'));
+              container.append(chip);
+            });
+          }
+          container.dataset.state = 'ready';
+        });
+      const rows = document.querySelector<HTMLElement>('[data-market-rows]');
+      if (rows) {
+        rows.replaceChildren();
+        relays.forEach((relay, rowIndex) => {
+          const row = document.createElement('tr');
+          const rank = document.createElement('td');
+          rank.textContent = String(rowIndex + 1);
+          const nameCell = document.createElement('td');
+          const link = document.createElement('a');
+          link.href = `/market/relay/?code=${encodeURIComponent(relay.code)}`;
+          link.textContent = `${relay.code} · ${relay.name}`;
+          nameCell.append(link);
+          const health = document.createElement('td');
+          health.textContent = relay.retired_at
+            ? '0 · 已退市'
+            : relay.health == null
+              ? '样本不足'
+              : relay.health.toFixed(2);
+          health.classList.toggle('is-empty', !relay.retired_at && relay.health == null);
+          const status = document.createElement('td');
+          status.textContent = relay.retired_at
+            ? '已退市'
+            : statusLabels[relay.status || ''] || '待核实';
+          const checked = document.createElement('td');
+          checked.textContent =
+            relay.status_at || relay.last_verified_at
+              ? displayDate(relay.status_at || relay.last_verified_at)
+              : '尚无核实记录';
+          row.append(rank, nameCell, health, status, checked);
+          rows.append(row);
+        });
+        if (relays.length === 0) {
+          const row = document.createElement('tr');
+          const cell = document.createElement('td');
+          cell.colSpan = 5;
+          cell.textContent = '暂无符合公开条件的中转站记录。';
+          row.append(cell);
+          rows.append(row);
+        }
       }
-    }
-    const activityBox = document.querySelector<HTMLElement>('[data-home-activity]');
-    if (activityBox) {
-      activityBox.replaceChildren();
-      market.activity.slice(0, 2).forEach((event) => {
-        const item = document.createElement('p');
-        item.textContent = `${event.relay_code} · ${event.name} · ${statusLabels[event.new_status] || event.new_status} · ${event.fact} · ${displayDate(event.observed_at)}`;
-        activityBox.append(item);
+      const statusBox = document.querySelector<HTMLElement>('[data-home-status]');
+      if (statusBox) {
+        statusBox.replaceChildren();
+        const recent = [...relays]
+          .sort((a, b) => Date.parse(b.status_at || '') - Date.parse(a.status_at || ''))
+          .slice(0, 3);
+        if (recent.length === 0) {
+          const p = document.createElement('p');
+          p.className = 'empty compact';
+          p.textContent = '暂无已核实中转站';
+          statusBox.append(p);
+        } else {
+          recent.forEach((relay) => statusBox.append(relayRow(relay)));
+        }
+        statusBox.dataset.state = 'ready';
+      }
+      const activityTrack = document.querySelector<HTMLElement>('[data-activity-track]');
+      if (activityTrack) {
+        activityTrack.replaceChildren();
+        const events: MarketEvent[] = Array.isArray(market.activity) ? market.activity : [];
+        const buildTexts = () =>
+          events.map((event) => {
+            const txt = document.createElement('span');
+            txt.className = 'txt';
+            const b = document.createElement('b');
+            b.textContent = event.relay_code;
+            txt.append(b, document.createTextNode(` · ${event.name} · `));
+            const ok = document.createElement('span');
+            ok.className = 'ok';
+            ok.textContent = statusLabels[event.new_status] || event.new_status;
+            txt.append(
+              ok,
+              document.createTextNode(` · ${event.fact} · ${displayTime(event.observed_at)}`),
+            );
+            return txt;
+          });
+        if (events.length === 0) {
+          const txt = document.createElement('span');
+          txt.className = 'txt';
+          txt.textContent = '暂无站长动态';
+          activityTrack.append(txt);
+          activityTrack.classList.add('is-static');
+        } else {
+          activityTrack.classList.remove('is-static');
+          const texts = buildTexts();
+          activityTrack.append(...texts);
+          texts.forEach((txt) => {
+            const ariaCopy = txt.cloneNode(true) as HTMLElement;
+            ariaCopy.setAttribute('aria-hidden', 'true');
+            activityTrack.append(ariaCopy);
+          });
+        }
+        const activityTime = document.querySelector<HTMLElement>('[data-activity-time]');
+        if (activityTime) {
+          activityTime.textContent = `更新于 ${displayTime(market.asOf)}`;
+          activityTime.hidden = !market.asOf;
+        }
+      }
+    } catch (error) {
+      console.error('行情加载失败，稍后自动重试', error);
+      document
+        .querySelectorAll<HTMLElement>('[data-market-strip], [data-home-status]')
+        .forEach((element) => {
+          grayEmpty(element, '暂无行情');
+        });
+      document.querySelectorAll<HTMLElement>('[data-market-index]').forEach((element) => {
+        element.removeAttribute('data-pending');
+        element.textContent = '样本不足';
+        element.classList.add('is-empty');
       });
-      if (!market.activity.length) activityBox.textContent = '暂无站长状态更新。';
-    }
-    const statusBox = document.querySelector<HTMLElement>('[data-home-status]');
-    if (statusBox) {
-      const recent = [...market.relays]
-        .sort((a, b) => Date.parse(b.status_at || '') - Date.parse(a.status_at || ''))
-        .slice(0, 3);
-      statusBox.replaceChildren();
-      recent.forEach((relay) => {
-        const p = document.createElement('p');
-        const link = document.createElement('a');
-        link.href = `/market/relay/?code=${encodeURIComponent(relay.code)}`;
-        link.textContent = `${relay.code} · ${relay.name}`;
-        p.append(
-          link,
-          document.createTextNode(
-            ` · ${statusLabels[relay.status || ''] || '待核实'} · ${displayDate(relay.status_at)}`,
-          ),
-        );
-        statusBox.append(p);
+      document
+        .querySelectorAll<HTMLElement>('[data-relay-count], [data-warning-count]')
+        .forEach((element) => {
+          element.removeAttribute('data-pending');
+          element.textContent = '暂无';
+          element.classList.add('is-empty', 'stat-pending');
+        });
+      document
+        .querySelectorAll<HTMLElement>('[data-relay-delta], [data-warning-delta]')
+        .forEach((element) => {
+          element.removeAttribute('data-pending');
+          element.textContent = '较昨日 —';
+          element.classList.add('is-empty');
+        });
+      document.querySelectorAll<HTMLElement>('[data-nav-index]').forEach((element) => {
+        element.removeAttribute('data-pending');
+        element.textContent = '样本不足';
+        element.classList.add('is-empty');
       });
-      if (recent.length === 0) statusBox.textContent = '暂无核实记录。';
+      document.querySelectorAll<HTMLElement>('[data-nav-change]').forEach((element) => {
+        element.hidden = true;
+      });
     }
-    const responseBets = await fetch(`${apiBase}/v1/predictions`, { credentials: 'omit' });
-    if (responseBets.ok) {
-      const result = (await responseBets.json()) as {
-        items: Array<{
-          id: string;
-          title: string;
-          closes_at: string;
-          status: string;
-          pool_points: number;
-          active_bets: number;
-        }>;
-      };
+  };
+  const loadPredictions = async () => {
+    try {
+      const result = await fetchJson('/v1/predictions');
+      const items: Array<{
+        id: string;
+        title: string;
+        closes_at: string;
+        status: string;
+        pool_points: number;
+        active_bets: number;
+      }> = Array.isArray(result.items) ? result.items : [];
+      const active = items.filter((item) => item.status === 'open');
       document
         .querySelectorAll<HTMLElement>('[data-market-bets], [data-home-prediction]')
         .forEach((container) => {
           container.replaceChildren();
-          const active = result.items.filter((item) => item.status === 'open');
-          active.slice(0, 3).forEach((item) => {
+          if (active.length === 0) {
             const p = document.createElement('p');
-            p.textContent = `${item.title} · 截止 ${displayDate(item.closes_at)} · 奖池 ${item.pool_points} 积分`;
-            const link = document.createElement('a');
-            link.href = '/predictions/';
-            link.append(p);
-            container.append(link);
-          });
-          if (active.length === 0) container.textContent = '暂无进行中的竞猜。';
+            p.className = 'empty compact';
+            p.textContent = '暂无进行中的竞猜';
+            container.append(p);
+            container.dataset.state = 'empty';
+            container.closest<HTMLElement>('[data-prediction-card]')?.classList.add('is-empty');
+          } else {
+            active.slice(0, 3).forEach((item) => {
+              const link = document.createElement('a');
+              link.className = 'predict-item';
+              link.href = '/predictions/';
+              const title = document.createElement('b');
+              title.textContent = item.title;
+              const meta = document.createElement('span');
+              meta.textContent = `截止 ${displayDate(item.closes_at)} · 奖池 ${item.pool_points} 积分`;
+              link.append(title, meta);
+              container.append(link);
+            });
+            container.dataset.state = 'ready';
+            container
+              .closest<HTMLElement>('[data-prediction-card]')
+              ?.classList.remove('is-empty');
+          }
+        });
+    } catch (error) {
+      console.error('竞猜加载失败，稍后自动重试', error);
+      document
+        .querySelectorAll<HTMLElement>('[data-home-prediction], [data-market-bets]')
+        .forEach((element) => {
+          grayEmpty(element, '暂无进行中的竞猜');
         });
     }
   };
-  loadPublicData().catch(() => {
-    document.querySelectorAll<HTMLElement>('[data-market-updated]').forEach((element) => {
-      element.textContent = '公开 API 当前不可用';
-    });
-  });
+  const loadContentStats = async () => {
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-topic]'));
+    const ids = [
+      ...new Set(cards.map((card) => card.dataset.articleId || card.dataset.id || '').filter(Boolean)),
+    ];
+    if (!ids.length) return;
+    try {
+      const result = await fetchJson(`/v1/content-stats?ids=${encodeURIComponent(ids.join(','))}`);
+      const items: Array<{
+        article_id: string;
+        views: number | null;
+        pinned: boolean | null;
+      }> = Array.isArray(result.items) ? result.items : [];
+      const byId = new Map(items.map((item) => [item.article_id, item]));
+      cards.forEach((card) => {
+        const stats = byId.get(card.dataset.articleId || '');
+        if (!stats) return;
+        card.dataset.views = String(stats.views ?? 0);
+        card.dataset.pinned = String(Boolean(stats.pinned));
+        const views = card.querySelector<HTMLElement>('[data-topic-views]');
+        if (views) {
+          views.textContent = `阅读 ${stats.views ?? 0}`;
+          views.hidden = false;
+        }
+        const pinnedBadge = card.querySelector<HTMLElement>('[data-pinned-badge]');
+        if (pinnedBadge) pinnedBadge.hidden = !Boolean(stats.pinned);
+      });
+      document.querySelectorAll<HTMLElement>('[data-feed]').forEach((feed) => {
+        feed.dispatchEvent(new Event('soofun:content-stats'));
+      });
+    } catch (error) {
+      console.error('内容统计加载失败，稍后自动重试', error);
+    }
+  };
+  const loadMe = async () => {
+    const link = document.querySelector<HTMLAnchorElement>('[data-auth-link]');
+    if (!link) return;
+    try {
+      const response = await fetch(`${apiBase}/v1/me`, { credentials: 'include' });
+      if (response.status === 401) return;
+      if (!response.ok) throw new Error(`me ${response.status}`);
+      const me = (await response.json()) as { name?: string };
+      link.textContent = me.name || '我的';
+      link.href = '/account/';
+      link.classList.add('logged-in');
+    } catch (error) {
+      console.error('登录状态检查失败', error);
+    }
+  };
+  const refreshPublic = () => {
+    if (document.visibilityState !== 'visible') return;
+    loadMarket();
+    loadPredictions();
+    loadContentStats();
+    loadMe();
+  };
+  refreshPublic();
+  window.setInterval(refreshPublic, 60_000);
 }
-
+document.querySelectorAll<HTMLElement>('[data-qa-card]').forEach((card) => {
+  const slides = Array.from(card.querySelectorAll<HTMLElement>('[data-qa-slide]'));
+  const button = card.querySelector<HTMLButtonElement>('[data-qa-next]');
+  let index = 0;
+  const show = (next: number) => {
+    if (!slides.length) return;
+    index = (next + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => {
+      slide.hidden = slideIndex !== index;
+    });
+  };
+  button?.addEventListener('click', () => show(index + 1));
+  show(0);
+});
 document.querySelectorAll<HTMLElement>('[data-featured]').forEach((card) => {
   const items = Array.from(card.querySelectorAll<HTMLElement>('[data-feature]'));
   const button = card.querySelector<HTMLButtonElement>('[data-featured-next]');
@@ -427,6 +837,9 @@ document.querySelectorAll<HTMLButtonElement>('[data-favorite]').forEach((button)
       const saved = Boolean(data?.favorites.some((item) => item.article_id === id));
       button.setAttribute('aria-pressed', String(saved));
       button.textContent = saved ? '已收藏' : '收藏';
+    })
+    .catch(() => {
+      button.setAttribute('aria-pressed', 'false');
     });
   button.addEventListener('click', async () => {
     const wasSaved = button.getAttribute('aria-pressed') === 'true';
@@ -515,6 +928,7 @@ if (predictions) {
         rankingEmpty.hidden = board.items.length > 0;
         rankingEmpty.textContent = '暂无排行榜数据。';
       }
+      document.querySelectorAll<HTMLButtonElement>('[data-public-retry]').forEach((button) => { button.hidden = true; });
     } catch {
       if (activeRanking === type && rankingEmpty) {
         rankingEmpty.hidden = false;
@@ -764,7 +1178,7 @@ if (relayDetailPanel) {
       appendText(relayDetailPanel.querySelector<HTMLElement>('[data-relay-name]'), relay.name);
       appendText(
         state,
-        `${statusLabels[relay.status || ''] || '待核实'} · ${displayDate(relay.status_at)}${relay.retired_at ? ' · 已退市' : ''}`,
+        `${statusLabels[relay.status || ''] || '待核实'} · ${relay.status_at ? displayDate(relay.status_at) : '尚无状态记录'}${relay.retired_at ? ' · 已退市' : ''}`,
       );
       const source = relayDetailPanel.querySelector<HTMLElement>('[data-relay-source]');
       if (source) {
@@ -788,7 +1202,7 @@ if (relayDetailPanel) {
       if (snapshots) {
         snapshots.textContent = data.snapshots.length
           ? `最新指数 ${data.snapshots[0].health ?? '样本不完整'} · ${displayDate(data.snapshots[0].observed_at)} · 核实 ${data.snapshots[0].verification_score ?? '—'} / 采集 ${data.snapshots[0].probe_score ?? '—'} / 点评 ${data.snapshots[0].review_score ?? '—'}`
-          : '暂无可用指数样本。';
+          : '样本不足：暂无可用指数样本。';
       }
       const chart = relayDetailPanel.querySelector<SVGSVGElement>('[data-relay-chart]');
       const chartState = relayDetailPanel.querySelector<HTMLElement>('[data-chart-state]');

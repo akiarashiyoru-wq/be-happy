@@ -1,0 +1,14 @@
+{
+  "pinSort": {
+    "firstId": "workbuddy-free-credits",
+    "firstIsPinned": true,
+    "order": [
+      "workbuddy-free-credits",
+      "aliyun-ai-benefit",
+      "siliconflow-free-credits"
+    ]
+  },
+  "adminPinNoAuth": "403 ",
+  "adminPinBody": "{\"status\":403,\"body\":{\"error\":\"admin_required\"}}",
+  "adminForm": "{\"hasForm\":true,\"fields\":[\"articleId\",\"action\",\"reason\",\"\"]}"
+}

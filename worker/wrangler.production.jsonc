@@ -8,6 +8,7 @@
   "vars": {
     "ENVIRONMENT": "production",
     "PUBLIC_ORIGIN": "https://soofun.icu",
+    "PUBLIC_ORIGINS": "https://soofun.icu,https://www.soofun.icu,http://localhost:4321",
     "ADMIN_GITHUB_LOGIN": "akiarashiyoru-wq",
     "GITHUB_REDIRECT_URI": "https://soofun-api-production.akiarashiyoru.workers.dev/auth/github/callback"
   },

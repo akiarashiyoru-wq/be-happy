@@ -12,6 +12,7 @@ export const getStaticPaths: GetStaticPaths = async () =>
 const { post } = Astro.props as { post: CollectionEntry<'blog'> };
 const { Content, headings } = await render(post);
 const { data, id } = post;
+const articleUrl = data.affiliate ? data.sourceUrl : undefined;
 const related = posts
   .filter(
     (item) =>
@@ -33,7 +34,7 @@ const type = (
     pitfalls: 'pitfalls',
   } as const
 )[data.category];
-const days = data.expiresAt ? Math.ceil((data.expiresAt.getTime() - Date.now()) / 86400000) : null;
+const days = data.expiresAt ? Math.max(0, Math.ceil((data.expiresAt.getTime() - Date.now()) / 86400000)) : null;
 const apiEnabled = Boolean(import.meta.env.PUBLIC_API_URL);
 ---
 
@@ -63,18 +64,16 @@ const apiEnabled = Boolean(import.meta.env.PUBLIC_API_URL);
     <article class:list={['card', 'article', 'article-' + type]} data-pagefind-body data-article data-article-id={id}>
       <header>
         <div class="row">
-          <span class="tag" data-category={data.category}>
+          <span class="tag" data-category={data.category} data-pagefind-meta="category">
             {categories[data.category]}
           </span>
-          {data.affiliate && <span class="tag disclosure">推广 · 链接可能含推广关系</span>}
-          {data.expiresAt && (
-            <span class:list={['tag', days !== null && days <= 0 && 'red']}>
-              {days !== null && days <= 0 ? '已结束' : '剩余 ' + days + ' 天'}
-            </span>
-          )}
+          {data.affiliate && type !== 'activity' && <span class="tag disclosure">推广 · 链接可能含推广关系</span>}
+          {data.verifiedAt && <span class="tag verified">已核实</span>}
+          {data.expiresAt && <span class="tag countdown">{days === 0 ? '已结束' : '剩余 ' + days + ' 天'}</span>}
+          {data.deadlineUnannounced && <span class="tag countdown">以官方为准</span>}
         </div>
         <h1>{data.title}</h1>
-        <p class="intro">{data.summary}</p>
+        <p class="intro" data-pagefind-meta="summary">{data.summary}</p>
         {data.image && (
           <figure class="article-image">
             <img src={data.image} alt={data.imageAlt!} loading="lazy" decoding="async" />
@@ -92,7 +91,7 @@ const apiEnabled = Boolean(import.meta.env.PUBLIC_API_URL);
               查看原始来源 ↗
             </a>
           )}
-          <time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt)}</time>
+          <time datetime={data.publishedAt.toISOString()} data-pagefind-meta="verified_at[datetime]">{formatDate(data.publishedAt)}</time>
           {data.verifiedAt && <span>核实于 {formatDate(data.verifiedAt)}</span>}
         </div>
         <div class="row">
@@ -109,10 +108,10 @@ const apiEnabled = Boolean(import.meta.env.PUBLIC_API_URL);
       </header>
       {type === 'activity' && (
         <section class="card activity">
-          <div class="row spread">
+          {data.amount && <div class="row spread">
             <span>活动额度</span>
-            <strong class="amount">{data.amount ?? '以原文为准'}</strong>
-          </div>
+            <strong class="amount">{data.amount}</strong>
+          </div>}
           {data.deadlineUnannounced && <p>截止时间以官方为准</p>}
           {data.expiresAt && (
             <p>
@@ -125,7 +124,7 @@ const apiEnabled = Boolean(import.meta.env.PUBLIC_API_URL);
               </time>
             </p>
           )}
-          {data.sourceUrl && (
+          {!articleUrl && data.sourceUrl && (
             <p>
               来源{' '}
               <a class="blue" href={data.sourceUrl} rel="nofollow noopener noreferrer">
@@ -133,8 +132,8 @@ const apiEnabled = Boolean(import.meta.env.PUBLIC_API_URL);
               </a>
             </p>
           )}
-          {data.verifiedAt && <p>核实时间 {formatDate(data.verifiedAt)}</p>}
           {data.affiliate && <p class="disclosure">本文含推广关系，请以来源页面和当前条款为准。</p>}
+          {articleUrl && <a class="yellow button invite-cta" href={articleUrl} target="_blank" rel="nofollow noopener noreferrer">前往活动页 · 含邀请关系/推广链接 →</a>}
           {days !== null && days <= 0 && <strong class="red">已结束</strong>}
           {data.category === 'llm' && <p class="risk">{relayWarning}</p>}
         </section>
@@ -237,33 +236,27 @@ const apiEnabled = Boolean(import.meta.env.PUBLIC_API_URL);
           </ul>
         </section>
       )}
-      {type === 'activity' && (
+      {type === 'activity' && data.verificationLog.length > 0 && (
         <section class="notice">
           <h2>核实记录</h2>
-          {data.verificationLog.length > 0 ? (
-            <ol>
+          <ol>
               {data.verificationLog.map((log) => (
                 <li>
                   <time>{formatDate(log.at)}</time> · {log.fact} ·{' '}
-                  <a href={log.url} rel="nofollow noopener noreferrer">
-                    核实来源
-                  </a>
+                  <a href={log.url} rel="nofollow noopener noreferrer">核实来源</a>
                 </li>
               ))}
-            </ol>
-          ) : (
-            <p class="empty">暂无其他公开核实记录。</p>
-          )}
+          </ol>
         </section>
       )}
       <section class="notice">
         <p class="market-note">{marketNotice}</p>
-        <p>有事实更新？请联系站长更正。</p>
+        <a href="/about/#contact">提交更正 →</a>
       </section>
-      <nav class="row spread pager">
+      {(previous || next) && <nav class="row spread pager">
         {previous && <a href={'/blog/' + previous.id + '/'}>← 上一篇</a>}
         {next && <a href={'/blog/' + next.id + '/'}>下一篇 →</a>}
-      </nav>
+      </nav>}
     </article>
     {data.category === 'guides' ? (
       <aside class="card toc">
@@ -292,13 +285,14 @@ const apiEnabled = Boolean(import.meta.env.PUBLIC_API_URL);
     <h2>相关阅读</h2>
     {related.length ? (
       related.map((item) => (
-        <div class="card">
-          <a href={'/blog/' + item.id + '/'}>{item.data.title}</a>
-          <p class="muted">{item.data.summary}</p>
-        </div>
+        <a class="card related-card" href={'/blog/' + item.id + '/'}>
+          <div class="topic-badges"><span class="tag" data-category={item.data.category}>{categories[item.data.category]}</span>{item.data.affiliate && <span class="tag disclosure">推广</span>}{item.data.verifiedAt && <span class="tag verified">已核实</span>}{item.data.expiresAt && <span class="tag countdown">剩余 {Math.max(0, Math.ceil((item.data.expiresAt.getTime() - Date.now()) / 86400000))} 天</span>}{item.data.deadlineUnannounced && <span class="tag countdown">以官方为准</span>}</div>
+          <strong>{item.data.title}</strong>
+          <span class="meta">{formatDate(item.data.verifiedAt ?? item.data.publishedAt)}</span>
+        </a>
       ))
     ) : (
-      <p class="card empty">暂无相关文章。</p>
+      <p class="empty">暂无相关文章。</p>
     )}
   </section>
 </BaseLayout>

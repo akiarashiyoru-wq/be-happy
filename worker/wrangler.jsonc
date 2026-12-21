@@ -5,8 +5,8 @@
   "compatibility_date": "2026-12-18",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
-  "vars": { "ENVIRONMENT": "preview", "PUBLIC_ORIGIN": "https://be-happy-preview.pages.dev", "ADMIN_GITHUB_LOGIN": "akiarashiyoru-wq", "GITHUB_REDIRECT_URI": "https://soofun-api-preview.lwmoonmoe.workers.dev/auth/github/callback" },
-  "d1_databases": [{ "binding": "DB", "database_name": "soofun-api-preview", "database_id": "2037a331-7467-459a-a415-4b60ff88cbab", "migrations_dir": "migrations" }]
+  "vars": { "ENVIRONMENT": "preview", "PUBLIC_ORIGIN": "https://be-happy-preview.pages.dev", "PUBLIC_ORIGINS": "https://articles-preview.be-happy-6ne.pages.dev,https://be-happy-preview.pages.dev,http://localhost:4321", "ADMIN_GITHUB_LOGIN": "akiarashiyoru-wq", "GITHUB_REDIRECT_URI": "https://soofun-api-preview.lwmoonmoe.workers.dev/auth/github/callback" },
+  "d1_databases": [{ "binding": "DB", "database_name": "soofun-api-preview", "database_id": "460f3655-c48c-4105-970f-bd270cd69d26", "migrations_dir": "migrations" }]
 }
 
 

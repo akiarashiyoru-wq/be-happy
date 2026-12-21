@@ -4,10 +4,11 @@ summary: 硅基流动新用户实名认证送16元平台券，通过邀请链接
 category: deals
 sourceUrl: https://cloud.siliconflow.cn/i/gabbVDpZ
 sourceName: 硅基流动官方邀请页
-publishedAt: '2026-12-21T00:00:00+08:00'
+publishedAt: '2026-12-21'
 verifiedAt: '2026-12-21'
 expiresAt: '2026-12-31T23:59:59+08:00'
 affiliate: true
+amount: 16 元代金券
 tags: [硅基流动, 免费额度, API]
 ---
 
