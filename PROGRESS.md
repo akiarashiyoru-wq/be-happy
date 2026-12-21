@@ -1,6 +1,6 @@
 # 老登开心点一期实施进度
 
-更新日期为 2026-12-21。当前工作树位于 `E:\aws\be-happy`。生产 Pages 的提交 `dd3dfb6` 已成功部署为 `e71c2d78`，并绑定 `soofun.icu` 与 `www.soofun.icu`。Cloudflare 构建日志已识别生产 `PUBLIC_API_URL` 与 `PUBLIC_AUTH_ENABLED=true`。生产登录页显示 GitHub OAuth 入口，个人中心实测显示已登录账号 `akiarashiyoru-wq` 与 300 初始积分流水。生产 `/v1/predictions` 当前返回空题目列表，大盘登记站点为 0。下注、撤销、结算、点评完整链路暂无法用真实生产数据验证，管理员配置 `soramoe` 与当前授权账号不同。详见 [`ACCEPTANCE.md`](./ACCEPTANCE.md)。
+更新日期为 2026-12-21。当前工作树位于 `E:\aws\be-happy`。生产 Pages 的提交 `dd3dfb6` 已成功部署为 `e71c2d78`，并绑定 `soofun.icu` 与 `www.soofun.icu`。Cloudflare 构建日志已识别生产 `PUBLIC_API_URL` 与 `PUBLIC_AUTH_ENABLED=true`。生产登录页显示 GitHub OAuth 入口，个人中心实测显示已登录账号 `akiarashiyoru-wq` 与 300 初始积分流水。生产 `/v1/predictions` 当前返回空题目列表，大盘登记站点为 0。下注、撤销、结算、点评完整链路暂无法用真实生产数据验证，管理员配置已调整为当前已验证的 OAuth 账号 `akiarashiyoru-wq`。生产 D1 角色为 `admin`，登录 `/admin/` 实测显示“已验证站长会话”，Worker 版本为 `ec061010-96ce-4c76-a908-137d8442c3f9`。详见 [`ACCEPTANCE.md`](./ACCEPTANCE.md)。
 
 ## 已完成
 
@@ -15,8 +15,8 @@
 
 - `soofun.icu` 和 `www.soofun.icu` 已通过 Cloudflare DNS 指向 `be-happy-6ne.pages.dev`，Pages 控制台显示自定义域活动且 SSL 已启用，两个入口均返回新版首页 HTTP 200。
 - 生产 GitHub OAuth App「老登开心点」已创建，Client ID 与 Secret 已在 Cloudflare 生产 Worker 中保存为加密配置。`/auth/github/start` 已跳转到正确 GitHub 授权页。一次性 Secret 曝光后已轮换并撤销曝光及未使用的 Secret，值未写入仓库。
-- GitHub CLI 当前有效登录已通过 API 核验账号 `soramoe`，与 `ADMIN_GITHUB_LOGIN` 一致。
-- OAuth 授权回调已抵达生产 `/account/`，但当时账户 API 地址未随 Pages 构建生效。生产 Pages `PUBLIC_API_URL` 已保存，须成功部署后重新验证账户资料与 300 初始积分。下注、撤销、管理员结算、点评提交和限频仍未完成真实端到端测试。
+- 当前已验证的生产 OAuth 账号为 `akiarashiyoru-wq`，管理员配置已调整为同一账号。Worker 版本 `ec061010-96ce-4c76-a908-137d8442c3f9` 已部署，生产 D1 角色已核验为 `admin`，`/admin/` 实测显示“已验证站长会话”。
+- OAuth 授权回调已抵达生产 `/account/`，生产账户 API 已连通，账号 `akiarashiyoru-wq` 与 300 初始积分流水已实测。下注、撤销、管理员结算、点评提交和限频仍未完成真实端到端测试，生产当前没有竞猜题目。
 - 视觉截图覆盖当前 14 条代表路由，附件只提供首页小样，因此其他页面没有一一对应的小样对照。真实文章为空，四套文章详情模板没有截图验收。
 - 自动采集与 Cron、签到、称号、投稿申诉、推广点击统计仍未实现。
 

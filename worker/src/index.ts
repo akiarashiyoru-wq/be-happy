@@ -347,9 +347,10 @@ async function githubLogin(request: Request, env: Env) {
   if (!identity)
     return redirect(`${env.PUBLIC_ORIGIN}/login/?error=identity_store`, [oauthCookie('', 0)]);
   await env.DB.batch([
-    env.DB.prepare('UPDATE users SET display_name=?,avatar_url=? WHERE id=?').bind(
+    env.DB.prepare('UPDATE users SET display_name=?,avatar_url=?,role=? WHERE id=?').bind(
       displayName,
       profile.avatar_url || null,
+      isAdmin ? 'admin' : 'user',
       identity.user_id,
     ),
     env.DB.prepare(

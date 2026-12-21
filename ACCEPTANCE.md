@@ -1,6 +1,6 @@
 # 老登开心点部署与验收记录
 
-更新日期为 2026-12-21。正确 Cloudflare 账户中的生产 Worker 与独立 D1 已部署，Worker 健康检查正常。Pages 提交 `dd3dfb6` 已成功部署为 `e71c2d78`，并绑定生产自定义域。构建日志识别根 `wrangler.jsonc` 中的生产 `PUBLIC_API_URL` 与 `PUBLIC_AUTH_ENABLED=true`。登录页实际呈现 GitHub OAuth 入口，已授权 callback 返回生产 `/account/`，账户 API 实测连通，显示 GitHub 用户 `akiarashiyoru-wq` 与初始 300 积分流水。生产大盘 API 的在册站点数为 0，竞猜 API 返回 `items: []`。当前管理员配置为 `soramoe`，当前授权账号为 `akiarashiyoru-wq`，尚未提供隔离测试账号。因此下注、撤销、管理员结算、点评与限频完整端到端流程仍未验证。本记录不代表一期全部验收通过。
+更新日期为 2026-12-21。正确 Cloudflare 账户中的生产 Worker 与独立 D1 已部署，Worker 健康检查正常。Pages 提交 `dd3dfb6` 已成功部署为 `e71c2d78`，并绑定生产自定义域。构建日志识别根 `wrangler.jsonc` 中的生产 `PUBLIC_API_URL` 与 `PUBLIC_AUTH_ENABLED=true`。登录页实际呈现 GitHub OAuth 入口，已授权 callback 返回生产 `/account/`，账户 API 实测连通，显示 GitHub 用户 `akiarashiyoru-wq` 与初始 300 积分流水。生产大盘 API 的在册站点数为 0，竞猜 API 返回 `items: []`。管理员配置已调整为 `akiarashiyoru-wq`，生产 Worker 版本 `ec061010-96ce-4c76-a908-137d8442c3f9` 已部署。生产 D1 中该 GitHub subject 的角色已核验为 `admin`，访问 `/admin/` 显示“已验证站长会话”。生产没有竞猜题目和隔离测试账号，因此下注、撤销、结算、点评与限频完整端到端流程仍未验证。本记录不代表一期全部验收通过。
 
 ## 预览环境
 
@@ -23,8 +23,8 @@
 | 预览 Pages 与 Worker | 通过 | 首页和 Worker 健康检查在线返回 200 |
 | 独立预览 D1 与 migration | 通过 | 远程 migration 查询无待执行 migration，D1 ID 见上表 |
 | SEO 基础元数据 | 通过 | 页面 layout 输出 title、description、canonical 与 JSON-LD，预览 sitemap 和 robots 可访问 |
-| GitHub OAuth 配置 | 通过基础登录 | 生产 OAuth App 已创建，生产 Worker Secret 已保存为加密配置。根 `wrangler.jsonc` 已提供生产 Worker API 地址及 `PUBLIC_AUTH_ENABLED=true`，Cloudflare 构建日志确认加载两项变量。生产登录页显示 GitHub 登录链接，授权 callback 返回 `/account/`。账户 API 已连通并显示 `akiarashiyoru-wq` 和 300 积分。管理员配置仍为 `soramoe`，所以当前账号为普通用户 |
-| 登录至点评完整端到端 | 部分完成 | 当前授权账号登录、账户资料和 300 初始积分已线上验证。生产 `/v1/predictions` 返回 `items: []`，大盘 API 返回 `listed: 0`，没有真实竞猜题目可用于下注与撤销。当前 OAuth 用户 `akiarashiyoru-wq` 不是配置的管理员 `soramoe`，管理员结算也未验证。未伪造题目、点评或远程测试会话 |
+| GitHub OAuth 配置 | 通过基础登录 | 生产 OAuth App 已创建，生产 Worker Secret 已保存为加密配置。根 `wrangler.jsonc` 已提供生产 Worker API 地址及 `PUBLIC_AUTH_ENABLED=true`，Cloudflare 构建日志确认加载两项变量。生产登录页显示 GitHub 登录链接，授权 callback 返回 `/account/`。账户 API 已连通并显示 `akiarashiyoru-wq` 和 300 积分。管理员配置已改为 `akiarashiyoru-wq`，生产 D1 角色为 `admin`，访问 `/admin/` 已显示“已验证站长会话”。Worker 版本 `ec061010-96ce-4c76-a908-137d8442c3f9` |
+| 登录至点评完整端到端 | 部分完成 | 当前授权账号登录、账户资料和 300 初始积分已线上验证。生产 `/v1/predictions` 返回 `items: []`，大盘 API 返回 `listed: 0`，没有真实竞猜题目可用于下注与撤销。管理员配置已改为当前 OAuth 用户 `akiarashiyoru-wq`，生产 D1 角色已核验为 `admin`，且 `/admin/` 显示“已验证站长会话”。生产题目列表为空，管理员结算与完整流程仍未验证。未伪造题目、点评或远程测试会话 |
 | 首页 Lighthouse 移动端 | 通过 | Performance 100、Accessibility 96、Best Practices 100、SEO 100 |
 | 首页 Lighthouse 桌面端 | 通过 | Performance 100、Accessibility 96、Best Practices 100、SEO 100 |
 | 390px 移动布局 | 待复测 | 本轮增加首页分类入口和排行榜/空状态元素，需在预览部署后重新生成截图与溢出检查 |
@@ -62,23 +62,23 @@
 | DNS | apex 与 `www` 两条 CNAME 均指向 `be-happy-6ne.pages.dev` 且保持代理。`ai`、`ec2-preview`、Bing 验证和 Google 验证记录未修改 |
 | sitemap 与 robots | `https://soofun.icu/sitemap-index.xml` 和 `/robots.txt` 均返回 HTTP 200 |
 | Worker API | [生产 Worker 健康检查](https://soofun-api-production.akiarashiyoru.workers.dev/health) 返回 HTTP 200，`ok: true`、environment 为 `production`。`/v1/predictions` 返回 `items: []`，`/v1/market` 返回 `listed: 0`、`warnings: 0` |
-| Worker 版本 | 原始应用部署 `2da52429-c363-4873-9288-2dc3014ef5c9`；最新 OAuth Secret 版本前缀 `ae591760` 已在 Cloudflare 部署页提升至 100% 流量。绑定生产 D1 `3cb8fddd-9711-4ca9-aa00-e5a0f2640441`，回调主机为 `soofun-api-production.akiarashiyoru.workers.dev` |
+| Worker 版本 | 管理员角色同步部署 `ec061010-96ce-4c76-a908-137d8442c3f9` 已验证。绑定生产 D1 `3cb8fddd-9711-4ca9-aa00-e5a0f2640441`，回调主机为 `soofun-api-production.akiarashiyoru.workers.dev` |
 | D1 迁移 | `soofun-api-production`，ID `3cb8fddd-9711-4ca9-aa00-e5a0f2640441`；迁移查询返回无待执行项 |
 | Worker Secrets | 生产设置页显示 `GITHUB_CLIENT_ID` 与 `GITHUB_CLIENT_SECRET` 均为加密 Secret。Secret 值没有保存到仓库。OAuth callback、生产登录页和账户 API 基础连通已通过 |
 | Pages 构建变量 | Cloudflare 构建日志识别 `PUBLIC_API_URL` 和 `PUBLIC_AUTH_ENABLED=true`。预览环境在 `wrangler.jsonc` 中单独指向预览 Worker 并关闭 OAuth |
-| 账户基础验证 | `/account/` 显示 GitHub 用户 `akiarashiyoru-wq`、积分 300，以及 `signup +300` 流水。该账号不是配置的管理员 `soramoe` |
+| 账户基础验证 | `/account/` 显示 GitHub 用户 `akiarashiyoru-wq`、积分 300，以及 `signup +300` 流水。管理员配置现已改为该账号，生产 D1 角色为 `admin`，且 `/admin/` 显示“已验证站长会话” |
 
-生产 Worker 配置保存在 [`worker/wrangler.production.jsonc`](./worker/wrangler.production.jsonc)。生产 Pages API 地址和 OAuth 开关保存在根 [`wrangler.jsonc`](./wrangler.jsonc)。DNS 已指向 Pages 项目，部署 `e71c2d78` 绑定 apex 和 www 域。完整登录后业务端到端测试仍待具备管理员身份及真实或隔离竞猜题目后执行。
+生产 Worker 配置保存在 [`worker/wrangler.production.jsonc`](./worker/wrangler.production.jsonc)。生产 Pages API 地址和 OAuth 开关保存在根 [`wrangler.jsonc`](./wrangler.jsonc)。DNS 已指向 Pages 项目，部署 `e71c2d78` 绑定 apex 和 www 域。管理员身份已验证。完整业务端到端测试仍需真实或隔离竞猜题目，生产当前无题目。
 
 ## OAuth 与账户测试
 
 生产 GitHub OAuth App「老登开心点」已创建并关联到 `soofun-api-production`。Client ID 与 Client Secret 通过 Cloudflare Worker 生产设置保存为加密值，未写入仓库、前端构建产物或本地示例配置。一次性 Secret 曾出现在浏览器辅助工具输出中，随后生成并部署了新 Secret，撤销了曝光和未使用的旧 Secret。此次执行没有在文档中记录任何 Secret 值。
 
-`worker/wrangler.production.jsonc` 与 `worker/wrangler.jsonc` 中的 `ADMIN_GITHUB_LOGIN` 为 `soramoe`。当前生产 OAuth 会话登录名是 `akiarashiyoru-wq`，账户资料与 300 初始积分已在个人中心显示。当前登录成功不代表管理员权限通过。
+`worker/wrangler.production.jsonc` 与 `worker/wrangler.jsonc` 中的 `ADMIN_GITHUB_LOGIN` 已调整为 `akiarashiyoru-wq`。该账号的生产 OAuth 登录、账户资料与 300 初始积分已验证。生产 D1 角色查询结果为 `admin`，登录 `/admin/` 实测显示“已验证站长会话”。Worker 版本为 `ec061010-96ce-4c76-a908-137d8442c3f9`。
 
 生产 GitHub OAuth App 的回调地址应设置为 `https://soofun-api-production.akiarashiyoru.workers.dev/auth/github/callback`。Cloudflare CLI 自身跳转到 `localhost:8976/oauth/callback` 是本机授权回调，与网站的 GitHub OAuth 回调不同。预览环境如需单独测试，应使用独立 OAuth App 和回调地址 `https://soofun-api-preview.lwmoonmoe.workers.dev/auth/github/callback`。
 
-生产 `/login/` 页面实测展示 GitHub 登录链接，OAuth 授权 callback 抵达 `/account/`。Pages 构建变量修复后，线上账户页实测显示 `akiarashiyoru-wq` 与初始 300 积分，最近流水为 `signup +300`。生产 `/v1/predictions` 当前无题目，`/v1/market` 当前在册站点为 0。完整下注、撤销、结算、点评和限频流程未测。管理员配置为 `soramoe`，当前 OAuth 用户为 `akiarashiyoru-wq`，没有使用隔离测试账号，也没有对远程 D1 人工插入题目或会话。
+生产 `/login/` 页面实测展示 GitHub 登录链接，OAuth 授权 callback 抵达 `/account/`。Pages 构建变量修复后，线上账户页实测显示 `akiarashiyoru-wq` 与初始 300 积分，最近流水为 `signup +300`。生产 `/v1/predictions` 当前无题目，`/v1/market` 当前在册站点为 0。完整下注、撤销、结算、点评和限频流程未测。管理员配置已调整为 `akiarashiyoru-wq`，生产 D1 角色为 `admin`，登录 `/admin/` 实测显示“已验证站长会话”。对应 Worker 版本为 `ec061010-96ce-4c76-a908-137d8442c3f9`。生产没有题目，未使用隔离测试账号，也未对远程 D1 人工插入题目或会话。
 
 ## 截图与小样差异记录
 

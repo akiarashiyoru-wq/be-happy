@@ -5,7 +5,7 @@
   "compatibility_date": "2026-12-18",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
-  "vars": { "ENVIRONMENT": "preview", "PUBLIC_ORIGIN": "https://be-happy-preview.pages.dev", "ADMIN_GITHUB_LOGIN": "soramoe", "GITHUB_REDIRECT_URI": "https://soofun-api-preview.lwmoonmoe.workers.dev/auth/github/callback" },
+  "vars": { "ENVIRONMENT": "preview", "PUBLIC_ORIGIN": "https://be-happy-preview.pages.dev", "ADMIN_GITHUB_LOGIN": "akiarashiyoru-wq", "GITHUB_REDIRECT_URI": "https://soofun-api-preview.lwmoonmoe.workers.dev/auth/github/callback" },
   "d1_databases": [{ "binding": "DB", "database_name": "soofun-api-preview", "database_id": "2037a331-7467-459a-a415-4b60ff88cbab", "migrations_dir": "migrations" }]
 }
 
